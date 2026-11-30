@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 150">
+        <g class="stick"><rect x="49" y="6" width="10" height="70" rx="3" fill="#C9A15B" stroke="#8B603A" stroke-width="1.5"/><rect x="49" y="6" width="10" height="14" rx="3" fill="#B3302E"/></g>
+        <g fill="#D9B98C" stroke="#8B603A" stroke-width="1.2"><rect x="30" y="22" width="8" height="50" rx="3"/><rect x="40" y="16" width="8" height="56" rx="3"/><rect x="62" y="18" width="8" height="54" rx="3"/><rect x="72" y="24" width="8" height="48" rx="3"/></g>
+        <path d="M22 56 h66 l-6 88 h-54z" fill="#B3302E" stroke="#862220" stroke-width="2"/>
+        <rect x="22" y="52" width="66" height="10" rx="3" fill="#C9A15B"/>
+        <text x="55" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#F6D57A">籤</text>
+      </svg>

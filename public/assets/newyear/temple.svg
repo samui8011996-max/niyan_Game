@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 230">
+      <rect x="40" y="200" width="320" height="16" rx="4" fill="#C9B79A"/>
+      <rect x="60" y="188" width="280" height="14" rx="3" fill="#D8C8AC"/>
+      <rect x="80" y="96" width="240" height="94" fill="#F3E7D2" stroke="#C9A77E" stroke-width="2"/>
+      <rect x="86" y="96" width="14" height="92" fill="#B3302E"/><rect x="300" y="96" width="14" height="92" fill="#B3302E"/>
+      <path d="M40 98 Q200 70 360 98 L340 84 Q200 52 60 84 Z" fill="#8B603A"/>
+      <path d="M60 84 Q200 52 340 84 L320 66 Q200 38 80 66 Z" fill="#A9774A"/>
+      <path d="M40 98 q-10 -4 -14 -14 q10 2 18 8z M360 98 q10 -4 14 -14 q-10 2 -18 8z" fill="#8B603A"/>
+      <rect x="168" y="54" width="64" height="20" rx="3" fill="#B3302E" stroke="#C9A15B" stroke-width="2"/>
+      <text x="200" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#F6D57A" letter-spacing="3">喵神廟</text>
+      <!-- 喵神 -->
+      <g>
+        <ellipse cx="200" cy="164" rx="40" ry="26" fill="#EDC966" stroke="#B48A2C" stroke-width="2"/>
+        <path d="M172 120 L168 96 L186 110 Z M228 120 L232 96 L214 110 Z" fill="#EDC966" stroke="#B48A2C" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="200" cy="128" rx="30" ry="25" fill="#F3D98A" stroke="#B48A2C" stroke-width="2"/>
+        <path d="M186 126 q4 -4 8 0 M206 126 q4 -4 8 0" stroke="#3E342C" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M198 133 l4 0 l-2 2.5z" fill="#D9776A"/>
+        <g fill="#F0A595" opacity=".5"><ellipse cx="182" cy="136" rx="5" ry="3"/><ellipse cx="218" cy="136" rx="5" ry="3"/></g>
+        <circle cx="200" cy="108" r="5" fill="#B3302E"/>
+        <rect x="186" y="156" width="28" height="16" rx="3" fill="#B3302E"/><text x="200" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#F6D57A">福</text>
+      </g>
+      <!-- 香爐 -->
+      <path d="M120 186 h40 l-4 -18 h-32z" fill="#8B603A"/><path d="M134 168 v-16 M140 168 v-20 M146 168 v-16" stroke="#7A5A25" stroke-width="1.5"/>
+      <g class="smoke" fill="none" stroke="#C9B79A" stroke-width="2"><path d="M140 146 q-6 -8 0 -16 q6 -8 0 -16"/></g>
+      <path d="M240 186 h40 l-4 -18 h-32z" fill="#8B603A"/>
+      <g fill="#E6C068"><circle cx="252" cy="166" r="5"/><circle cx="262" cy="164" r="5"/><circle cx="270" cy="167" r="5"/></g>
+    </svg>
