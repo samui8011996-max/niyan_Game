@@ -97,6 +97,17 @@
   .rec b{display:block; font-size:22px; line-height:1.3; color:var(--red); letter-spacing:1px;}
   .rec-note{margin:0 0 12px; font-size:12px; font-weight:700; color:var(--brown);}
   .rec-note:empty{display:none;}
+  /* 推銷區：500 元聖誕禮盒＋95 折 */
+  .promo{margin:4px 0 0; padding:10px 10px 9px; border-radius:16px; background:#F6EFE2; border:1.5px dashed var(--tea); text-align:center;}
+  .pm-t{margin:0; font-size:15px; font-weight:700; color:var(--red); letter-spacing:1px;}
+  .pm-s{margin:1px 0 7px; font-size:12px; color:var(--brown);}
+  .pm-list{display:grid; grid-template-columns:1fr 1fr; gap:6px;}
+  .pm-it{display:flex; align-items:center; gap:6px; padding:5px; border-radius:10px; background:#fff; text-decoration:none; color:#4A3F30; font-size:11px; line-height:1.3; font-weight:700; text-align:left; transition:transform .15s;}
+  .pm-it:hover{transform:translateY(-2px);}
+  .pm-it img{flex:none; width:42px; height:42px; object-fit:cover; border-radius:7px; display:block; -webkit-user-drag:none;}
+  .pm-it b{display:block; margin-top:1px; font-size:13px; color:var(--red);}
+  .pm-off{margin:8px 0 0; padding:5px 8px; border-radius:999px; background:var(--red); color:#fff; font-size:13px; font-weight:700; letter-spacing:1px;}
+  .pm-off b{color:#F6D57A; font-size:18px; margin:0 2px;}
   .go2{display:flex; gap:8px;}
   .share{margin:0 0 12px;}
   .share .btn{width:100%; min-width:0; background:linear-gradient(180deg,#E6C068,#C9A24A); color:#3B2F22; letter-spacing:1px; font-size:15px; font-weight:700;}
@@ -197,6 +208,16 @@
       <div class="rec"><div><small>目前最高分</small><b class="r-top">—</b></div><div><small>你的最高紀錄</small><b class="r-mine">—</b></div></div>
       <p class="rec-note n-end"></p>
 
+      <!-- 推銷：500 元聖誕禮盒＋95 折優惠 -->
+      <div class="promo">
+        <p class="pm-t">還沒決定聖誕禮物送什麼？</p>
+        <p class="pm-s">交換禮物 500 元剛剛好，胖胖貓幫你包好了</p>
+        <div class="pm-list">
+          <a class="pm-it" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E7%A6%AE%E7%9B%92%E3%80%91%E8%83%96%E8%83%96%E9%87%91%E9%81%8B%E6%8B%9B%E7%A6%8F%E8%B2%93%E4%B8%80%E5%B0%8D%E5%B0%8F-%E9%A1%8F%E8%89%B2%E8%87%AA%E9%81%B8" target="_blank" rel="noopener"><img src="https://img.shoplineapp.com/media/image_clips/6afe989e285b8f00014bce55/original.png" alt="" draggable="false"><span>胖胖金運招福貓一對（小）<b>NT$500</b></span></a>
+          <a class="pm-it" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E7%A6%AE%E7%9B%92%E3%80%91%E8%83%96%E8%83%96%E6%8B%9B%E8%B2%A1%E6%8B%9B%E7%A6%8F%E8%B2%93-%E5%B0%8F%E6%B8%85%E6%96%B0%E7%B2%BE%E6%B2%B9%E7%A6%AE%E7%9B%92" target="_blank" rel="noopener"><img src="https://img.shoplineapp.com/media/image_clips/6afe680428636f0001aca060/original.png" alt="" draggable="false"><span>招財招福貓（小）＋清新精油<b>NT$500</b></span></a>
+        </div>
+        <p class="pm-off">玩完送 <b>95 折</b> 優惠碼，禮盒一起折！</p>
+      </div>
       </div>
       <div class="col">
       <form class="claim c-form" novalidate>
