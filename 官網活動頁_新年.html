@@ -1,0 +1,495 @@
+<!-- 2027 泥研新年村｜官網活動頁：整段貼到 SHOPLINE 該頁的「自訂 HTML」區塊。
+     圖片放在 niyan-game.pages.dev/assets/newyear/（要先推上 GitHub 才會有圖）。
+     遊戲不嵌在這頁：按鈕都會另開新視窗玩。
+     上線前要換的連結（搜尋 TODO）：羊年胖胖貓商品頁、福袋商品頁、FB 活動貼文 -->
+<style>
+  .nyx{--red:#B8221E; --red2:#8E1512; --gold:#E9B949; --gold2:#F6D57A; --cream:#FFF8EA; --sand:#FBE7B7; --ink:#4A2E1E;
+    width:100vw; position:relative; left:50%; margin-left:-50vw; overflow:hidden; overflow:clip; color:var(--ink); font-family:inherit;}
+  .nyx *{box-sizing:border-box;}
+  .nyx img{display:block; max-width:100%; height:auto; border:0; -webkit-user-drag:none;}
+  .sl-goto-top,.js-goto-top{display:none!important;}
+  html,body,.nyx,.nyx *{touch-action:manipulation;}
+  .nyx a{text-decoration:none!important;}
+
+  /* 區塊：紅底祥雲／米黃底，交錯排 */
+  .nyx-sec{position:relative; padding:70px 20px;}
+  .nyx-sec.red{background:var(--red) url(https://niyan-game.pages.dev/assets/newyear/cloud.svg) 0 0/240px 240px; color:#fff;}
+  .nyx-sec.sand{background:var(--sand);}
+  .nyx-w{position:relative; max-width:1080px; margin:0 auto;}
+  /* 區塊之間的波浪金邊 */
+  .nyx-sec.sand:before,.nyx-sec.sand:after{content:""; position:absolute; left:0; right:0; height:14px; background:radial-gradient(circle at 12px -4px,transparent 12px,var(--gold) 13px,var(--gold) 15px,var(--sand) 16px) 0 0/24px 14px repeat-x;}
+  .nyx-sec.sand:before{top:0;} .nyx-sec.sand:after{bottom:0; transform:scaleY(-1);}
+
+  .nyx-h{text-align:center;}
+  .nyx-h .en{font-size:13px; letter-spacing:5px; color:#B48A5C;}
+  .nyx-h h2{margin:6px 0 0; font-size:34px; font-weight:900; letter-spacing:6px; color:var(--red);}
+  .nyx-h p{margin:10px auto 0; max-width:620px; font-size:16px; line-height:1.9;}
+  .red .nyx-h .en{color:var(--gold2);} .red .nyx-h h2{color:var(--gold2); text-shadow:0 3px 0 var(--red2);} .red .nyx-h p{color:#FFE9D6;}
+  .nyx-h h2:before,.nyx-h h2:after{content:"◆"; margin:0 14px; font-size:14px; color:var(--gold); vertical-align:middle;}
+
+  /* ========== 1. 主視覺 ========== */
+  .nyx-hero{padding:90px 20px 70px;}
+  .nyx-lt{position:absolute; top:-6px; width:58px; transform-origin:50% 0; animation:nyx-swing 3.6s ease-in-out infinite; z-index:2;}
+  .nyx-lt.l1{left:3%;} .nyx-lt.l2{left:12%; width:42px; animation-delay:-1.2s;}
+  .nyx-lt.l3{right:12%; width:42px; animation-delay:-.6s;} .nyx-lt.l4{right:3%; animation-delay:-2s;}
+  @keyframes nyx-swing{0%,100%{transform:rotate(-4deg);} 50%{transform:rotate(4deg);}}
+  .nyx-hc{text-align:center;}
+  .nyx-brand{font-size:14px; letter-spacing:4px; color:var(--gold2);}
+  .nyx-year{display:inline-block; margin:12px 0 0; padding:5px 18px; border:2px solid var(--gold); border-radius:999px; color:var(--gold2); font-size:15px; font-weight:700; letter-spacing:4px;}
+  .nyx .nyx-sy{width:380px; margin:4px auto 0; filter:drop-shadow(0 3px 0 var(--red2)) drop-shadow(0 8px 14px rgba(0,0,0,.25));}
+  .nyx-hero h1{margin:-10px 0 0; font-size:30px; font-weight:900; letter-spacing:6px; color:#fff;}
+  .nyx-hero h1 b{color:var(--gold2);}
+  .nyx-hero .lead{margin:12px auto 0; max-width:640px; font-size:16px; line-height:1.9; color:#FFE9D6;}
+  .nyx-hero .lead b{color:var(--gold2);}
+
+  /* 金羊貓置中＋光芒 */
+  .nyx-stage{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:30px; margin:10px auto 0; max-width:960px;}
+  .nyx-glow{position:relative; width:400px; padding:54px 0 0; text-align:center;}
+  .nyx-glow:before{content:""; position:absolute; left:50%; top:47%; width:640px; height:640px; margin:-320px 0 0 -320px; border-radius:50%; pointer-events:none;
+    background:repeating-conic-gradient(rgba(246,213,122,.38) 0 6deg, transparent 6deg 18deg); -webkit-mask:radial-gradient(circle,#000 22%,transparent 66%); mask:radial-gradient(circle,#000 22%,transparent 66%); animation:nyx-spin 36s linear infinite;}
+  .nyx-glow:after{content:""; position:absolute; left:50%; top:47%; width:400px; height:400px; margin:-200px 0 0 -200px; border-radius:50%; pointer-events:none; background:radial-gradient(circle,rgba(255,240,180,.9) 0,rgba(255,220,120,.45) 35%,rgba(255,220,120,0) 70%); animation:nyx-pulse 2.6s ease-in-out infinite;}
+  .nyx-glow>*{position:relative; z-index:1;}
+  .nyx-glow .ph{width:290px; margin:0 auto; filter:drop-shadow(0 16px 20px rgba(80,20,0,.5)); animation:nyx-float 3.2s ease-in-out infinite;}
+  .nyx-glow .badge{position:absolute; top:0; left:50%; transform:translateX(-50%) rotate(-3deg); padding:7px 22px; border-radius:999px; background:#fff; color:var(--red); font-size:17px; font-weight:900; letter-spacing:2px; white-space:nowrap; box-shadow:0 4px 0 var(--gold);}
+  .nyx-glow .nm{display:inline-block; margin:8px 0 0; padding:8px 26px; border-radius:12px; background:linear-gradient(180deg,#F8DA7E,#E2AE3C); color:var(--red2); font-size:24px; font-weight:900; letter-spacing:4px; box-shadow:0 4px 0 #A9761F;}
+  .nyx-glow .nm span{margin-left:10px; font-size:16px; letter-spacing:1px;}
+  .nyx-glow small{display:block; margin:8px 0 0; font-size:12px; color:#FFD9C4;}
+  /* 閃閃星光 */
+  .nyx-glow .sp{position:absolute; z-index:2; width:22px; height:22px; background:#FFF6D6; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); animation:nyx-tw 2s ease-in-out infinite;}
+  .nyx-glow .s1{left:18%; top:22%;} .nyx-glow .s2{right:16%; top:30%; width:16px; height:16px; animation-delay:-.6s;}
+  .nyx-glow .s3{left:14%; top:58%; width:14px; height:14px; animation-delay:-1.2s;} .nyx-glow .s4{right:20%; top:62%; animation-delay:-1.6s;}
+  @keyframes nyx-tw{0%,100%{transform:scale(.3); opacity:0;} 50%{transform:scale(1); opacity:1;}}
+  @keyframes nyx-pulse{0%,100%{transform:scale(.92); opacity:.85;} 50%{transform:scale(1.06); opacity:1;}}
+
+  /* 快速按鈕：喵神廟（左）、數羊（右） */
+  .nyx-q{position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; width:200px; padding:16px 14px 18px; border-radius:22px; background:var(--cream); color:var(--ink)!important; border:3px solid var(--gold); box-shadow:0 6px 0 #A9761F, 0 14px 26px rgba(0,0,0,.25); transition:transform .15s;}
+  .nyx-q.ql{justify-self:end;} .nyx-q.qr{justify-self:start;}
+  .nyx-q:hover{transform:translateY(-4px);}
+  .nyx-q img{width:120px; height:84px; object-fit:contain;}
+  .nyx-q b{margin:6px 0 0; font-size:22px; letter-spacing:3px; color:var(--red);}
+  .nyx-q span{margin:2px 0 0; font-size:13px; color:#8B603A;}
+  .nyx-q em{margin:10px 0 0; padding:7px 22px; border-radius:999px; background:var(--red); color:#fff; font-style:normal; font-size:15px; font-weight:700; letter-spacing:2px; box-shadow:0 3px 0 var(--red2);}
+  .nyx-q em:after{content:" ▶"; font-size:11px;}
+  .nyx-gift{display:inline-block; margin:22px 0 0; padding:7px 18px; border-radius:12px; background:rgba(0,0,0,.18); font-size:15px;}
+  .nyx-gift b{color:var(--gold2); font-size:20px;}
+
+  /* ========== 2. 三羊開泰 ========== */
+  .nyx-sy2{width:420px; margin:0 auto;}
+  .nyx-three{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin:30px 0 0;}
+  .nyx-g{position:relative; background:var(--cream); border-radius:24px; padding:0 20px 22px; text-align:center; border:2px solid var(--gold); box-shadow:0 10px 24px rgba(140,90,20,.18);}
+  .nyx-g .pic{position:relative; height:220px; margin:0 -20px; border-radius:22px 22px 0 0; overflow:hidden; background:radial-gradient(circle at 50% 60%,#FFF3C9 0,#F6D57A 45%,#E2AE3C 100%);}
+  .nyx-g .pic:before{content:""; position:absolute; left:50%; top:58%; width:420px; height:420px; margin:-210px 0 0 -210px; background:repeating-conic-gradient(rgba(255,255,255,.35) 0 7deg, transparent 7deg 20deg); animation:nyx-spin 40s linear infinite;}
+  .nyx-g .pic img{position:relative; width:150px; margin:24px auto 0; filter:drop-shadow(0 12px 14px rgba(80,20,0,.4)); animation:nyx-float 3.4s ease-in-out infinite;}
+  .nyx-g:nth-child(2) .pic img{animation-delay:-1.1s;} .nyx-g:nth-child(3) .pic img{animation-delay:-2.2s;}
+  .nyx-g .no{position:absolute; left:50%; top:206px; transform:translateX(-50%); padding:5px 18px; border-radius:999px; background:var(--red); color:var(--gold2); font-size:14px; font-weight:900; letter-spacing:3px; white-space:nowrap; z-index:1;}
+  .nyx-g h3{margin:28px 0 0; font-size:23px; font-weight:900; letter-spacing:3px; color:var(--red);}
+  .nyx-g p{margin:8px 0 0; font-size:15px; line-height:1.8;}
+  .nyx-g p b{color:var(--red);}
+  .nyx-gnote{margin:24px 0 0; text-align:center; font-size:15px;}
+  .nyx-gnote b{color:var(--red); font-size:18px; letter-spacing:2px;}
+  .nyx-gnote small{display:block; margin:4px 0 0; font-size:12px; color:#8B7355;}
+  @keyframes nyx-spin{to{transform:rotate(360deg);}}
+  @keyframes nyx-float{0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);}}
+
+  /* 按鈕 */
+  .nyx-btn{display:inline-block; margin:14px 0 0; padding:11px 30px; border-radius:999px; background:var(--red); color:#fff!important; font-size:16px; font-weight:700; letter-spacing:2px; box-shadow:0 4px 0 var(--red2); transition:transform .15s;}
+  .nyx-btn:hover{transform:translateY(-2px);}
+  .nyx-btn.gd{background:linear-gradient(180deg,#F8DA7E,#E2AE3C); color:var(--red2)!important; box-shadow:0 4px 0 #A9761F;}
+  .nyx-btn.big{padding:15px 46px; font-size:18px; letter-spacing:3px;}
+
+  /* ========== 3. 泥研新年村地圖 ========== */
+  .nyx-map{position:relative; max-width:1080px; margin:36px auto 0; aspect-ratio:16/9.6; border-radius:28px; overflow:hidden;
+    background:radial-gradient(ellipse at 50% 55%,#FFF0C8 0%,#FBDFA0 55%,#F2C873 100%);
+    border:4px solid var(--gold); box-shadow:0 0 0 7px var(--red2), 0 0 0 10px rgba(233,185,73,.6), 0 18px 40px rgba(0,0,0,.3);}
+  .nyx-map:before{content:""; position:absolute; inset:0; background:url(https://niyan-game.pages.dev/assets/newyear/cloud.svg) 0 0/220px 220px; opacity:.35; pointer-events:none;}
+  .nyx-map .rd{position:absolute; inset:0; width:100%; height:100%;}
+  .nyx-map .rd.m{display:none;}
+  .nyx-map .str{position:absolute; left:-2%; right:-2%; top:-34px; height:70px; border-bottom:3px solid #B8221E; border-radius:0 0 50% 50%; pointer-events:none;}
+  .nyx-map .lt{position:absolute; top:8px; width:38px; transform-origin:50% 0; animation:nyx-swing 3s ease-in-out infinite;}
+  .nyx-map .lt:nth-of-type(2n){animation-delay:-1.4s; width:30px;}
+  /* 地圖上的地點：用中心底部對齊座標 */
+  .nyx-spot{position:absolute; display:flex; flex-direction:column; align-items:center; transform:translate(-50%,-100%); text-decoration:none!important; z-index:3; transition:transform .2s;}
+  .nyx-spot:hover{transform:translate(-50%,-100%) scale(1.05);}
+  .nyx-spot>img,.nyx-spot>svg{width:100%; display:block; filter:drop-shadow(0 6px 6px rgba(140,70,10,.25));}
+  .nyx-spot .lb{margin-top:-4px; padding:6px 16px 7px; border-radius:999px; background:var(--red); border:2px solid var(--gold); color:var(--gold2); font-size:17px; font-weight:900; letter-spacing:2px; line-height:1.25; text-align:center; white-space:nowrap; box-shadow:0 4px 0 var(--red2);}
+  .nyx-spot .lb small{display:block; font-size:12px; font-weight:400; letter-spacing:1px; color:#FFE6C8;}
+  .nyx-spot.hot .lb:after{content:"點我玩"; position:absolute; right:-14px; top:-16px; padding:3px 8px; border-radius:999px; background:#fff; color:var(--red); font-size:12px; letter-spacing:1px; box-shadow:0 2px 6px rgba(0,0,0,.2); animation:nyx-pop 1.4s ease-in-out infinite;}
+  .nyx-spot .lb{position:relative;}
+  .sp-temple{left:23%; top:62%; width:30%;}
+  .sp-pen{left:77%; top:62%; width:30%;}
+  .sp-gold{left:50%; top:40%; width:14%;}
+  .sp-shop{left:27%; top:95%; width:17%;}
+  .sp-box{left:73%; top:95%; width:12%;}
+  .sp-gold .pd{position:relative; width:100%;}
+  .sp-gold .pd:before{content:""; position:absolute; left:50%; top:46%; width:230%; aspect-ratio:1; margin:-115% 0 0 -115%; border-radius:50%;
+    background:repeating-conic-gradient(rgba(255,255,255,.75) 0 7deg,transparent 7deg 22deg); -webkit-mask:radial-gradient(circle,#000 18%,transparent 66%); mask:radial-gradient(circle,#000 18%,transparent 66%); animation:nyx-spin 18s linear infinite; z-index:-1;}
+  .sp-gold .pd img{width:100%; display:block; animation:nyx-fl 3s ease-in-out infinite;}
+  .sp-gold .lb{background:linear-gradient(180deg,#F8DA7E,#E2AE3C); color:var(--red2); box-shadow:0 4px 0 #A9761F;}
+  .sp-gold .lb small{color:var(--red);}
+  /* 走來走去的羊貓、招財貓 */
+  .nyx-walk{position:absolute; z-index:2; transform:translate(-50%,-100%); pointer-events:none;}
+  .nyx-walk img{width:100%; display:block; animation:nyx-bob .5s ease-in-out infinite alternate;}
+  .nyx-walk.go{animation:nyx-go 14s linear infinite;}
+  .nyx-walk.go img{animation:nyx-bob .45s ease-in-out infinite alternate, nyx-turn 14s steps(1) infinite;}
+  .wk1{left:36%; top:80%; width:6.5%;} .wk2{left:56%; top:76%; width:5.6%; --d:150%; animation-delay:-5s!important;} .wk2 img{animation-delay:0s,-5s!important;}
+  .wk3{left:47%; top:66%; width:5.2%; animation-delay:-9s!important;} .wk3 img{animation-delay:0s,-9s!important;}
+  .lk{position:absolute; z-index:2; transform:translate(-50%,-100%); pointer-events:none;}
+  .lk img{position:relative; width:100%; display:block; transform-origin:50% 100%; animation:nyx-wave 1.6s ease-in-out infinite alternate; filter:drop-shadow(0 2px 3px rgba(140,70,10,.3));}
+  .lk:after{content:""; position:absolute; left:-12%; right:-12%; bottom:-10%; height:22%; border-radius:45%; background:#C6261F; border:2px solid #E9B949; z-index:-1;}
+  .lk1{left:6.5%; top:72%; width:7%;} .lk2{left:40%; top:96%; width:6.4%;} .lk3{left:93%; top:76%; width:6.6%;} .lk4{left:60%; top:44%; width:5.4%;} .lk2 img{animation-delay:-.8s;} .lk4 img{animation-delay:-.4s;}
+  .yb{position:absolute; z-index:1; transform:translate(-50%,-100%); pointer-events:none;}
+  .yb1{left:9%; top:96%; width:6%;} .yb2{left:88%; top:97%; width:5.5%;} .yb3{left:36%; top:44%; width:4.5%;}
+  @keyframes nyx-go{0%{transform:translate(-50%,-100%);} 50%{transform:translate(calc(-50% + var(--d,260%)),-100%);} 100%{transform:translate(-50%,-100%);}}
+  @keyframes nyx-turn{0%{transform:scaleX(-1);} 50%{transform:scaleX(1);}}
+  @keyframes nyx-bob{from{translate:0 0;} to{translate:0 -6%;}}
+  @keyframes nyx-wave{from{transform:rotate(-4deg);} to{transform:rotate(4deg);}}
+  @keyframes nyx-pop{0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);}}
+  @keyframes nyx-fl{0%,100%{transform:translateY(0);} 50%{transform:translateY(-5%);}}
+  /* 地圖下面：兩個遊戲怎麼玩 */
+  .nyx-two{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin:34px auto 0; max-width:1080px;}
+  .nyx-card{position:relative; background:var(--cream); color:var(--ink); border-radius:20px; padding:20px 22px 22px; text-align:left; border:3px solid var(--gold);}
+  .nyx-card .hd{display:flex; align-items:center; gap:12px;}
+  .nyx-card .hd img{width:74px; flex:none;}
+  .nyx-card h3{margin:0; font-size:22px; font-weight:900; letter-spacing:3px; color:var(--red);}
+  .nyx-card .sub{margin:2px 0 0; font-size:14px; color:#8B603A;}
+  .nyx-steps{margin:12px 0 0; padding:0; list-style:none; font-size:15px; line-height:1.75;}
+  .nyx-steps li{position:relative; margin:0 0 6px; padding:0 0 0 34px;}
+  .nyx-steps li i{position:absolute; left:0; top:1px; width:24px; height:24px; border-radius:50%; background:var(--red); color:#fff; font-style:normal; font-weight:700; font-size:13px; line-height:24px; text-align:center;}
+  .nyx-steps b{color:var(--red);}
+  .nyx-pts{display:flex; gap:8px; margin:10px 0 0;}
+  .nyx-pts span{flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 4px; border-radius:12px; background:#FBE7B7; font-size:13px;}
+  .nyx .nyx-pts img{width:34px;}
+  .nyx-pts b{color:var(--red); font-size:15px;}
+  .nyx-card .nyx-btn{margin-top:14px;}
+
+  /* ========== 4. 羊年胖胖貓 ========== */
+  .nyx-pd{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; margin:36px 0 0;}
+  .nyx-pd .main{border-radius:24px; overflow:hidden; box-shadow:0 16px 34px rgba(140,90,20,.25); border:4px solid #fff;}
+  .nyx-pd h3{margin:0; font-size:28px; font-weight:900; letter-spacing:4px; color:var(--red);}
+  .nyx-pd .k{margin:4px 0 0; font-size:14px; letter-spacing:2px; color:#B48A5C;}
+  .nyx-pd p{margin:14px 0 0; font-size:16px; line-height:1.9;}
+  .nyx-spec{margin:16px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .nyx-spec div{padding:14px 16px; border-radius:16px; background:var(--cream); border:2px solid var(--gold); font-size:14px; line-height:1.7;}
+  .nyx-spec b{display:block; font-size:17px; color:var(--red); letter-spacing:2px;}
+  .nyx-pd .hint{margin:14px 0 0; padding:10px 14px; border-radius:12px; background:#fff; border:1.5px dashed #D8B46A; font-size:14px; line-height:1.7;}
+  .nyx-pd .hint b{color:var(--red);}
+  .nyx-gal{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:34px 0 0;}
+  .nyx-gal img{width:100%; border-radius:18px; box-shadow:0 10px 22px rgba(140,90,20,.2);}
+
+  /* ========== 5. 活動辦法 ========== */
+  .nyx-rule{max-width:860px; margin:0 auto; padding:24px 28px; border-radius:18px; background:rgba(0,0,0,.16); color:#FFE9D6; font-size:14px; line-height:1.9;}
+  .nyx-rule h3{margin:0 0 6px; font-size:18px; letter-spacing:3px; color:var(--gold2);}
+  .nyx-rule ul{margin:0; padding:0 0 0 1.2em;}
+  .nyx-rule b{color:#fff;}
+  .nyx-end{margin:30px 0 0; text-align:center; color:var(--gold2); font-size:20px; font-weight:700; letter-spacing:6px;}
+  .nyx-end small{display:block; margin:6px 0 0; font-size:13px; letter-spacing:3px; color:#FFD9C4; font-weight:400;}
+
+  /* ========== 浮動快速按鈕：捲到下面還是點得到 ========== */
+  .nyx-dock{position:fixed; z-index:90; right:16px; top:50%; transform:translate(140%,-50%); display:flex; flex-direction:column; gap:10px; transition:transform .35s;}
+  .nyx-dock.on{transform:translate(0,-50%);}
+  .nyx-dock a{display:flex; flex-direction:column; align-items:center; width:84px; padding:8px 4px 9px; border-radius:18px; background:var(--cream); border:2px solid var(--gold); box-shadow:0 6px 16px rgba(0,0,0,.25); color:var(--red)!important; font-size:13px; font-weight:900; letter-spacing:1px; transition:transform .15s;}
+  .nyx-dock a:hover{transform:scale(1.06);}
+  .nyx-dock img{width:56px; margin:0 0 2px;}
+  .nyx-dock a.gd{background:var(--red); color:var(--gold2)!important;}
+
+  @media (prefers-reduced-motion:reduce){ .nyx-lt,.nyx-glow .ph,.nyx-glow:before,.nyx-glow:after,.nyx-glow .sp,.nyx-g .pic img,.nyx-g .pic:before,.nyx-map .lt,.sp-gold .pd:before,.sp-gold .pd img,.nyx-walk,.nyx-walk img,.lk img,.nyx-spot.hot .lb:after{animation:none;} }
+
+  /* ========== 手機 ========== */
+  @media (max-width:820px){
+    .nyx-sec{padding:50px 14px;}
+    .nyx-hero{padding:72px 14px 50px;}
+    .nyx-lt{width:38px;} .nyx-lt.l2,.nyx-lt.l3{display:none;}
+    .nyx .nyx-sy{width:280px;}
+    .nyx-hero h1{font-size:22px; letter-spacing:3px;}
+    .nyx-hero .lead{font-size:15px; text-align:left;}
+    /* 手機：金羊在上，兩個按鈕在下面並排 */
+    .nyx-stage{grid-template-columns:1fr 1fr; grid-template-areas:"g g" "l r"; gap:12px; margin-top:6px;}
+    .nyx-glow{grid-area:g; padding-top:40px;} .nyx-q.ql{grid-area:l;} .nyx-q.qr{grid-area:r;}
+    .nyx-glow:before{width:420px; height:420px; margin:-210px 0 0 -210px;} .nyx-glow:after{width:280px; height:280px; margin:-140px 0 0 -140px;}
+    .nyx-glow .ph{width:200px;}
+    .nyx-glow .badge{font-size:14px; padding:6px 14px;} .nyx-glow .nm{font-size:20px; padding:7px 16px;} .nyx-glow .nm span{font-size:14px;}
+    .nyx-q{width:auto; justify-self:stretch!important; padding:12px 8px 14px;} .nyx-q img{width:72px; height:58px;} .nyx-q b{font-size:18px; letter-spacing:1px;} .nyx-q em{padding:6px 16px; font-size:14px;}
+    .nyx-h h2{font-size:26px; letter-spacing:3px;} .nyx-h h2:before,.nyx-h h2:after{margin:0 8px;} .nyx-h p{font-size:15px;}
+    .nyx-sy2{width:300px;}
+    .nyx-three,.nyx-two{grid-template-columns:1fr; gap:34px;}
+    .nyx-g .pic{height:190px;} .nyx-g .pic img{width:130px;} .nyx-g .no{top:176px;}
+    .nyx-card{padding:18px 16px 20px;}
+    /* 手機地圖：直式 */
+    .nyx-map{aspect-ratio:3/4.7; border-radius:22px; margin-top:28px;}
+    .nyx-map .rd.d{display:none;} .nyx-map .rd.m{display:block;}
+    .nyx-map .lt{width:26px!important;} .nyx-map .lt:nth-of-type(3),.nyx-map .lt:nth-of-type(6){display:none;}
+    .nyx-spot .lb{font-size:14px; padding:5px 12px 6px;} .nyx-spot .lb small{font-size:11px;}
+    .nyx-spot.hot .lb:after{font-size:11px; right:-10px; top:-14px;}
+    .sp-gold{left:50%; top:28%; width:21%;}
+    .sp-temple{left:28%; top:55%; width:48%;}
+    .sp-pen{left:71%; top:78%; width:50%;}
+    .sp-shop{left:25%; top:95%; width:30%;}
+    .sp-box{left:78%; top:97.5%; width:19%;}
+    .wk1{left:16%; top:66%; width:12%;} .wk2{left:62%; top:47%; width:10%;} .wk3{left:44%; top:84%; width:10%;}
+    .lk1{left:12%; top:30%; width:13%;} .lk2{left:52%; top:99%; width:11%;} .lk3{left:88%; top:36%; width:12%;} .lk4{left:84%; top:52%; width:10%;}
+    .yb1{left:8%; top:82%; width:11%;} .yb2{left:90%; top:62%; width:10%;} .yb3{left:24%; top:22%; width:9%;}
+    .nyx-pd{grid-template-columns:1fr; gap:24px;}
+    .nyx-pd h3{font-size:24px;}
+    .nyx-gal{display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin:26px -14px 0; padding:0 14px 10px; scrollbar-width:none;} .nyx-gal img{flex:0 0 82%; scroll-snap-align:center; border-radius:14px;}
+    .nyx-pd .nyx-btn.big{display:block; text-align:center;}
+    .nyx-rule{padding:18px 18px;}
+    /* 手機：浮動按鈕改成底部一排 */
+    .nyx-dock{left:10px; right:10px; top:auto; bottom:calc(10px + env(safe-area-inset-bottom)); flex-direction:row; transform:translateY(160%);}
+    .nyx-dock.on{transform:none;}
+    .nyx-dock a{flex:1; width:auto; flex-direction:row; justify-content:center; gap:6px; padding:6px 8px; font-size:15px;}
+    .nyx-dock img{width:38px; margin:0;}
+  }
+</style>
+
+<div class="nyx">
+
+  <!-- 1. 主視覺 -->
+  <div class="nyx-sec red nyx-hero">
+    <img class="nyx-lt l1" src="https://niyan-game.pages.dev/assets/newyear/lantern.svg" alt="">
+    <img class="nyx-lt l2" src="https://niyan-game.pages.dev/assets/newyear/lantern.svg" alt="">
+    <img class="nyx-lt l3" src="https://niyan-game.pages.dev/assets/newyear/lantern.svg" alt="">
+    <img class="nyx-lt l4" src="https://niyan-game.pages.dev/assets/newyear/lantern.svg" alt="">
+    <div class="nyx-w nyx-hc">
+      <div class="nyx-brand">NIYAN CEMENT 泥研製所</div>
+      <div class="nyx-year">2027 羊年行大運</div>
+      <img class="nyx-sy" src="https://niyan-game.pages.dev/assets/newyear/sanyang.svg" alt="三羊開泰">
+      <h1>歡迎來到<b>泥研新年村</b></h1>
+      <p class="lead">羊貓們全都跑出來過年了！到<b>喵神廟</b>求一支新年籤，去<b>羊圈牧場</b>數羊衝排行，還有三隻<b>金羊貓</b>等你帶回家。</p>
+
+      <!-- 金羊貓置中＋光芒，左右兩個快速按鈕 -->
+      <div class="nyx-stage">
+        <a class="nyx-q ql" href="https://niyan-game.pages.dev/newyear/temple/?src=shopline" target="_blank" rel="noopener">
+          <img src="https://niyan-game.pages.dev/assets/newyear/temple.svg" alt=""><b>喵神廟</b><span>求一支新年籤</span><em>去求籤</em></a>
+        <div class="nyx-glow">
+          <span class="badge">三隻金羊貓等你帶回家</span>
+          <img class="ph" src="https://niyan-game.pages.dev/assets/newyear/gold-sheep.webp" alt="金羊貓公仔">
+          <i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i><i class="sp s4"></i>
+          <div class="nm">金羊貓公仔<span>約 8 公分</span></div>
+          <small>此為擺飾公仔，非擴香石</small>
+        </div>
+        <a class="nyx-q qr" href="https://niyan-game.pages.dev/newyear/sheep/?src=shopline" target="_blank" rel="noopener">
+          <img src="https://niyan-game.pages.dev/assets/newyear/sheepcat-gold.svg" alt=""><b>數羊遊戲</b><span>衝冠軍抱金羊</span><em>去數羊</em></a>
+      </div>
+      <div class="nyx-gift">玩遊戲就送官網 <b>95 折</b>優惠碼</div>
+    </div>
+  </div>
+
+  <!-- 2. 三羊開泰：三隻金羊貓 -->
+  <div class="nyx-sec sand" id="nyx-gold">
+    <div class="nyx-w">
+      <div class="nyx-h">
+        <div class="en">THREE GOLDEN GOATS</div>
+        <h2>三隻金羊貓</h2>
+        <p>三羊開泰，三種方法帶回家</p>
+      </div>
+      <div class="nyx-three">
+        <div class="nyx-g">
+          <div class="pic"><img src="https://niyan-game.pages.dev/assets/newyear/gold-sheep.webp" alt="金羊貓公仔"></div>
+          <span class="no">第一隻金羊</span>
+          <h3>數羊總冠軍</h3>
+          <p>到羊圈牧場數羊，活動期間<b>總排行第 1 名</b>直接抱走。不限次數，以個人最高分計算。</p>
+          <a class="nyx-btn" href="https://niyan-game.pages.dev/newyear/sheep/?src=shopline" target="_blank" rel="noopener">去數羊</a>
+        </div>
+        <div class="nyx-g">
+          <div class="pic"><img src="https://niyan-game.pages.dev/assets/newyear/gold-sheep.webp" alt="金羊貓公仔"></div>
+          <span class="no">第二隻金羊</span>
+          <h3>分享貼文抽</h3>
+          <p>到泥研製所粉絲專頁的新年活動貼文<b>留言＋分享</b>，就能參加抽獎。</p>
+          <!-- TODO：換成 FB 新年活動貼文網址 -->
+          <a class="nyx-btn" href="https://www.facebook.com/" target="_blank" rel="noopener">前往貼文</a>
+        </div>
+        <div class="nyx-g">
+          <div class="pic"><img src="https://niyan-game.pages.dev/assets/newyear/gold-sheep.webp" alt="金羊貓公仔"></div>
+          <span class="no">第三隻金羊</span>
+          <h3>買福袋抽</h3>
+          <p>活動期間在官網<b>購買新年福袋</b>，每一袋都有一次抽金羊貓的機會。</p>
+          <!-- TODO：換成福袋商品頁網址 -->
+          <a class="nyx-btn" href="https://www.niyan-cement.com/" target="_top">看福袋</a>
+        </div>
+      </div>
+      <div class="nyx-gnote"><b>金羊貓公仔・約 8 公分</b><small>此為擺飾公仔，非擴香石</small></div>
+    </div>
+  </div>
+
+  <!-- 3. 泥研新年村地圖 -->
+  <div class="nyx-sec red" id="nyx-games">
+    <div class="nyx-w">
+      <div class="nyx-h">
+        <div class="en">NIYAN NEW YEAR VILLAGE</div>
+        <h2>泥研新年村</h2>
+        <p>點地圖上的地方進去玩，玩完留下 Email 就送官網 <b style="color:var(--gold2)">95 折</b>優惠碼</p>
+      </div>
+      <div class="nyx-map">
+        <!-- 小路：電腦版、手機版各一條 -->
+        <svg class="rd d" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M8 66 C18 62 30 64 40 68 S60 74 70 68 S88 62 96 66" fill="none" stroke="#FFF6DE" stroke-width="7" stroke-linecap="round"/>
+          <path d="M50 70 C46 80 32 84 27 96 M50 70 C56 80 68 84 73 96 M50 70 L50 44" fill="none" stroke="#FFF6DE" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+        <svg class="rd m" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 30 C50 40 30 44 28 52 S46 62 50 66 S72 72 72 80 S52 92 50 100" fill="none" stroke="#FFF6DE" stroke-width="9" stroke-linecap="round"/>
+          <path d="M50 66 C40 72 32 78 28 88" fill="none" stroke="#FFF6DE" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <div class="str"></div>
+        <img class="lt" style="left:6%" src="https://niyan-game.pages.dev/assets/newyear/lantern.svg" alt="">
+        <img class="lt" style="left:22%" src="https://niyan-game.pages.dev/assets/newyear/lantern.svg" alt="">
+        <img class="lt" style="left:38%" src="https://niyan-game.pages.dev/assets/newyear/lantern.svg" alt="">
+        <img class="lt" style="left:58%" src="https://niyan-game.pages.dev/assets/newyear/lantern.svg" alt="">
+        <img class="lt" style="left:74%" src="https://niyan-game.pages.dev/assets/newyear/lantern.svg" alt="">
+        <img class="lt" style="left:90%" src="https://niyan-game.pages.dev/assets/newyear/lantern.svg" alt="">
+
+        <!-- 元寶、招財貓、羊貓 -->
+        <img class="yb yb1" src="https://niyan-game.pages.dev/assets/newyear/yuanbao.webp" alt="">
+        <img class="yb yb2" src="https://niyan-game.pages.dev/assets/newyear/yuanbao.webp" alt="">
+        <img class="yb yb3" src="https://niyan-game.pages.dev/assets/newyear/yuanbao.webp" alt="">
+        <div class="lk lk1"><img src="https://niyan-game.pages.dev/assets/newyear/lucky-fu.svg" alt=""></div>
+        <div class="lk lk2"><img src="https://niyan-game.pages.dev/assets/newyear/lucky-jin.svg" alt=""></div>
+        <div class="lk lk3"><img src="https://niyan-game.pages.dev/assets/newyear/lucky-jin.svg" alt=""></div>
+        <div class="lk lk4"><img src="https://niyan-game.pages.dev/assets/newyear/lucky-fu.svg" alt=""></div>
+        <div class="nyx-walk go wk1"><img src="https://niyan-game.pages.dev/assets/newyear/sheepcat-w.svg" alt=""></div>
+        <div class="nyx-walk go wk2"><img src="https://niyan-game.pages.dev/assets/newyear/sheepcat-grey.svg" alt=""></div>
+        <div class="nyx-walk go wk3"><img src="https://niyan-game.pages.dev/assets/newyear/sheepcat-gold.svg" alt=""></div>
+
+        <!-- 地點 -->
+        <a class="nyx-spot hot sp-temple" href="https://niyan-game.pages.dev/newyear/temple/?src=shopline" target="_blank" rel="noopener">
+          <img src="https://niyan-game.pages.dev/assets/newyear/temple.svg" alt="喵神廟">
+          <span class="lb">喵神廟<small>求新年籤・領 95 折</small></span>
+        </a>
+        <a class="nyx-spot hot sp-pen" href="https://niyan-game.pages.dev/newyear/sheep/?src=shopline" target="_blank" rel="noopener">
+          <svg viewBox="0 0 300 200" aria-hidden="true">
+            <rect x="20" y="186" width="270" height="10" rx="4" fill="#C98F2A"/>
+            <rect x="30" y="70" width="120" height="118" fill="#C6261F"/>
+            <path d="M16 74 L90 18 L164 74 Z" fill="#8E1512"/><path d="M16 74 L90 18 L164 74" fill="none" stroke="#E9B949" stroke-width="5" stroke-linejoin="round"/>
+            <rect x="62" y="116" width="56" height="72" fill="#FFF3D6" stroke="#E9B949" stroke-width="3"/><path d="M62 116 L118 188 M118 116 L62 188" stroke="#E9B949" stroke-width="3"/>
+            <rect x="78" y="38" width="24" height="24" transform="rotate(45 90 50)" fill="#E9B949"/><text x="90" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#B8221E" font-family="Microsoft JhengHei,sans-serif">福</text>
+            <g fill="#E9B949" stroke="#A9761F" stroke-width="2"><rect x="160" y="128" width="9" height="60" rx="2"/><rect x="216" y="128" width="9" height="60" rx="2"/><rect x="272" y="128" width="9" height="60" rx="2"/><rect x="152" y="140" width="138" height="9" rx="3"/><rect x="152" y="164" width="138" height="9" rx="3"/></g>
+            <image href="https://niyan-game.pages.dev/assets/newyear/sheepcat-w.svg" x="180" y="84" width="84" height="95"/>
+          </svg>
+          <span class="lb">羊圈牧場<small>數羊衝冠軍・抱金羊</small></span>
+        </a>
+        <a class="nyx-spot sp-gold" href="#nyx-gold">
+          <div class="pd"><img src="https://niyan-game.pages.dev/assets/newyear/gold-sheep.webp" alt="金羊貓公仔"></div>
+          <span class="lb">三隻金羊貓<small>看怎麼帶回家</small></span>
+        </a>
+        <a class="nyx-spot sp-shop" href="https://www.niyan-cement.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 150 120" aria-hidden="true">
+            <rect x="18" y="44" width="114" height="70" fill="#FFF3D6" stroke="#E9B949" stroke-width="2.5"/>
+            <path d="M8 46 h134 l-10 -22 h-114z" fill="#C6261F"/>
+            <g fill="#FFF6DE"><path d="M8 46 h16.75 v6 a8.4 8 0 0 1 -16.75 0z"/><path d="M41.5 46 h16.75 v6 a8.4 8 0 0 1 -16.75 0z"/><path d="M75 46 h16.75 v6 a8.4 8 0 0 1 -16.75 0z"/><path d="M108.5 46 h16.75 v6 a8.4 8 0 0 1 -16.75 0z"/></g>
+            <g fill="#C6261F"><path d="M24.75 46 h16.75 v6 a8.4 8 0 0 1 -16.75 0z"/><path d="M58.25 46 h16.75 v6 a8.4 8 0 0 1 -16.75 0z"/><path d="M91.75 46 h16.75 v6 a8.4 8 0 0 1 -16.75 0z"/><path d="M125.25 46 h16.75 v6 a8.4 8 0 0 1 -16.75 0z"/></g>
+            <rect x="30" y="66" width="40" height="30" fill="#FFF" stroke="#E9B949" stroke-width="2"/>
+            <circle cx="42" cy="86" r="7" fill="#F9F7F4" stroke="#8B603A"/><circle cx="58" cy="86" r="7" fill="#F2C24E" stroke="#B07A1C"/>
+            <rect x="86" y="66" width="30" height="48" fill="#8E1512"/><circle cx="110" cy="92" r="2" fill="#E9B949"/>
+            <rect x="38" y="4" width="74" height="18" rx="3" fill="#B8221E" stroke="#E9B949" stroke-width="2"/><text x="75" y="17.5" font-size="10.5" text-anchor="middle" fill="#F6D57A" letter-spacing="2" font-weight="700" font-family="Arial,sans-serif">NIYAN</text>
+          </svg>
+          <span class="lb">泥研雜貨店<small>逛官網</small></span>
+        </a>
+        <a class="nyx-spot sp-box" href="#nyx-box">
+          <svg viewBox="0 0 100 96" aria-hidden="true">
+            <path d="M50 22 C38 2 18 8 30 22 M50 22 C62 2 82 8 70 22" fill="none" stroke="#E9B949" stroke-width="6" stroke-linecap="round"/>
+            <rect x="10" y="40" width="80" height="54" rx="4" fill="#C6261F"/><rect x="4" y="22" width="92" height="22" rx="4" fill="#D63A2A"/>
+            <rect x="43" y="22" width="14" height="72" fill="#E9B949"/>
+            <text x="27" y="74" text-anchor="middle" font-size="16" font-weight="700" fill="#F6D57A" font-family="Microsoft JhengHei,sans-serif">福</text>
+            <text x="73" y="74" text-anchor="middle" font-size="16" font-weight="700" fill="#F6D57A" font-family="Microsoft JhengHei,sans-serif">羊</text>
+          </svg>
+          <span class="lb">羊年禮盒<small>白羊胖胖貓</small></span>
+        </a>
+      </div>
+
+      <div class="nyx-two">
+        <div class="nyx-card">
+          <div class="hd"><img src="https://niyan-game.pages.dev/assets/newyear/temple.svg" alt=""><div><h3>喵神廟求籤</h3><div class="sub">看看你 2027 的財運、人際、健康</div></div></div>
+          <ol class="nyx-steps">
+            <li><i>1</i>擲筊問喵神，擲到<b>聖筊</b>就能求籤</li>
+            <li><i>2</i>搖籤筒抽出新年籤，不滿意可以再抽</li>
+            <li><i>3</i>留下 Email 收下這支籤，領 <b>95 折</b>碼</li>
+            <li><i>4</i>用這組碼下單，我們把你的籤印成<b>籤詩小卡</b>，附在包裹裡</li>
+          </ol>
+          <a class="nyx-btn" href="https://niyan-game.pages.dev/newyear/temple/?src=shopline" target="_blank" rel="noopener">去求籤</a>
+        </div>
+        <div class="nyx-card">
+          <div class="hd"><img src="https://niyan-game.pages.dev/assets/newyear/sheepcat-gold.svg" alt="" style="width:58px"><div><h3>羊圈牧場數羊</h3><div class="sub">羊貓跳柵欄，商品不能跳</div></div></div>
+          <ol class="nyx-steps">
+            <li><i>1</i>羊貓走進地上的圓圈時<b>點一下</b>，讓牠跳過柵欄</li>
+            <li><i>2</i>混進羊群的泥研商品<b>不要點</b></li>
+            <li><i>3</i>點錯或漏數扣一顆心，3 顆用完就結束</li>
+          </ol>
+          <div class="nyx-pts">
+            <span><img src="https://niyan-game.pages.dev/assets/newyear/sheepcat-w.svg" alt="">白羊貓<b>+1</b></span>
+            <span><img src="https://niyan-game.pages.dev/assets/newyear/sheepcat-grey.svg" alt="">灰羊貓<b>+2</b></span>
+            <span><img src="https://niyan-game.pages.dev/assets/newyear/sheepcat-gold.svg" alt="">金羊貓<b>+5</b></span>
+          </div>
+          <a class="nyx-btn" href="https://niyan-game.pages.dev/newyear/sheep/?src=shopline" target="_blank" rel="noopener">去數羊</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 羊年胖胖貓 -->
+  <div class="nyx-sec sand" id="nyx-box">
+    <div class="nyx-w">
+      <div class="nyx-h">
+        <div class="en">2027 YEAR OF THE GOAT</div>
+        <h2>羊年限定胖胖貓</h2>
+        <p>新春送禮、開工大吉、犒賞自己都剛好</p>
+      </div>
+      <div class="nyx-pd">
+        <div class="main"><img src="https://niyan-game.pages.dev/assets/newyear/y-box-pink.webp" alt="財福滿盈禮盒" loading="lazy"></div>
+        <div>
+          <h3>三羊開泰 羊年喜氣洋洋胖胖貓</h3>
+          <div class="k">水泥手作擴香石・滴上精油，香氣滿屋</div>
+          <p>招財貓穿上綿羊小衣、戴上閃耀金角，招財手勢早已就位，胸前的「開泰」把滿滿財富抱進懷裡。</p>
+          <div class="nyx-spec">
+            <div><b>單入</b>羊年胖胖貓一隻<br>約 6×7×8 公分</div>
+            <div><b>財福滿盈禮盒</b>胖胖貓＋精油 10ml<br>檸檬／甜橙／茶樹 三選一</div>
+          </div>
+          <div class="hint">用新年村領到的 <b>95 折</b>碼下單，還會附上你的<b>喵神籤詩小卡</b>。</div>
+          <!-- TODO：換成羊年胖胖貓商品頁網址 -->
+          <a class="nyx-btn big" href="https://www.niyan-cement.com/" target="_top">帶羊年胖胖貓回家</a>
+        </div>
+      </div>
+      <div class="nyx-gal">
+        <img src="https://niyan-game.pages.dev/assets/newyear/y-meaning.webp" alt="三羊開泰 好運咩咩來" loading="lazy">
+        <img src="https://niyan-game.pages.dev/assets/newyear/y-detail.webp" alt="喜氣洋洋小細節" loading="lazy">
+        <img src="https://niyan-game.pages.dev/assets/newyear/y-gift.webp" alt="新春送禮推薦" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 活動辦法 -->
+  <div class="nyx-sec red">
+    <div class="nyx-w">
+      <div class="nyx-rule">
+        <h3>活動辦法</h3>
+        <ul>
+          <li>活動時間：<b>即日起 ～ 2027/2/20 23:59</b>（元宵節）</li>
+          <li>數羊總冠軍：活動期間個人最高分排名第 1 者獲得金羊貓；同分時先達到的人排前面。遊戲結束後留下 Email 登錄分數，才會列入排行榜</li>
+          <li>分享貼文抽、買福袋抽：活動結束後各抽出 1 位</li>
+          <li>得獎名單於活動結束後在官網及粉絲專頁公布，並以 Email 通知得獎者</li>
+          <li>求籤可以重抽，以最後一支為準；籤詩小卡印出後就不能再換</li>
+          <li>95 折優惠碼每位會員限用一次</li>
+          <li>泥研製所保有活動修改及解釋之權利</li>
+        </ul>
+      </div>
+      <div class="nyx-end">三羊開泰・新年快樂<small>泥研製所 NIYAN CEMENT</small></div>
+    </div>
+  </div>
+
+  <!-- 浮動快速按鈕 -->
+  <div class="nyx-dock" id="nyx-dock">
+    <a href="https://niyan-game.pages.dev/newyear/temple/?src=shopline" target="_blank" rel="noopener"><img src="https://niyan-game.pages.dev/assets/newyear/temple.svg" alt="">求籤</a>
+    <a class="gd" href="https://niyan-game.pages.dev/newyear/sheep/?src=shopline" target="_blank" rel="noopener"><img src="https://niyan-game.pages.dev/assets/newyear/sheepcat-gold.svg" alt="">數羊</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* 捲過主視覺才出現浮動按鈕；離開活動區就收起來 */
+  var dock=document.getElementById('nyx-dock'), box=document.querySelector('.nyx'), hero=box && box.querySelector('.nyx-hero');
+  if(!dock || !hero) return;
+  function upd(){
+    var h=hero.getBoundingClientRect(), b=box.getBoundingClientRect();
+    dock.classList.toggle('on', h.bottom < 80 && b.bottom > window.innerHeight * .6);
+  }
+  window.addEventListener('scroll', upd, {passive:true}); window.addEventListener('resize', upd); upd();
+})();
+</script>
