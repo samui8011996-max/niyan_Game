@@ -24,8 +24,8 @@ a{color:var(--brown);}
 @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
 @keyframes pop{0%{transform:scale(.6); opacity:0;}70%{transform:scale(1.05);}100%{transform:scale(1); opacity:1;}}
 
-/* 紙質感：細顆粒＋淡淡的纖維（2026-12-23 取代原本的水彩紙紋，那張太像水墨）*/
-.paper{position:fixed; inset:0; z-index:50; pointer-events:none; background:url(../assets/newyear/paper.webp) repeat; background-size:256px; opacity:.55;}
+/* 紙質感：細顆粒＋雜點，只蓋背景（z-index 1），卡片、按鈕、遊戲資訊都在上面 */
+.paper{position:fixed; inset:0; z-index:1; pointer-events:none; background:url(../assets/newyear/paper.webp) repeat; background-size:256px; opacity:.55;}
 
 /* 上方的紅燈籠串 */
 .lanterns{position:absolute; top:0; left:0; right:0; height:56px; pointer-events:none; z-index:3;
