@@ -84,18 +84,18 @@
     #temple{left:22%; top:54%; --w:250px;}
     #sheep{left:76%; top:58%; --w:275px;}
     #board{left:50%; top:54%; --w:130px;}
-    #shop{left:36%; top:92%; --w:200px;}
+    #shop{left:35%; top:84%; --w:200px;}
   }
 
   /* 招財貓：搖手，點了說吉祥話 */
-  .lucky{position:absolute; z-index:2; width:var(--w,min(13vw,60px)); transform:translate(-50%,-100%); padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent;}
+  .lucky{position:absolute; z-index:2; width:var(--w,min(10vw,46px)); transform:translate(-50%,-100%); padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent;}
   .lucky img{display:block; width:100%; transform-origin:50% 100%; animation:wave 1.8s ease-in-out infinite alternate; filter:drop-shadow(0 4px 3px rgba(90,70,40,.18));}
   .lucky:nth-of-type(2n) img{animation-delay:-.9s;}
   @keyframes wave{from{transform:rotate(-4deg);} to{transform:rotate(4deg);}}
-  #lk1{left:80%; top:30%;} #lk2{left:13%; top:62%;} #lk3{left:84%; top:78%;} #lk4{left:58%; top:95%;}
+  #lk1{left:80%; top:30%;} #lk2{left:13%; top:62%;} #lk3{left:84%; top:78%;} #lk4{left:58%; top:95%;} #lk5{left:10%; top:48%;} #lk6{left:90%; top:62%;}
   @media (min-aspect-ratio:1/1){
-    .lucky{--w:72px;}
-    #lk1{left:9%; top:82%;} #lk2{left:72%; top:74%;} #lk3{left:91%; top:86%;} #lk4{left:62%; top:90%;}
+    .lucky{--w:54px;}
+    #lk1{left:9%; top:82%;} #lk2{left:72%; top:74%;} #lk3{left:91%; top:86%;} #lk4{left:62%; top:90%;} #lk5{left:13%; top:68%;} #lk6{left:88%; top:70%;}
   }
   @media (prefers-reduced-motion:reduce){ .lucky img{animation:none;} }
 
@@ -155,10 +155,12 @@
   <img class="tree s" id="tr5" alt=""><img class="tree" id="tr6" alt=""><img class="tree s" id="tr7" alt="">
   <!-- 紙紋只蓋背景（天空、山、草地、道路、樹）；建築、羊、招財貓、標籤在紙紋上面 -->
   <div class="paper"></div>
-  <button type="button" class="lucky" id="lk1" data-cat="fu" aria-label="招財貓"><img alt=""></button>
-  <button type="button" class="lucky" id="lk2" data-cat="jin" aria-label="招財貓"><img alt=""></button>
-  <button type="button" class="lucky" id="lk3" data-cat="fu" aria-label="招財貓"><img alt=""></button>
-  <button type="button" class="lucky" id="lk4" data-cat="jin" aria-label="招財貓"><img alt=""></button>
+  <button type="button" class="lucky" id="lk1" data-cat="fu" data-color="pink" aria-label="招財貓"><img alt=""></button>
+  <button type="button" class="lucky" id="lk2" data-cat="jin" data-color="green" aria-label="招財貓"><img alt=""></button>
+  <button type="button" class="lucky" id="lk3" data-cat="fu" data-color="yellow" aria-label="招財貓"><img alt=""></button>
+  <button type="button" class="lucky" id="lk4" data-cat="jin" data-color="black" aria-label="招財貓"><img alt=""></button>
+  <button type="button" class="lucky" id="lk5" data-cat="fu" data-color="white" aria-label="招財貓"><img alt=""></button>
+  <button type="button" class="lucky" id="lk6" data-cat="jin" data-color="grey" aria-label="招財貓"><img alt=""></button>
 
   <a class="spot hot" id="temple" href="temple/">
     <!-- 鳥居＋胖胖貓（2026-12-23 由廟改成鳥居） -->
@@ -347,7 +349,7 @@
   /* ---------- 招財貓：點了說吉祥話 ---------- */
   var LUCKY = ['恭喜發財！', '招財進寶～', '羊年行大運！', '金運滿滿！', '福氣到你家！', '財源滾滾來～', '新年快樂，萬事如意！'];
   document.querySelectorAll('.lucky').forEach(function(b, i){
-    b.querySelector('img').src = NY.assetURL('luckycat-' + b.dataset.cat + '.svg');
+    b.querySelector('img').src = NY.assetURL('luckycat-' + b.dataset.cat + '-' + b.dataset.color + '.svg');
     b.addEventListener('click', function(e){
       e.stopPropagation();
       var old = b.querySelector('.bubble'); if (old) old.remove();
@@ -369,9 +371,9 @@
     '後面會出現長得很像我的商品，小心！',
     '新年快樂，羊年行大運！',
   ];
-  var KINDS = ['w', 'g', 'w', 'k'];
+  var KINDS = ['w', 'g', 'k'];   // 白、灰、金羊貓各一隻
   var map = $('#stage'), npcs = [];
-  KINDS.slice(0, innerWidth < 500 ? 3 : 4).forEach(function(k, i){
+  KINDS.forEach(function(k, i){
     var el = document.createElement('div'); el.className = 'npc idle';
     el.innerHTML = '<img alt="羊貓" src="' + NY.sheepURL(k) + '">';
     var n = { el:el, x:20 + Math.random() * 60, y:55 + Math.random() * 35 };
