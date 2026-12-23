@@ -80,12 +80,19 @@
   #sheep{left:66%; top:52%; --w:min(42vw,210px);}
   #board{left:62%; top:75%; --w:min(26vw,120px);}
   #shop{left:27%; top:88%; --w:min(42vw,175px);}
+  /* 商品去背圖：先只放圖，之後再接賣場 */
+  .prod{cursor:default;}
+  .prod img{display:block; width:var(--w,80px);}
+  #psheep img{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 4px 3px rgba(140,60,30,.22));}
+  #pbag img{filter:drop-shadow(0 4px 3px rgba(140,60,30,.22));}
+  #pbag{left:91%; top:98%; --w:min(13vw,56px);} #psheep{left:75%; top:97%; --w:min(15vw,62px);}
   /* 橫式（電腦） */
   @media (min-aspect-ratio:1/1){
     #temple{left:22%; top:54%; --w:250px;}
     #sheep{left:76%; top:58%; --w:275px;}
     #board{left:50%; top:54%; --w:130px;}
     #shop{left:35%; top:84%; --w:200px;}
+    #pbag{left:10%; top:90%; --w:78px;} #psheep{left:87%; top:74%; --w:88px;}
   }
 
   /* 招財貓：搖手，點了說吉祥話 */
@@ -96,7 +103,7 @@
   #lk1{left:80%; top:30%;} #lk2{left:13%; top:62%;} #lk3{left:84%; top:78%;} #lk4{left:58%; top:95%;} #lk5{left:10%; top:48%;} #lk6{left:90%; top:62%;}
   @media (min-aspect-ratio:1/1){
     .lucky{--w:54px;}
-    #lk1{left:9%; top:82%;} #lk2{left:72%; top:74%;} #lk3{left:91%; top:86%;} #lk4{left:62%; top:90%;} #lk5{left:13%; top:68%;} #lk6{left:88%; top:70%;}
+    #lk1{left:4%; top:68%;} #lk2{left:72%; top:74%;} #lk3{left:91%; top:86%;} #lk4{left:62%; top:90%;} #lk5{left:13%; top:68%;} #lk6{left:97%; top:46%;}
   }
   @media (prefers-reduced-motion:reduce){ .lucky img{animation:none;} }
 
@@ -231,6 +238,8 @@
     </svg>
     <span class="lb">泥研雜貨店<small>逛官網</small></span>
   </a>
+  <div class="spot prod" id="pbag"><img alt="新年福袋"><span class="lb">福袋</span></div>
+  <div class="spot prod" id="psheep"><img alt="羊貓擴香石"></div>
   </div>
 
 </div>
@@ -279,6 +288,7 @@
   $('#temple-cat').setAttribute('href', NY.assetURL('luckycat-fu-yellow.svg'));
   document.querySelectorAll('.tlogo').forEach(function(im){ im.setAttribute('href', NY.assetURL('logo-mizunoni.svg')); });
   $('#shop-logo').setAttribute('href', NY.assetURL('logo-niyan.svg'));
+  $('#pbag img').src = NY.assetURL('fubag.webp'); $('#psheep img').src = NY.assetURL('sheepcat-product.webp');
   /* 櫻花瓣 */
   (function(){
     var map = document.getElementById('map'), n = innerWidth > 800 ? 26 : 16;
