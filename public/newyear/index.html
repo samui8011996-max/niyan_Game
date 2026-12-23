@@ -266,17 +266,31 @@
   function layRoads(){
     var map = document.getElementById('map'), m = map.getBoundingClientRect(), W = m.width, H = m.height;
     function box(id){ var r = document.querySelector('#' + id + ' > svg').getBoundingClientRect(); return { x: r.left - m.left, y: r.top - m.top, w: r.width, h: r.height }; }
-    // 直的梯形：路口那端窄（垂直路的方向切），目的地那端寬、切成水平貼齊底座／門口
-    function band(J, D, wj, wd){
-      var dx = D[0] - J[0], dy = D[1] - J[1], len = Math.hypot(dx, dy) || 1, nx = -dy / len * wj / 2, ny = dx / len * wj / 2;
-      var pts = [[J[0] + nx, J[1] + ny], [D[0] + wd / 2 * (nx >= 0 ? 1 : -1), D[1]], [D[0] - wd / 2 * (nx >= 0 ? 1 : -1), D[1]], [J[0] - nx, J[1] - ny]];
-      return 'M' + pts.map(function(p){ return (p[0] / W * 100).toFixed(2) + ' ' + (p[1] / H * 100).toFixed(2); }).join(' L') + ' Z';
+    function band(J, D, wj, wd, sag){
+      var C = [(J[0] + D[0]) / 2, (J[1] + D[1]) / 2 + sag], L = [], R = [], N = 32;
+      for (var i = 0; i <= N; i++) {
+        var t = i / N, u = 1 - t;
+        var x = u*u*J[0] + 2*u*t*C[0] + t*t*D[0], y = u*u*J[1] + 2*u*t*C[1] + t*t*D[1];
+        var dx = 2*u*(C[0]-J[0]) + 2*t*(D[0]-C[0]), dy = 2*u*(C[1]-J[1]) + 2*t*(D[1]-C[1]), len = Math.hypot(dx, dy) || 1;
+        var hw = (wj + (wd - wj) * t * t) / 2, ux = -dy / len, uy = dx / len;
+        // 越接近終點，路的橫切面慢慢轉成水平（不急轉，邊緣才不會折出尖角）
+        var k = t < 0.65 ? 0 : (t - 0.65) / 0.35; k = k * k * (3 - 2 * k);
+        var sx = ux >= 0 ? 1 : -1; ux = ux * (1 - k) + sx * k; uy = uy * (1 - k); var ul = Math.hypot(ux, uy) || 1;
+        var nx = ux / ul * hw, ny = uy / ul * hw;
+        L.push([x + nx, y + ny]); R.push([x - nx, y - ny]);
+      }
+      var pts = L.concat(R.reverse()), f = function(p){ return (p[0] / W * 100).toFixed(2) + ' ' + (p[1] / H * 100).toFixed(2); };
+      // 終點加一個扁橢圓當圓頭，路像鋪到門口／底座前
+      var rx = wd / 2 * 1.08, ry = Math.max(6, wd * 0.12);
+      var cap = 'M' + f([D[0] - rx, D[1]]) + ' A' + (rx / W * 100).toFixed(2) + ' ' + (ry / H * 100).toFixed(2) + ' 0 1 0 ' + f([D[0] + rx, D[1]]) +
+                ' A' + (rx / W * 100).toFixed(2) + ' ' + (ry / H * 100).toFixed(2) + ' 0 1 0 ' + f([D[0] - rx, D[1]]) + ' Z';
+      return 'M' + pts.map(f).join(' L') + ' Z ' + cap;
     }
     var J = [W * 0.5, H * 0.6], t = box('temple'), p = box('sheep');
     var tl = t.x + t.w * 33 / 160, tr = t.x + t.w * 127 / 160, ty = t.y + t.h * 121 / 130;     // 鳥居兩柱底
     var dl = p.x + p.w * 44 / 170, dr = p.x + p.w * 70 / 170, dy = p.y + p.h * 112 / 130;       // 羊圈門口
-    document.getElementById('road-l').setAttribute('d', band(J, [(tl + tr) / 2, ty], W * 0.035, tr - tl));
-    document.getElementById('road-r').setAttribute('d', band(J, [(dl + dr) / 2, dy], W * 0.035, (dr - dl) * 1.3));
+    document.getElementById('road-l').setAttribute('d', band(J, [(tl + tr) / 2, ty], W * 0.035, tr - tl, H * 0.06));
+    document.getElementById('road-r').setAttribute('d', band(J, [(dl + dr) / 2, dy], W * 0.035, (dr - dl) * 1.3, H * 0.05));
   }
   layRoads(); addEventListener('resize', layRoads);
   var TREES = ['mtree-pine-light','mtree-bush','mtree-pine-dark','mtree-round','mtree-pine-mid'];
