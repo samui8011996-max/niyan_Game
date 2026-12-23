@@ -92,27 +92,28 @@
   <div class="title"><h1>泥研新年村</h1><p id="period">即日起至 2/20 元宵</p></div>
 
   <a class="spot hot" id="temple" href="temple/">
+    <!-- 鳥居＋胖胖貓（2026-12-23 由廟改成鳥居） -->
     <svg viewBox="0 0 160 130">
-      <rect x="18" y="116" width="124" height="10" rx="3" fill="#C9B79A"/>
-      <rect x="30" y="58" width="100" height="58" fill="#F3E7D2" stroke="#C9A77E" stroke-width="2"/>
-      <rect x="34" y="58" width="8" height="58" fill="#B3302E"/><rect x="118" y="58" width="8" height="58" fill="#B3302E"/>
-      <path d="M10 60 Q80 36 150 60 L136 48 Q80 22 24 48 Z" fill="#8B603A"/>
-      <path d="M24 48 Q80 22 136 48 L124 34 Q80 12 36 34 Z" fill="#A9774A"/>
-      <rect x="62" y="24" width="36" height="13" rx="2" fill="#B3302E" stroke="#C9A15B" stroke-width="1.5"/>
-      <ellipse cx="80" cy="104" rx="18" ry="12" fill="#EDC966" stroke="#B48A2C" stroke-width="1.5"/>
-      <path d="M66 86 L64 72 L74 80 Z M94 86 L96 72 L86 80 Z" fill="#EDC966" stroke="#B48A2C" stroke-width="1.5"/>
-      <ellipse cx="80" cy="88" rx="15" ry="12" fill="#F3D98A" stroke="#B48A2C" stroke-width="1.5"/>
-      <path d="M73 87 q2 -2 4 0 M83 87 q2 -2 4 0" stroke="#3E342C" stroke-width="1.5" fill="none"/>
+      <ellipse cx="80" cy="121" rx="62" ry="6" fill="#C9B79A"/>
+      <image href="" x="56" y="67" width="48" height="54" id="temple-cat"/>
+      <rect x="33" y="30" width="10" height="90" fill="#C6261F"/><rect x="117" y="30" width="10" height="90" fill="#C6261F"/>
+      <rect x="30" y="112" width="16" height="9" rx="1.5" fill="#3E342C"/><rect x="114" y="112" width="16" height="9" rx="1.5" fill="#3E342C"/>
+      <rect x="22" y="44" width="116" height="8" fill="#C6261F"/>
+      <path d="M8 14 Q80 26 152 14 L150 22 Q80 33 10 22 Z" fill="#3E342C"/>
+      <path d="M16 22 Q80 32 144 22 L144 30 Q80 39 16 30 Z" fill="#C6261F"/>
+      <rect x="70" y="27" width="20" height="36" rx="1.5" fill="#3E342C" stroke="#E9B949" stroke-width="1.5"/>
+      <g fill="#F6D57A" font-size="9" font-weight="700" text-anchor="middle"><text x="80" y="38">喵</text><text x="80" y="48">神</text><text x="80" y="58">籤</text></g>
     </svg>
-    <span class="lb">喵神廟<small>求新年籤・領 95 折</small></span>
+    <span class="lb">喵神籤<small>求新年籤・領 95 折</small></span>
   </a>
 
   <a class="spot hot" id="sheep" href="sheep/">
     <svg viewBox="0 0 170 130">
-      <rect x="20" y="40" width="70" height="72" fill="#C79B6D"/>
-      <path d="M12 42 L55 10 L98 42 Z" fill="#8B603A"/>
-      <rect x="42" y="70" width="26" height="42" fill="#FFFDF8"/><path d="M42 70 L68 112 M68 70 L42 112" stroke="#C79B6D" stroke-width="2"/>
-      <rect x="49" y="22" width="12" height="12" transform="rotate(45 55 28)" fill="#B3302E"/>
+      <!-- 房子沿用聖誕遊戲 houses.svg 左上那棟；窗格是透空的，後面墊暖黃當亮燈 -->
+      <svg x="0" y="26" width="110" height="86.2" viewBox="0 0 495 388">
+        <g fill="#FBE7B7"><rect x="125" y="246" width="23" height="27"/><rect x="156" y="246" width="23" height="27"/><rect x="314" y="246" width="23" height="27"/><rect x="344" y="246" width="24" height="27"/><rect x="156" y="280" width="23" height="27"/><rect x="345" y="280" width="23" height="28"/><rect x="125" y="281" width="24" height="26"/><rect x="314" y="281" width="24" height="26"/></g>
+        <image href="/assets/houses.svg" width="1371.47" height="1066.8"/>
+      </svg>
       <g fill="#A07A52" stroke="#7C5B3A" stroke-width="1.5">
         <rect x="96" y="84" width="6" height="30"/><rect x="128" y="84" width="6" height="30"/><rect x="158" y="84" width="6" height="30"/>
         <rect x="92" y="90" width="76" height="5"/><rect x="92" y="102" width="76" height="5"/></g>
@@ -189,6 +190,7 @@
   var esc = NY.esc;
   var url = function(svg){ return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); };
   $('#pen-sheep').setAttribute('href', NY.sheepURL('w'));
+  $('#temple-cat').setAttribute('href', NY.assetURL('luckycat-fu-yellow.svg'));
 
   // 帶著來源參數進各遊戲（common.js 也會用 sessionStorage 記住）
   if (NY.src) ['#temple', '#sheep'].forEach(function(id){ var a = $(id); a.href = a.getAttribute('href') + '?src=' + encodeURIComponent(NY.src); });
