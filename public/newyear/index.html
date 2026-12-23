@@ -38,6 +38,7 @@
   .hills{position:absolute; left:0; right:0; top:9%; height:16%; z-index:0; pointer-events:none; background:url(../assets/newyear/mountain.svg) repeat-x left bottom/auto 100%;}
   .tree{position:absolute; z-index:1; width:var(--w,min(12vw,56px)); transform:translate(-50%,-100%); pointer-events:none;
     filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 3px 2px rgba(140,60,30,.18));}
+  .map .paper{position:absolute; z-index:1;}
   .tree.s{--w:min(9vw,42px);}
   #tr1{left:7%; top:40%;} #tr2{left:53%; top:33%;} #tr3{left:93%; top:47%;} #tr4{left:90%; top:62%;} #tr5{left:46%; top:84%;} #tr6{left:6%; top:76%;} #tr7{left:62%; top:96%;}
   @media (min-aspect-ratio:1/1){
@@ -45,16 +46,16 @@
     #tr1{left:6%; top:52%;} #tr2{left:33%; top:44%;} #tr3{left:64%; top:46%;} #tr4{left:94%; top:60%;} #tr5{left:52%; top:76%;} #tr6{left:22%; top:96%;} #tr7{left:79%; top:97%;}
   }
   /* 直式（手機）位置 */
-  #temple{left:30%; top:40%; --w:min(36vw,150px);}
-  #sheep{left:70%; top:52%; --w:min(34vw,160px);}
-  #board{left:50%; top:66%; --w:min(22vw,92px);}
-  #shop{left:25%; top:84%; --w:min(32vw,130px);}
+  #temple{left:30%; top:40%; --w:min(44vw,195px);}
+  #sheep{left:66%; top:52%; --w:min(42vw,210px);}
+  #board{left:62%; top:75%; --w:min(26vw,120px);}
+  #shop{left:27%; top:88%; --w:min(42vw,175px);}
   /* 橫式（電腦） */
   @media (min-aspect-ratio:1/1){
-    #temple{left:22%; top:52%; --w:min(20vw,190px);}
-    #sheep{left:76%; top:56%; --w:min(22vw,210px);}
-    #board{left:50%; top:52%; --w:min(10vw,100px);}
-    #shop{left:36%; top:88%; --w:min(16vw,150px);}
+    #temple{left:22%; top:54%; --w:min(26vw,250px);}
+    #sheep{left:76%; top:58%; --w:min(28vw,275px);}
+    #board{left:50%; top:54%; --w:min(13vw,130px);}
+    #shop{left:36%; top:92%; --w:min(21vw,200px);}
   }
 
   /* 招財貓：搖手，點了說吉祥話 */
@@ -104,6 +105,8 @@
   </svg>
   <img class="tree" id="tr1" alt=""><img class="tree s" id="tr2" alt=""><img class="tree" id="tr3" alt=""><img class="tree s" id="tr4" alt="">
   <img class="tree s" id="tr5" alt=""><img class="tree" id="tr6" alt=""><img class="tree s" id="tr7" alt="">
+  <!-- 紙紋只蓋背景（天空、山、草地、道路、樹）；建築、羊、招財貓、標籤在紙紋上面 -->
+  <div class="paper"></div>
   <div class="lanterns"></div>
   <button type="button" class="lucky" id="lk1" data-cat="fu" aria-label="招財貓"><img alt=""></button>
   <button type="button" class="lucky" id="lk2" data-cat="jin" aria-label="招財貓"><img alt=""></button>
@@ -166,9 +169,9 @@
         <g fill="#FBE7B7"><rect x="218" y="116" width="24" height="27"/><rect x="251" y="116" width="24" height="27"/><rect x="217" y="151" width="25" height="24"/><rect x="251" y="151" width="25" height="24"/><rect x="123" y="214" width="23" height="22"/><rect x="153" y="214" width="23" height="22"/><rect x="317" y="214" width="23" height="22"/><rect x="347" y="214" width="23" height="22"/><rect x="123" y="244" width="23" height="23"/><rect x="153" y="244" width="23" height="23"/><rect x="317" y="244" width="23" height="23"/><rect x="347" y="244" width="23" height="23"/></g>
         <image href="/assets/houses.svg" x="-798" y="-710" width="1371.47" height="1066.8" filter="url(#house-deep)"/>
       </svg>
-      <!-- 招牌：深咖底＋金色 NIYAN LOGO -->
-      <rect x="44" y="11" width="62" height="15" rx="3" fill="#542916" stroke="#B79858" stroke-width="1.2"/>
-      <image href="" x="51" y="15.5" width="48" height="4.6" id="shop-logo"/>
+      <!-- 招牌：深咖底＋金色 NIYAN LOGO，掛在大門正上方 -->
+      <rect x="51" y="72" width="50" height="11" rx="2" fill="#542916" stroke="#B79858" stroke-width="1"/>
+      <image href="" x="55" y="75.6" width="42" height="4" id="shop-logo"/>
     </svg>
     <span class="lb">泥研雜貨店<small>逛官網</small></span>
   </a>
@@ -208,7 +211,6 @@
     </div>
   </div>
 </div>
-<div class="paper"></div>
 
 <script src="common.js"></script>
 <script>
