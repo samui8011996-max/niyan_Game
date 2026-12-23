@@ -10,26 +10,40 @@
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="common.css">
 <style>
-  html,body{background:#E9DDB4;}
+  html,body{background:#BCC965;}
   .map{position:fixed; inset:0; overflow:hidden;
     background:
-      radial-gradient(ellipse 60% 18% at 50% 28%, rgba(254,250,240,.6), transparent 70%),
-      linear-gradient(180deg,#C6DEE9 0%,#E3EFF3 22%,#EDE2BE 23%,#E4D4A4 100%);}
+      linear-gradient(180deg,#56B4E6 0%,#8ED0F0 14%,#C9EAF8 22%,#BCC965 22%,#B4C35E 100%);}
   .ground{position:absolute; inset:0; width:100%; height:100%;}
   .title{position:absolute; z-index:4; left:50%; top:58px; transform:translateX(-50%); text-align:center; pointer-events:none; white-space:nowrap;}
-  .title h1{margin:0; display:inline-block; padding:6px 22px; border-radius:12px; background:var(--red); color:#F1C166; font-size:20px; letter-spacing:6px; box-shadow:0 3px 0 #7A2C17;}
+  .title h1{margin:0; display:inline-block; padding:6px 22px; border-radius:12px; background:var(--red); color:#F2B84B; font-size:20px; letter-spacing:6px; box-shadow:0 3px 0 #8C2B20;}
   .title p{margin:6px 0 0; font-size:12px; color:var(--brown); font-weight:700;}
 
   .spot{position:absolute; z-index:2; transform:translate(-50%,-100%); display:flex; flex-direction:column; align-items:center; gap:2px;
     padding:0; border:0; background:none; cursor:pointer; text-decoration:none; color:var(--ink); -webkit-tap-highlight-color:transparent;}
-  .spot svg{display:block; width:var(--w,120px); height:auto; filter:drop-shadow(0 6px 4px rgba(90,70,40,.15)); transition:transform .15s;}
+  .spot svg{display:block; width:var(--w,120px); height:auto; transition:transform .15s; /* 白邊貼紙：八個方向各推一層白，再落一點陰影 */ filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 4px 3px rgba(140,60,30,.22));}
   .spot:hover svg,.spot:focus-visible svg{transform:translateY(-4px) scale(1.04);}
   .spot .lb{padding:3px 12px; border-radius:999px; background:var(--paper); border:1.5px solid var(--tea); font-size:13px; font-weight:700; white-space:nowrap; box-shadow:0 2px 0 rgba(0,0,0,.08);}
   .spot .lb small{display:block; font-size:10px; font-weight:400; color:var(--grey); text-align:center; letter-spacing:0;}
   .spot.hot .lb{background:var(--red); color:#fff; border-color:var(--red);}
-  .spot.hot .lb small{color:#F1C166;}
-  .spot.hot::after{content:""; position:absolute; top:-8px; right:8px; width:12px; height:12px; border-radius:50%; background:#F1C166; box-shadow:0 0 0 4px rgba(246,213,122,.35); animation:bob 1.6s ease-in-out infinite;}
+  .spot.hot .lb small{color:#F2B84B;}
+  .spot.hot::after{content:""; position:absolute; top:-8px; right:8px; width:12px; height:12px; border-radius:50%; background:#F2B84B; box-shadow:0 0 0 4px rgba(246,213,122,.35); animation:bob 1.6s ease-in-out infinite;}
 
+
+  /* 遠山（沿中秋小卡山的輪廓描成色塊＋漸層）＋樹（中秋小卡插畫）：只當背景裝飾，不擋點擊 */
+  .cloud{position:absolute; z-index:0; pointer-events:none; width:var(--w,160px); animation:drift 14s ease-in-out infinite alternate;}
+  .cloud svg{display:block; width:100%; height:auto;}
+  @keyframes drift{from{transform:translateX(-8px);}to{transform:translateX(8px);}}
+  #cl1{left:-2%; top:9%; --w:min(34vw,240px);} #cl2{left:66%; top:6%; --w:min(30vw,220px); animation-delay:-5s;} #cl3{left:34%; top:15%; --w:min(22vw,150px); animation-delay:-9s;} #cl4{left:84%; top:13%; --w:min(26vw,200px); animation-delay:-3s;}
+  .hills{position:absolute; left:0; right:0; top:9%; height:16%; z-index:0; pointer-events:none; background:url(../assets/newyear/mountain.svg) repeat-x left bottom/auto 100%;}
+  .tree{position:absolute; z-index:1; width:var(--w,min(12vw,56px)); transform:translate(-50%,-100%); pointer-events:none;
+    filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 3px 2px rgba(140,60,30,.18));}
+  .tree.s{--w:min(9vw,42px);}
+  #tr1{left:7%; top:40%;} #tr2{left:53%; top:33%;} #tr3{left:93%; top:47%;} #tr4{left:90%; top:62%;} #tr5{left:46%; top:84%;} #tr6{left:6%; top:76%;} #tr7{left:62%; top:96%;}
+  @media (min-aspect-ratio:1/1){
+    .tree{--w:min(5vw,70px);} .tree.s{--w:min(3.6vw,50px);}
+    #tr1{left:6%; top:52%;} #tr2{left:33%; top:44%;} #tr3{left:64%; top:46%;} #tr4{left:94%; top:60%;} #tr5{left:52%; top:76%;} #tr6{left:22%; top:96%;} #tr7{left:79%; top:97%;}
+  }
   /* 直式（手機）位置 */
   #temple{left:30%; top:40%; --w:min(36vw,150px);}
   #sheep{left:70%; top:52%; --w:min(34vw,160px);}
@@ -79,11 +93,17 @@
 </head>
 <body>
 <div class="map" id="map">
+  <div class="cloud" id="cl1" aria-hidden="true"><svg viewBox="0 0 200 80"><path d="M14 78 Q2 78 4 64 Q6 50 22 52 Q22 32 44 32 Q52 12 76 14 Q98 2 116 20 Q138 10 150 32 Q176 28 180 50 Q198 52 196 66 Q194 78 180 78 Z" fill="#fff"/><path d="M14 78 Q2 78 4 66 Q60 74 196 68 Q194 78 180 78 Z" fill="#E3F2FA"/></svg></div><div class="cloud" id="cl2" aria-hidden="true"><svg viewBox="0 0 200 80"><path d="M14 78 Q2 78 4 64 Q6 50 22 52 Q22 32 44 32 Q52 12 76 14 Q98 2 116 20 Q138 10 150 32 Q176 28 180 50 Q198 52 196 66 Q194 78 180 78 Z" fill="#fff"/><path d="M14 78 Q2 78 4 66 Q60 74 196 68 Q194 78 180 78 Z" fill="#E3F2FA"/></svg></div>
+  <div class="cloud" id="cl3" aria-hidden="true"><svg viewBox="0 0 200 80"><path d="M14 78 Q2 78 4 64 Q6 50 22 52 Q22 32 44 32 Q52 12 76 14 Q98 2 116 20 Q138 10 150 32 Q176 28 180 50 Q198 52 196 66 Q194 78 180 78 Z" fill="#fff"/><path d="M14 78 Q2 78 4 66 Q60 74 196 68 Q194 78 180 78 Z" fill="#E3F2FA"/></svg></div><div class="cloud" id="cl4" aria-hidden="true"><svg viewBox="0 0 200 80"><path d="M14 78 Q2 78 4 64 Q6 50 22 52 Q22 32 44 32 Q52 12 76 14 Q98 2 116 20 Q138 10 150 32 Q176 28 180 50 Q198 52 196 66 Q194 78 180 78 Z" fill="#fff"/><path d="M14 78 Q2 78 4 66 Q60 74 196 68 Q194 78 180 78 Z" fill="#E3F2FA"/></svg></div>
+  <div class="hills" aria-hidden="true"></div>
   <!-- 地面的小路 -->
   <svg class="ground" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M50 24 C40 40 62 48 50 60 S36 80 50 100" fill="none" stroke="#FEFAF0" stroke-width="9" stroke-linecap="round"/>
-    <path d="M50 60 C60 56 70 54 76 52 M50 60 C40 52 34 44 28 40" fill="none" stroke="#FEFAF0" stroke-width="5" stroke-linecap="round"/>
+    <!-- 主路：做成色塊，遠端平切在山腳、越遠越窄 -->
+    <path d="M48.40 23.50 L47.63 25.22 L46.99 26.40 L46.47 27.56 L46.06 28.68 L45.75 29.78 L45.53 30.86 L45.40 31.91 L45.35 32.94 L45.37 33.95 L45.46 34.93 L45.61 35.90 L45.81 36.85 L46.06 37.78 L46.35 38.69 L46.68 39.59 L47.03 40.48 L47.40 41.36 L47.78 42.22 L48.17 43.08 L48.56 43.92 L48.94 44.76 L49.31 45.59 L49.66 46.42 L49.98 47.25 L50.27 48.07 L50.52 48.89 L50.71 49.71 L50.86 50.53 L50.94 51.36 L50.96 52.18 L50.90 53.02 L50.77 53.86 L50.54 54.70 L50.22 55.56 L49.80 56.42 L49.27 57.30 L48.63 58.18 L47.86 59.08 L46.97 60.00 L46.03 60.92 L45.13 61.82 L44.27 62.71 L43.46 63.58 L42.68 64.45 L41.95 65.31 L41.27 66.17 L40.62 67.02 L40.02 67.87 L39.47 68.71 L38.96 69.56 L38.50 70.41 L38.08 71.26 L37.71 72.12 L37.39 72.98 L37.12 73.85 L36.90 74.74 L36.72 75.63 L36.60 76.54 L36.52 77.46 L36.50 78.40 L36.53 79.36 L36.60 80.34 L36.74 81.34 L36.92 82.36 L37.16 83.41 L37.46 84.48 L37.80 85.58 L38.21 86.71 L38.67 87.87 L39.18 89.07 L39.75 90.30 L40.38 91.56 L41.07 92.87 L41.82 94.21 L42.62 95.59 L43.49 97.02 L44.41 98.48 L45.40 100.00 L54.60 100.00 L53.50 98.48 L52.45 97.02 L51.48 95.59 L50.56 94.21 L49.71 92.87 L48.92 91.56 L48.19 90.30 L47.52 89.07 L46.91 87.87 L46.36 86.71 L45.87 85.58 L45.44 84.48 L45.06 83.41 L44.74 82.36 L44.47 81.34 L44.26 80.34 L44.11 79.36 L44.00 78.40 L43.95 77.46 L43.96 76.54 L44.01 75.63 L44.11 74.74 L44.27 73.85 L44.47 72.98 L44.73 72.12 L45.03 71.26 L45.38 70.41 L45.77 69.56 L46.22 68.71 L46.70 67.87 L47.24 67.02 L47.81 66.17 L48.43 65.31 L49.10 64.45 L49.80 63.58 L50.55 62.71 L51.34 61.82 L52.16 60.92 L53.03 60.00 L53.85 59.08 L54.55 58.18 L55.12 57.30 L55.58 56.42 L55.94 55.56 L56.19 54.70 L56.35 53.86 L56.42 53.02 L56.41 52.18 L56.33 51.36 L56.18 50.53 L55.97 49.71 L55.71 48.89 L55.40 48.07 L55.04 47.25 L54.66 46.42 L54.24 45.59 L53.81 44.76 L53.36 43.92 L52.91 43.08 L52.45 42.22 L52.00 41.36 L51.56 40.48 L51.14 39.59 L50.74 38.69 L50.38 37.78 L50.06 36.85 L49.78 35.90 L49.56 34.93 L49.39 33.95 L49.29 32.94 L49.26 31.91 L49.31 30.86 L49.44 29.78 L49.67 28.68 L49.99 27.56 L50.42 26.40 L50.96 25.22 L51.60 23.50 Z" fill="#FDEBD5"/>
+    <path d="M50 60 C60 56 70 54 76 52 M50 60 C40 52 34 44 28 40" fill="none" stroke="#FDEBD5" stroke-width="5" stroke-linecap="round"/>
   </svg>
+  <img class="tree" id="tr1" alt=""><img class="tree s" id="tr2" alt=""><img class="tree" id="tr3" alt=""><img class="tree s" id="tr4" alt="">
+  <img class="tree s" id="tr5" alt=""><img class="tree" id="tr6" alt=""><img class="tree s" id="tr7" alt="">
   <div class="lanterns"></div>
   <button type="button" class="lucky" id="lk1" data-cat="fu" aria-label="招財貓"><img alt=""></button>
   <button type="button" class="lucky" id="lk2" data-cat="jin" aria-label="招財貓"><img alt=""></button>
@@ -94,15 +114,15 @@
   <a class="spot hot" id="temple" href="temple/">
     <!-- 鳥居＋胖胖貓（2026-12-23 由廟改成鳥居） -->
     <svg viewBox="0 0 160 130">
-      <ellipse cx="80" cy="121" rx="62" ry="6" fill="#C9B79A"/>
+      <ellipse cx="80" cy="121" rx="62" ry="6" fill="#E9AF80"/>
       <image href="" x="56" y="67" width="48" height="54" id="temple-cat"/>
-      <rect x="33" y="30" width="10" height="90" fill="#A13A1E"/><rect x="117" y="30" width="10" height="90" fill="#A13A1E"/>
+      <rect x="33" y="30" width="10" height="90" fill="#B8402E"/><rect x="117" y="30" width="10" height="90" fill="#B8402E"/>
       <rect x="30" y="112" width="16" height="9" rx="1.5" fill="#3E342C"/><rect x="114" y="112" width="16" height="9" rx="1.5" fill="#3E342C"/>
-      <rect x="22" y="44" width="116" height="8" fill="#A13A1E"/>
+      <rect x="22" y="44" width="116" height="8" fill="#B8402E"/>
       <path d="M6 10 Q80 22 154 10 L151 21 Q80 33 9 21 Z" fill="#3E342C"/>
-      <path d="M16 22 Q80 32 144 22 L144 30 Q80 39 16 30 Z" fill="#A13A1E"/>
+      <path d="M16 22 Q80 32 144 22 L144 30 Q80 39 16 30 Z" fill="#B8402E"/>
       <rect x="70" y="27" width="20" height="36" rx="1.5" fill="#3E342C" stroke="#E9B949" stroke-width="1.5"/>
-      <g fill="#F1C166" font-size="9" font-weight="700" text-anchor="middle"><text x="80" y="38">喵</text><text x="80" y="48">神</text><text x="80" y="58">籤</text></g>
+      <g fill="#F2B84B" font-size="9" font-weight="700" text-anchor="middle"><text x="80" y="38">喵</text><text x="80" y="48">神</text><text x="80" y="58">籤</text></g>
       <image href="" x="65" y="17.6" width="30" height="8.6" id="temple-logo"/>
     </svg>
     <span class="lb">喵神籤<small>求新年籤・領 95 折</small></span>
@@ -111,7 +131,7 @@
   <a class="spot hot" id="sheep" href="sheep/">
     <svg viewBox="0 0 170 130">
       <!-- 房子沿用聖誕遊戲 houses.svg 左上那棟；窗格是透空的，後面墊暖黃當亮燈 -->
-      <svg x="0" y="26" width="110" height="86.2" viewBox="0 0 495 388">
+      <svg x="0" y="34" width="110" height="78.2" viewBox="0 0 495 352">
         <g fill="#FBE7B7"><rect x="125" y="246" width="23" height="27"/><rect x="156" y="246" width="23" height="27"/><rect x="314" y="246" width="23" height="27"/><rect x="344" y="246" width="24" height="27"/><rect x="156" y="280" width="23" height="27"/><rect x="345" y="280" width="23" height="28"/><rect x="125" y="281" width="24" height="26"/><rect x="314" y="281" width="24" height="26"/></g>
         <filter id="house-deep"><feColorMatrix type="matrix" values="0.8 0 0 0 0  0 0.74 0 0 0  0 0 0.68 0 0  0 0 0 1 0"/></filter>
         <image href="/assets/houses.svg" width="1371.47" height="1066.8" filter="url(#house-deep)"/>
@@ -119,7 +139,7 @@
         <rect x="216.5" y="257.5" width="61" height="94" fill="#7A4A22"/>
         <path d="M231.7 259 V351 M247 259 V351 M262.3 259 V351" stroke="#542916" stroke-width="3"/>
         <path d="M218 278 H276 M218 330 H276" stroke="#542916" stroke-width="4"/>
-        <circle cx="267" cy="306" r="4.5" fill="#F1C166"/>
+        <circle cx="267" cy="306" r="4.5" fill="#F2B84B"/>
       </svg>
       <g fill="#A07A52" stroke="#7C5B3A" stroke-width="1.5">
         <rect x="96" y="84" width="6" height="30"/><rect x="128" y="84" width="6" height="30"/><rect x="158" y="84" width="6" height="30"/>
@@ -134,7 +154,7 @@
       <rect x="14" y="40" width="6" height="58" fill="#8B603A"/><rect x="70" y="40" width="6" height="58" fill="#8B603A"/>
       <rect x="6" y="8" width="78" height="56" rx="4" fill="#C79B6D" stroke="#8B603A" stroke-width="2"/>
       <rect x="14" y="16" width="30" height="22" fill="#FFFDF8"/><rect x="48" y="16" width="28" height="16" fill="#F8E9C2"/><rect x="24" y="42" width="40" height="16" fill="#FFFDF8"/>
-      <circle cx="29" cy="16" r="2.5" fill="#A13A1E"/><circle cx="62" cy="16" r="2.5" fill="#A13A1E"/><circle cx="44" cy="42" r="2.5" fill="#A13A1E"/>
+      <circle cx="29" cy="16" r="2.5" fill="#B8402E"/><circle cx="62" cy="16" r="2.5" fill="#B8402E"/><circle cx="44" cy="42" r="2.5" fill="#B8402E"/>
     </svg>
     <span class="lb">公告欄<small>排行榜・中獎・規則</small></span>
   </button>
@@ -142,7 +162,7 @@
   <a class="spot" id="shop" href="https://www.niyan-cement.com/" target="_blank" rel="noopener">
     <svg viewBox="0 0 150 120">
       <!-- 房子沿用聖誕遊戲 houses.svg 右下那棟（圓拱木門＋樹叢），加深顏色、窗戶點燈 -->
-      <svg x="8" y="24" width="134" height="94.7" viewBox="0 0 495 350">
+      <svg x="8" y="31" width="134" height="88" viewBox="0 0 495 325">
         <g fill="#FBE7B7"><rect x="218" y="116" width="24" height="27"/><rect x="251" y="116" width="24" height="27"/><rect x="217" y="151" width="25" height="24"/><rect x="251" y="151" width="25" height="24"/><rect x="123" y="214" width="23" height="22"/><rect x="153" y="214" width="23" height="22"/><rect x="317" y="214" width="23" height="22"/><rect x="347" y="214" width="23" height="22"/><rect x="123" y="244" width="23" height="23"/><rect x="153" y="244" width="23" height="23"/><rect x="317" y="244" width="23" height="23"/><rect x="347" y="244" width="23" height="23"/></g>
         <image href="/assets/houses.svg" x="-798" y="-710" width="1371.47" height="1066.8" filter="url(#house-deep)"/>
       </svg>
@@ -200,6 +220,8 @@
   $('#temple-cat').setAttribute('href', NY.assetURL('luckycat-fu-yellow.svg'));
   $('#temple-logo').setAttribute('href', NY.assetURL('logo-mizunoni.svg'));
   $('#shop-logo').setAttribute('href', NY.assetURL('logo-niyan.svg'));
+  var TREES = ['mtree-pine-light','mtree-bush','mtree-pine-dark','mtree-round','mtree-pine-mid'];
+  document.querySelectorAll('.tree').forEach(function(t, i){ t.src = NY.assetURL(TREES[i % TREES.length] + '.webp'); });
 
   // 帶著來源參數進各遊戲（common.js 也會用 sessionStorage 記住）
   if (NY.src) ['#temple', '#sheep'].forEach(function(id){ var a = $(id); a.href = a.getAttribute('href') + '?src=' + encodeURIComponent(NY.src); });

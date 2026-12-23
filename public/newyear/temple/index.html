@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="../common.css">
 <style>
-  html,body{background:#F5EED8;}
+  html,body{background:#F6CDA4;}
   body{overflow-y:auto; height:auto; min-height:100%;}
   .scene{position:relative; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; align-items:center; padding:64px 16px calc(70px + env(safe-area-inset-bottom));}
   .temple{width:100%; max-width:420px; flex:0 0 auto;}
@@ -68,12 +68,12 @@
       <rect x="40" y="200" width="320" height="16" rx="4" fill="#C9B79A"/>
       <rect x="60" y="188" width="280" height="14" rx="3" fill="#D8C8AC"/>
       <rect x="80" y="96" width="240" height="94" fill="#F3E7D2" stroke="#C9A77E" stroke-width="2"/>
-      <rect x="86" y="96" width="14" height="92" fill="#A13A1E"/><rect x="300" y="96" width="14" height="92" fill="#A13A1E"/>
+      <rect x="86" y="96" width="14" height="92" fill="#B8402E"/><rect x="300" y="96" width="14" height="92" fill="#B8402E"/>
       <path d="M40 98 Q200 70 360 98 L340 84 Q200 52 60 84 Z" fill="#8B603A"/>
       <path d="M60 84 Q200 52 340 84 L320 66 Q200 38 80 66 Z" fill="#A9774A"/>
       <path d="M40 98 q-10 -4 -14 -14 q10 2 18 8z M360 98 q10 -4 14 -14 q-10 2 -18 8z" fill="#8B603A"/>
-      <rect x="168" y="54" width="64" height="20" rx="3" fill="#A13A1E" stroke="#C9A15B" stroke-width="2"/>
-      <text x="200" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#F1C166" letter-spacing="3">喵神廟</text>
+      <rect x="168" y="54" width="64" height="20" rx="3" fill="#B8402E" stroke="#C9A15B" stroke-width="2"/>
+      <text x="200" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#F2B84B" letter-spacing="3">喵神廟</text>
       <!-- 喵神 -->
       <g class="god">
         <ellipse cx="200" cy="164" rx="40" ry="26" fill="#EDC966" stroke="#B48A2C" stroke-width="2"/>
@@ -82,8 +82,8 @@
         <path d="M186 126 q4 -4 8 0 M206 126 q4 -4 8 0" stroke="#3E342C" stroke-width="2.2" fill="none" stroke-linecap="round"/>
         <path d="M198 133 l4 0 l-2 2.5z" fill="#D9776A"/>
         <g fill="#F0A595" opacity=".5"><ellipse cx="182" cy="136" rx="5" ry="3"/><ellipse cx="218" cy="136" rx="5" ry="3"/></g>
-        <circle cx="200" cy="108" r="5" fill="#A13A1E"/>
-        <rect x="186" y="156" width="28" height="16" rx="3" fill="#A13A1E"/><text x="200" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#F1C166">福</text>
+        <circle cx="200" cy="108" r="5" fill="#B8402E"/>
+        <rect x="186" y="156" width="28" height="16" rx="3" fill="#B8402E"/><text x="200" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#F2B84B">福</text>
       </g>
       <!-- 香爐 -->
       <path d="M120 186 h40 l-4 -18 h-32z" fill="#8B603A"/><path d="M134 168 v-16 M140 168 v-20 M146 168 v-16" stroke="#7A5A25" stroke-width="1.5"/>
@@ -117,11 +117,11 @@
       <h1>聖筊！喵神答應了</h1>
       <p class="sub" style="margin-bottom:0">搖一搖籤筒，抽出你的新年籤</p>
       <svg class="tube" id="tube" viewBox="0 0 110 150">
-        <g class="stick"><rect x="49" y="6" width="10" height="70" rx="3" fill="#C9A15B" stroke="#8B603A" stroke-width="1.5"/><rect x="49" y="6" width="10" height="14" rx="3" fill="#A13A1E"/></g>
+        <g class="stick"><rect x="49" y="6" width="10" height="70" rx="3" fill="#C9A15B" stroke="#8B603A" stroke-width="1.5"/><rect x="49" y="6" width="10" height="14" rx="3" fill="#B8402E"/></g>
         <g fill="#D9B98C" stroke="#8B603A" stroke-width="1.2"><rect x="30" y="22" width="8" height="50" rx="3"/><rect x="40" y="16" width="8" height="56" rx="3"/><rect x="62" y="18" width="8" height="54" rx="3"/><rect x="72" y="24" width="8" height="48" rx="3"/></g>
-        <path d="M22 56 h66 l-6 88 h-54z" fill="#A13A1E" stroke="#7A2C17" stroke-width="2"/>
+        <path d="M22 56 h66 l-6 88 h-54z" fill="#B8402E" stroke="#8C2B20" stroke-width="2"/>
         <rect x="22" y="52" width="66" height="10" rx="3" fill="#C9A15B"/>
-        <text x="55" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#F1C166">籤</text>
+        <text x="55" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#F2B84B">籤</text>
       </svg>
       <button type="button" class="btn" id="shakeBtn">搖籤筒</button>
       <p class="err" id="drawErr"></p>
@@ -187,8 +187,8 @@
   if (NY.closed()) { $('#s1 .sub').innerHTML = '新年活動已經在 2/20 元宵結束，<br>謝謝大家來求籤！'; $('#goThrow').hidden = true; }
 
   /* ---------- 擲筊：平面朝上＝「陽」，凸面朝上＝「陰」；一陰一陽＝聖筊 ---------- */
-  var FLAT = '<path d="M4 30 Q32 -6 60 30 Z" fill="#C0392B" stroke="#7A2C17" stroke-width="2"/><path d="M10 28 Q32 4 54 28" fill="none" stroke="#C9654A" stroke-width="2"/>';
-  var ROUND = '<path d="M4 18 Q32 -10 60 18 Q32 34 4 18 Z" fill="#A13A1E" stroke="#7A2C17" stroke-width="2"/><ellipse cx="26" cy="10" rx="10" ry="3" fill="#C9654A" opacity=".7"/>';
+  var FLAT = '<path d="M4 30 Q32 -6 60 30 Z" fill="#C0392B" stroke="#8C2B20" stroke-width="2"/><path d="M10 28 Q32 4 54 28" fill="none" stroke="#D9705A" stroke-width="2"/>';
+  var ROUND = '<path d="M4 18 Q32 -10 60 18 Q32 34 4 18 Z" fill="#B8402E" stroke="#8C2B20" stroke-width="2"/><ellipse cx="26" cy="10" rx="10" ry="3" fill="#D9705A" opacity=".7"/>';
   var b1 = $('.b1'), b2 = $('.b2');
   function setFaces(a, b){ b1.innerHTML = a ? FLAT : ROUND; b2.innerHTML = b ? FLAT : ROUND; }
   setFaces(true, false);
