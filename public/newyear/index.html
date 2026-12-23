@@ -39,12 +39,24 @@
   .tree{position:absolute; z-index:1; width:var(--w,min(12vw,56px)); transform:translate(-50%,-100%); pointer-events:none;
     filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 3px 2px rgba(140,60,30,.18));}
   .map .paper{position:absolute; z-index:1;}
+  /* 山腳櫻花樹：一叢一叢，有疏有密 */
+  .sakura{position:absolute; z-index:1; width:calc(var(--sw,min(8vw,36px)) * var(--f,1)); transform:translate(-50%,-100%); pointer-events:none;
+    filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff);}
+  .stage{position:absolute; inset:0;}
+  @media (min-aspect-ratio:1/1){
+    /* 電腦版：畫布固定 1280×760，用 --k 等比例放大到蓋滿畫面（比例不同時裁掉一點邊） */
+    .stage{inset:auto; left:50%; top:50%; width:1280px; height:760px; transform:translate(-50%,-50%) scale(var(--k,1));
+      background:linear-gradient(180deg,#56B4E6 0%,#8ED0F0 14%,#C9EAF8 22%,#BCC965 22%,#B4C35E 100%);}
+    #cl1{--w:240px;} #cl2{--w:220px;} #cl3{--w:150px;} #cl4{--w:200px;}
+    .npc{width:64px;}
+    .sakura{--sw:44px;}
+  }
   .roads-ai{display:none;}
   @media (min-aspect-ratio:1/1){ .roads-ai{display:inline;} .roads-auto{display:none;} }
   .tree.s{--w:min(9vw,42px);}
   #tr1{left:7%; top:40%;} #tr2{left:53%; top:33%;} #tr3{left:93%; top:47%;} #tr4{left:90%; top:62%;} #tr5{left:46%; top:84%;} #tr6{left:6%; top:76%;} #tr7{left:62%; top:96%;}
   @media (min-aspect-ratio:1/1){
-    .tree{--w:min(5vw,70px);} .tree.s{--w:min(3.6vw,50px);}
+    .tree{--w:64px;} .tree.s{--w:46px;}
     #tr1{left:6%; top:52%;} #tr2{left:33%; top:44%;} #tr3{left:64%; top:46%;} #tr4{left:94%; top:60%;} #tr5{left:52%; top:76%;} #tr6{left:22%; top:96%;} #tr7{left:79%; top:97%;}
   }
 
@@ -63,10 +75,10 @@
   #shop{left:27%; top:88%; --w:min(42vw,175px);}
   /* 橫式（電腦） */
   @media (min-aspect-ratio:1/1){
-    #temple{left:22%; top:54%; --w:min(26vw,250px);}
-    #sheep{left:76%; top:58%; --w:min(28vw,275px);}
-    #board{left:50%; top:54%; --w:min(13vw,130px);}
-    #shop{left:36%; top:92%; --w:min(21vw,200px);}
+    #temple{left:22%; top:54%; --w:250px;}
+    #sheep{left:76%; top:58%; --w:275px;}
+    #board{left:50%; top:54%; --w:130px;}
+    #shop{left:36%; top:92%; --w:200px;}
   }
 
   /* 招財貓：搖手，點了說吉祥話 */
@@ -76,7 +88,7 @@
   @keyframes wave{from{transform:rotate(-4deg);} to{transform:rotate(4deg);}}
   #lk1{left:80%; top:30%;} #lk2{left:13%; top:62%;} #lk3{left:84%; top:78%;} #lk4{left:58%; top:95%;}
   @media (min-aspect-ratio:1/1){
-    .lucky{--w:min(6vw,72px);}
+    .lucky{--w:72px;}
     #lk1{left:9%; top:82%;} #lk2{left:62%; top:34%;} #lk3{left:91%; top:86%;} #lk4{left:62%; top:90%;}
   }
   @media (prefers-reduced-motion:reduce){ .lucky img{animation:none;} }
@@ -105,6 +117,10 @@
 </head>
 <body>
 <div class="map" id="map">
+  <div class="lanterns"></div>
+  <div class="title"><h1>泥研新年村</h1><p id="period">即日起至 2/20 元宵</p></div>
+  <!-- 場景畫布：電腦版固定 1280×760 整張等比例縮放，路和建築永遠對齊；手機版就是整個畫面 -->
+  <div class="stage" id="stage">
   <!-- 建築雜點材質：喵神和羊圈裡的羊不套，疊在最上面保持乾淨 -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="speck" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="5" result="n"/>
@@ -117,6 +133,7 @@
   <div class="cloud" id="cl1" aria-hidden="true"><svg viewBox="0 0 200 80"><path d="M14 78 Q2 78 4 64 Q6 50 22 52 Q22 32 44 32 Q52 12 76 14 Q98 2 116 20 Q138 10 150 32 Q176 28 180 50 Q198 52 196 66 Q194 78 180 78 Z" fill="#fff"/><path d="M14 78 Q2 78 4 66 Q60 74 196 68 Q194 78 180 78 Z" fill="#E3F2FA"/></svg></div><div class="cloud" id="cl2" aria-hidden="true"><svg viewBox="0 0 200 80"><path d="M14 78 Q2 78 4 64 Q6 50 22 52 Q22 32 44 32 Q52 12 76 14 Q98 2 116 20 Q138 10 150 32 Q176 28 180 50 Q198 52 196 66 Q194 78 180 78 Z" fill="#fff"/><path d="M14 78 Q2 78 4 66 Q60 74 196 68 Q194 78 180 78 Z" fill="#E3F2FA"/></svg></div>
   <div class="cloud" id="cl3" aria-hidden="true"><svg viewBox="0 0 200 80"><path d="M14 78 Q2 78 4 64 Q6 50 22 52 Q22 32 44 32 Q52 12 76 14 Q98 2 116 20 Q138 10 150 32 Q176 28 180 50 Q198 52 196 66 Q194 78 180 78 Z" fill="#fff"/><path d="M14 78 Q2 78 4 66 Q60 74 196 68 Q194 78 180 78 Z" fill="#E3F2FA"/></svg></div><div class="cloud" id="cl4" aria-hidden="true"><svg viewBox="0 0 200 80"><path d="M14 78 Q2 78 4 64 Q6 50 22 52 Q22 32 44 32 Q52 12 76 14 Q98 2 116 20 Q138 10 150 32 Q176 28 180 50 Q198 52 196 66 Q194 78 180 78 Z" fill="#fff"/><path d="M14 78 Q2 78 4 66 Q60 74 196 68 Q194 78 180 78 Z" fill="#E3F2FA"/></svg></div>
   <div class="hills" aria-hidden="true"></div>
+  <div id="sakuraRow" aria-hidden="true"></div>
   <!-- 地面的小路 -->
   <svg class="ground" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
     <!-- 手機版（直式）：主路＋程式自動接到鳥居、羊圈門口的岔路 -->
@@ -133,12 +150,10 @@
   <img class="tree s" id="tr5" alt=""><img class="tree" id="tr6" alt=""><img class="tree s" id="tr7" alt="">
   <!-- 紙紋只蓋背景（天空、山、草地、道路、樹）；建築、羊、招財貓、標籤在紙紋上面 -->
   <div class="paper"></div>
-  <div class="lanterns"></div>
   <button type="button" class="lucky" id="lk1" data-cat="fu" aria-label="招財貓"><img alt=""></button>
   <button type="button" class="lucky" id="lk2" data-cat="jin" aria-label="招財貓"><img alt=""></button>
   <button type="button" class="lucky" id="lk3" data-cat="fu" aria-label="招財貓"><img alt=""></button>
   <button type="button" class="lucky" id="lk4" data-cat="jin" aria-label="招財貓"><img alt=""></button>
-  <div class="title"><h1>泥研新年村</h1><p id="period">即日起至 2/20 元宵</p></div>
 
   <a class="spot hot" id="temple" href="temple/">
     <!-- 鳥居＋胖胖貓（2026-12-23 由廟改成鳥居） -->
@@ -209,6 +224,7 @@
     </svg>
     <span class="lb">泥研雜貨店<small>逛官網</small></span>
   </a>
+  </div>
 
 </div>
 
@@ -271,7 +287,7 @@
   /* 岔路：從主路路口（50%,60%）畫到鳥居兩柱底下、羊圈門口，越靠近目的地越寬。
      地面 svg 是 0～100 拉伸座標，所以先在像素座標算好再換回百分比，路寬才不會變形 */
   function layRoads(){
-    var map = document.getElementById('map'), m = map.getBoundingClientRect(), W = m.width, H = m.height;
+    var m = document.getElementById('stage').getBoundingClientRect(), W = m.width, H = m.height;
     function box(id){ var r = document.querySelector('#' + id + ' > svg').getBoundingClientRect(); return { x: r.left - m.left, y: r.top - m.top, w: r.width, h: r.height }; }
     function band(J, D, wj, wd, sag){
       var C = [(J[0] + D[0]) / 2, (J[1] + D[1]) / 2 + sag], L = [], R = [], N = 32;
@@ -299,7 +315,22 @@
     document.getElementById('road-l').setAttribute('d', band(J, [(tl + tr) / 2, ty], W * 0.035, tr - tl, H * 0.06));
     document.getElementById('road-r').setAttribute('d', band(J, [(dl + dr) / 2, dy], W * 0.035, (dr - dl) * 1.3, H * 0.05));
   }
-  layRoads(); addEventListener('resize', layRoads);
+  function fitStage(){
+    var st = document.getElementById('stage');
+    st.style.setProperty('--k', Math.max(innerWidth / 1280, innerHeight / 760));
+  }
+  fitStage(); layRoads(); addEventListener('resize', function(){ fitStage(); layRoads(); });
+  // 山腳櫻花：[左%, 底%, 大小]，幾叢密、中間留空
+  [[1.5,25.6,1.0],[4.2,26.4,1.25],[6.8,25.2,.85],
+   [15,25.8,.9],
+   [25.5,25.4,1.1],[28.4,26.6,1.35],[31.2,25.3,.95],[33.6,26.2,1.1],
+   [41,25.6,.8],
+   [56.5,25.5,1.05],[59.4,26.5,1.3],
+   [68.5,25.8,.9],[71,25.2,1.15],[73.8,26.6,1.4],[76.8,25.6,1.0],[79,26.2,.8],
+   [88.5,25.5,1.0],[93,26.3,1.25],[96.5,25.4,.9]
+  ].forEach(function(t){ var im=document.createElement('img'); im.className='sakura'; im.alt='';
+    im.style.left=t[0]+'%'; im.style.top=t[1]+'%'; im.style.setProperty('--f',t[2]); im.src=NY.assetURL('mtree-sakura.webp');
+    document.getElementById('sakuraRow').appendChild(im); });
   var TREES = ['mtree-pine-light','mtree-bush','mtree-pine-dark','mtree-round','mtree-pine-mid'];
   document.querySelectorAll('.tree').forEach(function(t, i){ t.src = NY.assetURL(TREES[i % TREES.length] + '.webp'); });
 
@@ -334,7 +365,7 @@
     '新年快樂，羊年行大運！',
   ];
   var KINDS = ['w', 'g', 'w', 'k'];
-  var map = $('#map'), npcs = [];
+  var map = $('#stage'), npcs = [];
   KINDS.slice(0, innerWidth < 500 ? 3 : 4).forEach(function(k, i){
     var el = document.createElement('div'); el.className = 'npc idle';
     el.innerHTML = '<img alt="羊貓" src="' + NY.sheepURL(k) + '">';
