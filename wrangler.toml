@@ -10,3 +10,5 @@ database_id = "4c9adc73-97cf-4be0-bcde-089f678d6f65"
 
 [vars]
 COUPON_CODE = "NIYAN95"
+# 2027 新年活動（喵神廟＋數羊）共用的 95 折碼，要先在 SHOPLINE 建好同名優惠碼
+NY_COUPON_CODE = "MIAO95"

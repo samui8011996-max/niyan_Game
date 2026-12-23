@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>喵神廟求新年籤｜泥研新年村</title>
+<meta name="description" content="擲筊問喵神，求一支 2027 新年運勢籤：財運、人際、健康，外加宜忌。留信箱再送泥研製所官網 95 折。">
+<meta property="og:title" content="喵神廟求新年籤｜泥研新年村">
+<meta property="og:description" content="擲筊問喵神，求一支新年運勢籤，再領官網 95 折碼。">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="../common.css">
+<style>
+  html,body{background:#EFE6D6;}
+  body{overflow-y:auto; height:auto; min-height:100%;}
+  .scene{position:relative; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; align-items:center; padding:64px 16px calc(70px + env(safe-area-inset-bottom));}
+  .temple{width:100%; max-width:420px; flex:0 0 auto;}
+  .temple svg{display:block; width:100%; height:auto;}
+  .god{transform-origin:50% 90%; animation:bob 3s ease-in-out infinite;}
+  .smoke{animation:smoke 4s ease-in-out infinite; transform-origin:50% 100%;}
+  @keyframes smoke{0%{opacity:0; transform:translateY(6px);}40%{opacity:.6;}100%{opacity:0; transform:translateY(-18px);}}
+  .panel{width:100%; max-width:400px; margin-top:-6px; background:var(--paper); border-radius:24px; padding:20px 18px 18px; text-align:center; box-shadow:0 12px 30px rgba(90,60,30,.18); animation:pop .35s ease;}
+  .panel h1{margin:0 0 4px; font-size:22px; letter-spacing:3px;}
+  .step{display:none;} .step.on{display:block; animation:fade .3s ease;}
+
+  /* 筊杯 */
+  .bwei{position:relative; height:120px; margin:4px 0 10px;}
+  .bwei .b{position:absolute; top:60px; width:64px; height:36px; transition:transform .9s cubic-bezier(.3,1.4,.5,1);}
+  .bwei .b1{left:calc(50% - 76px);} .bwei .b2{left:calc(50% + 12px);}
+  .bwei.fly .b{animation:toss .9s ease-out;}
+  @keyframes toss{0%{transform:translateY(0) rotate(0);}40%{transform:translateY(-70px) rotate(300deg);}100%{transform:translateY(0) rotate(720deg);}}
+  .verdict{min-height:24px; font-size:16px; font-weight:700; color:var(--brown);}
+  .verdict.good{color:var(--red);}
+
+  /* 籤筒 */
+  .tube{display:block; width:110px; height:150px; margin:6px auto 10px;}
+  .tube.shake{animation:shk .12s linear infinite;}
+  @keyframes shk{0%,100%{transform:rotate(-6deg);}50%{transform:rotate(6deg);}}
+  .stick{transition:transform .5s ease;}
+  .tube.out .stick{transform:translateY(-40px);}
+
+  /* 籤詩 */
+  .slip{position:relative; margin:4px 0 12px; padding:16px 16px 14px; border-radius:16px; background:#FBF6EC; border:1.5px solid #E2D3B8; text-align:left;
+    background-image:linear-gradient(#FBF6EC,#FBF6EC), radial-gradient(circle at 0 0, transparent 0); }
+  .slip .no{font-size:12px; color:var(--grey); text-align:center; letter-spacing:2px;}
+  .slip .grade{margin:2px 0 8px; text-align:center; font-size:34px; font-weight:700; letter-spacing:6px; color:var(--red);}
+  .slip .grade small{display:block; margin-top:-2px; font-size:16px; letter-spacing:3px; color:var(--gold);}
+  .slip .ln{display:grid; grid-template-columns:auto 1fr; gap:2px 10px; padding:7px 0; border-top:1px dashed #E2D3B8; font-size:14px; line-height:1.65;}
+  .slip .ln b{color:var(--brown); white-space:nowrap;}
+  .slip .ln i{font-style:normal; display:block; color:var(--gold); font-size:12px; letter-spacing:1px;}
+  .slip .yj{display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:8px 0; border-top:1px dashed #E2D3B8; font-size:13px; line-height:1.7;}
+  .slip .yj b{display:inline-block; width:22px; height:22px; margin-right:4px; border-radius:50%; color:#fff; text-align:center; line-height:22px; font-size:12px;}
+  .slip .yj .y b{background:var(--green);} .slip .yj .j b{background:var(--red);}
+  .slip .say{margin-top:4px; padding:8px 10px; border-radius:10px; background:#F1E8D6; font-size:13px; line-height:1.7; color:var(--ink);}
+  .slip .say b{color:var(--brown);}
+  .slip.reveal{animation:pop .45s ease;}
+  .mine{margin:0 0 12px; padding:8px 12px; border-radius:12px; background:#F6F1E8; font-size:13px; color:var(--grey);}
+  .mine b{color:var(--red);}
+  .mine button{border:0; background:none; color:var(--brown); text-decoration:underline; cursor:pointer; font-size:13px;}
+  .locked{margin:6px 0 10px; padding:8px 12px; border-radius:12px; background:#F8E9C2; font-size:13px; line-height:1.7; color:var(--brown);}
+</style>
+</head>
+<body>
+<div class="lanterns"></div>
+<div class="scene">
+  <!-- 喵神廟（暫代圖，之後可換成奈四畫的版本） -->
+  <div class="temple" aria-hidden="true">
+    <svg viewBox="0 0 400 230">
+      <rect x="40" y="200" width="320" height="16" rx="4" fill="#C9B79A"/>
+      <rect x="60" y="188" width="280" height="14" rx="3" fill="#D8C8AC"/>
+      <rect x="80" y="96" width="240" height="94" fill="#F3E7D2" stroke="#C9A77E" stroke-width="2"/>
+      <rect x="86" y="96" width="14" height="92" fill="#B3302E"/><rect x="300" y="96" width="14" height="92" fill="#B3302E"/>
+      <path d="M40 98 Q200 70 360 98 L340 84 Q200 52 60 84 Z" fill="#8B603A"/>
+      <path d="M60 84 Q200 52 340 84 L320 66 Q200 38 80 66 Z" fill="#A9774A"/>
+      <path d="M40 98 q-10 -4 -14 -14 q10 2 18 8z M360 98 q10 -4 14 -14 q-10 2 -18 8z" fill="#8B603A"/>
+      <rect x="168" y="54" width="64" height="20" rx="3" fill="#B3302E" stroke="#C9A15B" stroke-width="2"/>
+      <text x="200" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#F6D57A" letter-spacing="3">喵神廟</text>
+      <!-- 喵神 -->
+      <g class="god">
+        <ellipse cx="200" cy="164" rx="40" ry="26" fill="#EDC966" stroke="#B48A2C" stroke-width="2"/>
+        <path d="M172 120 L168 96 L186 110 Z M228 120 L232 96 L214 110 Z" fill="#EDC966" stroke="#B48A2C" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="200" cy="128" rx="30" ry="25" fill="#F3D98A" stroke="#B48A2C" stroke-width="2"/>
+        <path d="M186 126 q4 -4 8 0 M206 126 q4 -4 8 0" stroke="#3E342C" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M198 133 l4 0 l-2 2.5z" fill="#D9776A"/>
+        <g fill="#F0A595" opacity=".5"><ellipse cx="182" cy="136" rx="5" ry="3"/><ellipse cx="218" cy="136" rx="5" ry="3"/></g>
+        <circle cx="200" cy="108" r="5" fill="#B3302E"/>
+        <rect x="186" y="156" width="28" height="16" rx="3" fill="#B3302E"/><text x="200" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#F6D57A">福</text>
+      </g>
+      <!-- 香爐 -->
+      <path d="M120 186 h40 l-4 -18 h-32z" fill="#8B603A"/><path d="M134 168 v-16 M140 168 v-20 M146 168 v-16" stroke="#7A5A25" stroke-width="1.5"/>
+      <g class="smoke" fill="none" stroke="#C9B79A" stroke-width="2"><path d="M140 146 q-6 -8 0 -16 q6 -8 0 -16"/></g>
+      <path d="M240 186 h40 l-4 -18 h-32z" fill="#8B603A"/>
+      <g fill="#E6C068"><circle cx="252" cy="166" r="5"/><circle cx="262" cy="164" r="5"/><circle cx="270" cy="167" r="5"/></g>
+    </svg>
+  </div>
+
+  <div class="panel">
+    <!-- 1. 開始 -->
+    <div class="step on" id="s1">
+      <h1>喵神廟求新年籤</h1>
+      <p class="sub">先擲筊問喵神，擲到<b>聖筊</b>就能求籤。<br>看看你 2027 的財運、人際、健康！</p>
+      <div class="mine" id="mine" hidden></div>
+      <button type="button" class="btn" id="goThrow">開始擲筊</button>
+      <p class="note">留信箱就送泥研製所官網 <b>95 折</b>碼。</p>
+    </div>
+
+    <!-- 2. 擲筊 -->
+    <div class="step" id="s2">
+      <h1>擲筊問喵神</h1>
+      <p class="sub" style="margin-bottom:0">心裡默念「喵神喵神，請賜我一支新年籤」</p>
+      <div class="bwei" id="bwei"><svg class="b b1" viewBox="0 0 64 36"></svg><svg class="b b2" viewBox="0 0 64 36"></svg></div>
+      <div class="verdict" id="verdict"></div>
+      <button type="button" class="btn" id="throwBtn" style="margin-top:10px">擲筊</button>
+    </div>
+
+    <!-- 3. 搖籤筒 -->
+    <div class="step" id="s3">
+      <h1>聖筊！喵神答應了</h1>
+      <p class="sub" style="margin-bottom:0">搖一搖籤筒，抽出你的新年籤</p>
+      <svg class="tube" id="tube" viewBox="0 0 110 150">
+        <g class="stick"><rect x="49" y="6" width="10" height="70" rx="3" fill="#C9A15B" stroke="#8B603A" stroke-width="1.5"/><rect x="49" y="6" width="10" height="14" rx="3" fill="#B3302E"/></g>
+        <g fill="#D9B98C" stroke="#8B603A" stroke-width="1.2"><rect x="30" y="22" width="8" height="50" rx="3"/><rect x="40" y="16" width="8" height="56" rx="3"/><rect x="62" y="18" width="8" height="54" rx="3"/><rect x="72" y="24" width="8" height="48" rx="3"/></g>
+        <path d="M22 56 h66 l-6 88 h-54z" fill="#B3302E" stroke="#862220" stroke-width="2"/>
+        <rect x="22" y="52" width="66" height="10" rx="3" fill="#C9A15B"/>
+        <text x="55" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#F6D57A">籤</text>
+      </svg>
+      <button type="button" class="btn" id="shakeBtn">搖籤筒</button>
+      <p class="err" id="drawErr"></p>
+    </div>
+
+    <!-- 4. 籤詩＋留信箱 -->
+    <div class="step" id="s4">
+      <div class="slip" id="slip"></div>
+      <form class="form" id="form" novalidate>
+        <p class="sub" style="margin:0 0 8px;text-align:center">喜歡這支籤嗎？留下信箱，<br>送你官網 <b>95 折</b>碼</p>
+        <input type="email" name="email" placeholder="你的 Email" autocomplete="email" inputmode="email" required>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="ok"><input type="checkbox" name="consent" checked>我同意泥研製所寄送這支籤與優惠電子報（可隨時取消訂閱）</label>
+        <button type="submit" class="btn">收下這支籤</button>
+        <p class="err" id="err"></p>
+      </form>
+      <button type="button" class="btn line" id="redraw1" style="margin-top:8px">不滿意，重新擲筊</button>
+    </div>
+
+    <!-- 5. 完成 -->
+    <div class="step" id="s5">
+      <div class="locked" id="locked" hidden>你的籤已經印成小卡，跟著包裹出發了，不能再換囉。</div>
+      <div class="slip" id="slip2"></div>
+      <div class="code"><small>泥研製所官網 95 折碼</small><b id="code">—</b><button type="button" id="copyBtn">複製</button></div>
+      <p class="note" id="doneNote"></p>
+      <div class="row2">
+        <a class="btn" href="https://www.niyan-cement.com/" target="_blank" rel="noopener">去官網用 95 折</a>
+        <button type="button" class="btn tea" id="redraw2">再求一支</button>
+      </div>
+    </div>
+  </div>
+</div>
+<a class="home" href="../">回新年村地圖</a>
+<div class="paper"></div>
+
+<script src="../common.js"></script>
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var esc = NY.esc;
+  var token = null, card = null;
+
+  function go(id){ document.querySelectorAll('.step').forEach(function(s){ s.classList.toggle('on', s.id === id); }); }
+
+  /* ---------- 籤詩 ---------- */
+  function slipHtml(c, no){
+    return '<div class="no">喵神廟　' + (no ? '第 ' + no + ' 號籤' : '2027 新年籤') + '</div>' +
+      '<div class="grade">' + esc(c.gradeName) + '<small>' + NY.stars(c.grade) + '</small></div>' +
+      c.lines.map(function(l){ return '<div class="ln"><b>' + esc(l.name) + '<i>' + NY.stars(l.stars) + '</i></b><span>' + esc(l.text) + '</span></div>'; }).join('') +
+      '<div class="yj"><div class="y"><b>宜</b>' + c.yi.map(esc).join('<br>') + '</div><div class="j"><b>忌</b>' + c.ji.map(esc).join('<br>') + '</div></div>' +
+      '<div class="say"><b>喵神曰</b>　' + esc(c.say) + '</div>';
+  }
+
+  /* ---------- 上次收下的籤 ---------- */
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem('ny-fortune') || 'null'); } catch(e){}
+  if (saved && saved.card) {
+    $('#mine').innerHTML = '你目前的籤：第 ' + saved.no + ' 號　<b>' + esc(saved.card.gradeName) + '</b>　<button type="button" id="viewMine">看籤詩</button>';
+    $('#mine').hidden = false;
+    $('#viewMine').addEventListener('click', function(){ showDone(saved, false); });
+  }
+  if (!NY.started()) { var pv = document.createElement('div'); pv.className = 'preview'; pv.textContent = '搶先試玩中・2027/1/1 正式開跑'; document.body.appendChild(pv); }
+  if (NY.closed()) { $('#s1 .sub').innerHTML = '新年活動已經在 2/20 元宵結束，<br>謝謝大家來求籤！'; $('#goThrow').hidden = true; }
+
+  /* ---------- 擲筊：平面朝上＝「陽」，凸面朝上＝「陰」；一陰一陽＝聖筊 ---------- */
+  var FLAT = '<path d="M4 30 Q32 -6 60 30 Z" fill="#C0392B" stroke="#862220" stroke-width="2"/><path d="M10 28 Q32 4 54 28" fill="none" stroke="#E06A5C" stroke-width="2"/>';
+  var ROUND = '<path d="M4 18 Q32 -10 60 18 Q32 34 4 18 Z" fill="#B3302E" stroke="#862220" stroke-width="2"/><ellipse cx="26" cy="10" rx="10" ry="3" fill="#E06A5C" opacity=".7"/>';
+  var b1 = $('.b1'), b2 = $('.b2');
+  function setFaces(a, b){ b1.innerHTML = a ? FLAT : ROUND; b2.innerHTML = b ? FLAT : ROUND; }
+  setFaces(true, false);
+  var throws = 0;
+  $('#goThrow').addEventListener('click', function(){ throws = 0; $('#verdict').textContent = ''; $('#verdict').className = 'verdict'; go('s2'); });
+  $('#throwBtn').addEventListener('click', function(){
+    var btn = this; btn.disabled = true; throws++;
+    var bw = $('#bwei'); bw.classList.remove('fly'); void bw.offsetWidth; bw.classList.add('fly');
+    $('#verdict').textContent = '';
+    // 第 3 次一定給聖筊，不要讓客人卡太久
+    var r = throws >= 3 ? 0 : Math.random();
+    var a, b, msg, good = false;
+    if (r < 0.5) { a = Math.random() < .5; b = !a; msg = '聖筊！喵神答應了'; good = true; }
+    else if (r < 0.75) { a = b = true; msg = '笑筊：喵神在笑，再擲一次'; }
+    else { a = b = false; msg = '陰筊：喵神在想，再擲一次'; }
+    setTimeout(function(){ setFaces(a, b); }, 450);
+    setTimeout(function(){
+      $('#verdict').textContent = msg; $('#verdict').className = 'verdict' + (good ? ' good' : '');
+      btn.disabled = false;
+      if (good) setTimeout(function(){ go('s3'); $('#tube').classList.remove('out'); $('#drawErr').textContent = ''; }, 900);
+    }, 950);
+  });
+
+  /* ---------- 搖籤筒：同時跟伺服器抽籤 ---------- */
+  $('#shakeBtn').addEventListener('click', function(){
+    var btn = this; btn.disabled = true; $('#drawErr').textContent = '';
+    var tube = $('#tube'); tube.classList.remove('out'); tube.classList.add('shake');
+    var wait = new Promise(function(r){ setTimeout(r, 1400); });
+    Promise.all([NY.api('/api/fortune'), wait]).then(function(res){
+      var d = res[0];
+      tube.classList.remove('shake');
+      btn.disabled = false;
+      if (!d.ok) { $('#drawErr').textContent = d.error || '籤筒卡住了，請再搖一次'; return; }
+      tube.classList.add('out');
+      token = d.token; card = d.card;
+      setTimeout(function(){
+        $('#slip').innerHTML = slipHtml(card, null);
+        $('#slip').classList.remove('reveal'); void $('#slip').offsetWidth; $('#slip').classList.add('reveal');
+        var em = NY.getEmail(); if (em) $('#form').email.value = em;
+        $('#err').textContent = '';
+        go('s4');
+        scrollTo({ top: 0, behavior: 'smooth' });
+      }, 600);
+    });
+  });
+
+  /* ---------- 收下這支籤 ---------- */
+  $('#form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = this, email = f.email.value.trim().toLowerCase();
+    if (!NY.EMAIL_RE.test(email)) { $('#err').textContent = '請輸入正確的 Email'; return; }
+    if (!f.consent.checked) { $('#err').textContent = '請勾選同意，才能把籤和優惠寄給你'; return; }
+    var btn = f.querySelector('.btn'); btn.disabled = true; $('#err').textContent = '';
+    NY.api('/api/fortune', { email:email, consent:true, token:token, src:NY.src, website:f.website.value }).then(function(d){
+      btn.disabled = false;
+      if (!d.ok) { $('#err').textContent = d.error || '送出失敗，請再試一次'; return; }
+      NY.setEmail(email);
+      var rec = { no:d.no, card:d.card, code:d.code, locked:d.locked, mailed:d.mailed };
+      try { localStorage.setItem('ny-fortune', JSON.stringify(rec)); } catch(e){}
+      saved = rec;
+      showDone(rec, true);
+    });
+  });
+
+  function showDone(rec, fresh){
+    $('#slip2').innerHTML = slipHtml(rec.card, rec.no);
+    $('#code').textContent = rec.code || 'MIAO95';
+    $('#locked').hidden = !rec.locked;
+    $('#doneNote').innerHTML = rec.locked ? '' :
+      '不滿意隨時可以回來重抽。';
+    $('#redraw2').hidden = !!rec.locked || NY.closed();
+    go('s5');
+    scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  $('#copyBtn').addEventListener('click', function(){ NY.copy($('#code').textContent, this); });
+  function redraw(){ throws = 0; $('#verdict').textContent = ''; $('#verdict').className = 'verdict'; go('s2'); }
+  $('#redraw1').addEventListener('click', redraw);
+  $('#redraw2').addEventListener('click', function(){
+    if (confirm('再求一支並收下的話，會換成新的籤（以最後收下的為準），確定嗎？')) redraw();
+  });
+})();
+</script>
+</body>
+</html>

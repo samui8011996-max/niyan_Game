@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>羊圈牧場數羊｜泥研新年村</title>
+<meta name="description" content="羊貓要跳過柵欄，泥研製所的商品不能跳！越跑越快，看你今天能數幾隻羊。每日排行榜前三名送羊貓公仔。">
+<meta property="og:title" content="羊圈牧場數羊｜泥研新年村">
+<meta property="og:description" content="羊貓要跳過柵欄，商品不能跳！每日排行榜前三名送羊貓公仔。">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="../common.css">
+<style>
+  html,body{background:#EADFCB;}
+  #cv{position:fixed; inset:0; display:block; width:100%; height:100%; touch-action:none; cursor:pointer;}
+  .hud{position:fixed; z-index:10; top:56px; left:0; right:0; display:flex; align-items:center; gap:6px; padding:0 10px; pointer-events:none; font-weight:700;}
+  .pill{display:inline-flex; align-items:center; gap:4px; background:rgba(255,253,248,.94); border:1.5px solid var(--tea); border-radius:999px; padding:3px 11px; font-size:14px; white-space:nowrap;}
+  .pill b{color:var(--red); font-size:18px;}
+  .pill img{width:22px; height:20px;}
+  .lives{color:var(--red); letter-spacing:2px; font-size:16px;}
+  .lives .off{color:#D9D3CA;}
+  .sp{flex:1;}
+  .mute{pointer-events:auto; cursor:pointer; width:32px; height:32px; padding:0!important; justify-content:center; color:var(--brown);}
+  .mute.off{color:#B5ADA2; text-decoration:line-through;}
+  .tip{position:fixed; z-index:10; left:0; right:0; bottom:calc(52px + env(safe-area-inset-bottom)); text-align:center; font-size:14px; font-weight:700; color:var(--brown); pointer-events:none; transition:opacity .4s;}
+  .tip.hide{opacity:0;}
+  .preview{top:auto; bottom:calc(14px + env(safe-area-inset-bottom)); left:auto; right:10px; transform:none;}
+
+  .rules{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:0 0 12px;}
+  .rules div{background:#fff; border:1px solid #E7E1D7; border-radius:14px; padding:6px 2px; font-size:11px; line-height:1.45; color:var(--grey);}
+  .rules img{display:block; width:46px; height:42px; margin:0 auto;}
+  .rules b{display:block; font-size:13px; color:var(--ink);}
+  .rules .no b{color:var(--red);}
+  .prize{margin:0 0 12px; padding:10px 12px; border-radius:14px; background:#F6F1E8; font-size:12px; line-height:1.7; text-align:left; color:var(--ink);}
+  .prize b{color:var(--brown);}
+  .board{margin:0 0 12px; font-size:13px;}
+  .board .t{font-size:12px; color:var(--grey); margin-bottom:4px;}
+  .board ol{list-style:none; margin:0; padding:0; display:grid; gap:4px;}
+  .board li{display:flex; justify-content:space-between; padding:5px 12px; border-radius:10px; background:#FBF7F0;}
+  .board li:nth-child(1){background:#F8E9C2;} .board li:nth-child(2){background:#ECEAE6;} .board li:nth-child(3){background:#FFFDF8; border:1px solid #EEE6D8;}
+  .board .none{color:var(--grey); font-size:12px;}
+  .big{font-size:46px; font-weight:700; line-height:1.15; color:var(--red);}
+  .big small{font-size:16px; color:var(--ink); margin-left:4px;}
+  .tally{display:flex; justify-content:center; gap:14px; margin:6px 0 10px; font-size:14px; font-weight:700;}
+  .tally span{display:inline-flex; align-items:center; gap:3px;}
+  .tally img{width:26px; height:24px;}
+  .res{margin:8px 0; padding:10px; border-radius:14px; background:#F6F1E8; font-size:14px; line-height:1.8;}
+  .res b{color:var(--red); font-size:17px;}
+  .res .tk{color:var(--green); font-weight:700;}
+  .oops{margin:10px 0 4px; text-align:left;}
+  .oops .t{font-size:12px; color:var(--grey); margin-bottom:6px; text-align:center;}
+  .oops a{display:flex; align-items:center; gap:8px; padding:6px 10px; margin-bottom:4px; border-radius:12px; background:#fff; border:1px solid #EEE6D8; text-decoration:none; color:var(--ink); font-size:13px;}
+  .oops a img{width:36px; height:33px;}
+  .oops a span{flex:1;}
+  .oops a em{font-style:normal; font-size:12px; color:var(--brown);}
+  .swap{margin:8px 0 0; font-size:12px; color:var(--grey);}
+  .swap button{border:0; background:none; padding:0; color:var(--brown); text-decoration:underline; cursor:pointer; font-size:12px;}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="lanterns"></div>
+<div class="hud">
+  <span class="pill">分數 <b id="hScore">0</b></span>
+  <span class="pill"><img data-sheep="w" alt=""><span id="hW">0</span><img data-sheep="g" alt=""><span id="hG">0</span><img data-sheep="k" alt=""><span id="hK">0</span></span>
+  <span class="sp"></span>
+  <span class="pill lives" id="hLives"></span>
+  <button type="button" class="pill mute" id="mute" aria-label="音效">♪</button>
+</div>
+<div class="tip" id="tip">羊貓走進地上的圓圈時，點一下讓牠跳！</div>
+<a class="home" href="../">回新年村地圖</a>
+
+<!-- 開始 -->
+<div class="ov on" id="ovStart">
+  <div class="card">
+    <h1>羊圈牧場數羊</h1>
+    <p class="sub">羊貓走進地上的<b>圓圈</b>時點一下，讓牠跳過柵欄，系統幫你數。<br>泥研製所的商品混進羊群了，<b>商品不能跳</b>！</p>
+    <div class="rules">
+      <div><img data-sheep="w" alt=""><b>白羊貓</b>+1 分</div>
+      <div><img data-sheep="g" alt=""><b>灰羊貓</b>跑比較快 +2</div>
+      <div><img data-sheep="k" alt=""><b>金羊貓</b>超稀有 +5</div>
+      <div class="no"><img data-product="fu-pink" alt=""><b>招財貓</b>不能跳</div>
+    </div>
+    <div class="prize" id="prize"></div>
+    <div class="board" id="boardStart"><div class="t">今日排行榜</div><div class="none">載入中…</div></div>
+    <button type="button" class="btn" id="startBtn">開始數羊</button>
+    <p class="note">電腦按空白鍵或滑鼠點擊；手機點畫面任何地方。3 條命，跳錯商品扣 1 條，漏跳羊不扣命。</p>
+  </div>
+</div>
+
+<!-- 結束 -->
+<div class="ov" id="ovEnd">
+  <div class="card">
+    <h2 id="endTitle">數到睡著了</h2>
+    <div class="big"><span id="eScore">0</span><small>分</small></div>
+    <div class="tally"><span><img data-sheep="w" alt="">×<i id="eW">0</i></span><span><img data-sheep="g" alt="">×<i id="eG">0</i></span><span><img data-sheep="k" alt="">×<i id="eK">0</i></span></div>
+
+    <!-- 還沒留過信箱 -->
+    <form class="form" id="form" novalidate hidden>
+      <p class="sub" style="margin:0 0 8px;text-align:center">留下信箱，登上<b>今日排行榜</b>、抽羊貓公仔，<br>再送你官網 <b>95 折</b>碼</p>
+      <input type="email" name="email" placeholder="你的 Email" autocomplete="email" inputmode="email" required>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="ok"><input type="checkbox" name="consent" checked>我同意泥研製所寄送活動結果與優惠電子報（可隨時取消訂閱）</label>
+      <button type="submit" class="btn">登上排行榜</button>
+      <p class="err" id="err"></p>
+    </form>
+
+    <!-- 已送出 -->
+    <div id="result" hidden>
+      <div class="res" id="resBox"></div>
+      <div class="code"><small>泥研製所官網 95 折碼</small><b id="code">—</b><button type="button" id="copyBtn">複製</button></div>
+      <div class="board" id="boardEnd"></div>
+      <p class="swap">登記的信箱：<span id="mail"></span>　<button type="button" id="swapBtn">換信箱</button></p>
+    </div>
+
+    <div class="oops" id="oops" hidden></div>
+    <div class="row2">
+      <button type="button" class="btn" id="againBtn">再玩一次</button>
+      <a class="btn tea" id="shopBtn" href="https://www.niyan-cement.com/" target="_blank" rel="noopener">去官網逛逛</a>
+    </div>
+  </div>
+</div>
+<div class="paper"></div>
+
+<script src="../common.js"></script>
+<script>
+(function(){
+  /* ========== 可調整的設定（會議定案後改這裡） ========== */
+  var PTS = { w:1, g:2, k:5 };                 // 白／灰／金 分數（後端 functions/api/sheep.js 也要一起改）
+  var RATE = { w:70, g:22, k:3 };              // 羊貓出場比例
+  var SPEED = { w:1, g:0.78, k:0.6, p:1 };     // 走到柵欄的時間倍數（越小越快）
+  var LIVES = 3;
+  var TICKET = 60;                             // 當天任一局過這個分數 = 1 張抽獎券
+  var PRIZE_HTML = '<b>每日排行榜前 3 名</b>：第 1 名金羊貓公仔（約 8 公分，<small>擺飾公仔，非擴香石</small>）、第 2 名灰羊貓、第 3 名白羊貓公仔<br>' +
+    '<b>當天任一局 ' + TICKET + ' 分以上</b>：得 1 張抽獎券（每人每天 1 張）<br>' +
+    '不限遊玩次數，每天只算你的最高分。活動到 2/20 元宵。';
+
+  var $ = function(s){ return document.querySelector(s); };
+  var esc = NY.esc;
+  $('#prize').innerHTML = PRIZE_HTML;
+
+  /* ---------- 圖片 ---------- */
+  var IMG = { w:NY.urlImage(NY.sheepURL('w')), g:NY.urlImage(NY.sheepURL('g')), k:NY.urlImage(NY.sheepURL('k')) };
+  var SHEEP_AR = 403 / 455;   // 羊貓插圖寬高比
+  var PIMG = {};
+  NY.PRODUCTS.forEach(function(p){ PIMG[p.id] = NY.urlImage(NY.productURL(p.id)); });
+  var dataUrl = function(svg){ return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); };
+  document.querySelectorAll('[data-sheep]').forEach(function(el){ el.src = NY.sheepURL(el.dataset.sheep); });
+  document.querySelectorAll('[data-product]').forEach(function(el){ el.src = NY.productURL(el.dataset.product); });
+
+  /* ---------- 音效（很短的嗶聲） ---------- */
+  var actx = null, muted = false;
+  try { muted = localStorage.getItem('ny-mute') === '1'; } catch(e){}
+  $('#mute').classList.toggle('off', muted);
+  $('#mute').addEventListener('click', function(e){
+    e.stopPropagation(); muted = !muted; this.classList.toggle('off', muted);
+    try { localStorage.setItem('ny-mute', muted ? '1' : '0'); } catch(e){}
+  });
+  function beep(f1, f2, dur, type, vol){
+    if (muted) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+      o.type = type || 'sine'; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+      g.gain.setValueAtTime(vol || .12, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur);
+    } catch(e){}
+  }
+
+  /* ---------- 畫布 ---------- */
+  var cv = $('#cv'), ctx = cv.getContext('2d');
+  var W, H, DPR, GY, FX, SX, S, FH;
+  function resize(){
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    GY = H * 0.74;                                   // 地面
+    FX = W * (W > H ? 0.34 : 0.32);                  // 柵欄
+    S = Math.max(58, Math.min(112, Math.min(W, H) * 0.17));   // 羊貓大小
+    FH = S * 0.55;                                   // 柵欄高
+    SX = W + S;                                      // 出場位置
+  }
+  addEventListener('resize', resize); resize();
+
+  /* ---------- 遊戲狀態 ----------
+     太鼓式判定：柵欄右邊地上有一個判定圈，羊貓走到圈中央那一刻（hit）按最準。
+     前後 GOOD 秒內按都算，按下去立刻跳過柵欄；圈裡沒東西時按 = 空按，鎖一下不能連按 */
+  var PERFECT = 0.07, GOOD = 0.16;   // 判定範圍（秒）
+  var LOCK = 0.3;                    // 空按後鎖住的秒數，防亂按
+  var JD = 0.42;                     // 跳躍時間（固定，按下就跳）
+  var st = 'idle', t = 0, last = 0, items = [], floats = [], pending = null, nextHit = 0;
+  var lives = LIVES, cnt = { w:0, g:0, k:0 }, wrong = 0, oops = [], shake = 0, seen = 0;
+  var lockUntil = 0, ring = { t0:-9, c:'#C9A15B' };
+  var tut = null, taught = false;   // 開場教學：第一隻羊貓走到圈中央停住，等玩家按（每次打開頁面教一次）
+
+  // 難度放慢：一般人約 70～90 秒能到 60 分，之後才慢慢變快
+  var baseT = function(s){ return Math.max(1.25, 2.6 - s * 0.011); };
+  var gapT = function(s){ return Math.max(0.85, 1.5 - s * 0.0055) + Math.random() * 0.3; };
+  var pProd = function(s){ return Math.min(0.3, 0.06 + s * 0.0025); };
+  var EASY = ['pink', 'black', 'green'];   // 前 40 秒只出跟羊貓顏色差很多的招財貓
+
+  function pickType(s){
+    if (Math.random() < pProd(s)) {
+      var pool = s < 40 ? NY.PRODUCTS.filter(function(p){ return EASY.indexOf(p.color) >= 0; }) : NY.PRODUCTS;
+      var p = pool[Math.floor(Math.random() * pool.length)];
+      return { type:'p', pid:p.id, name:p.name, url:p.url };
+    }
+    var r = Math.random() * (RATE.w + RATE.g + RATE.k);
+    return { type: r < RATE.w ? 'w' : r < RATE.w + RATE.g ? 'g' : 'k' };
+  }
+  function queue(){
+    pending = pickType(t);
+    pending.T = baseT(t) * SPEED[pending.type];   // 從出場走到判定圈的秒數
+  }
+
+  function start(){
+    lives = LIVES; cnt = { w:0, g:0, k:0 }; wrong = 0; oops = []; seen = 0;
+    items = []; floats = []; t = 0; shake = 0; lockUntil = 0; ring.t0 = -9;
+    queue();
+    if (!taught) {
+      // 教學羊：慢慢走 3 秒到圈中央，停住等玩家按；按了才開始出下一隻
+      tut = { type:'w', T:3, hit:3.2, st:'run', tut:true };
+      items.push(tut); nextHit = Infinity;
+    } else { tut = null; nextHit = 1.6; }
+    st = 'play'; last = performance.now();
+    $('#ovStart').classList.remove('on'); $('#ovEnd').classList.remove('on');
+    $('#tip').classList.toggle('hide', !taught);   // 教學時畫面上已經有提示
+    hud();
+  }
+
+  function hud(){
+    $('#hScore').textContent = score();
+    $('#hW').textContent = cnt.w; $('#hG').textContent = cnt.g; $('#hK').textContent = cnt.k;
+    var h = ''; for (var i = 0; i < LIVES; i++) h += i < lives ? '♥' : '<span class="off">♥</span>';
+    $('#hLives').innerHTML = h;
+  }
+  var score = function(){ return cnt.w * PTS.w + cnt.g * PTS.g + cnt.k * PTS.k; };
+  hud();
+
+  // 位置：判定圈 HX 在柵欄右邊；沒跳的會停在柵欄前 BX
+  var HX = function(){ return FX + S * 1.3; };
+  var BX = function(){ return FX + S * 0.55; };
+  var vOf = function(it){ return (SX - HX()) / it.T; };
+  var posX = function(it){ return Math.max(BX(), HX() + (it.hit - t) * vOf(it)); };
+
+  function tap(){
+    if (st !== 'play' || t < lockUntil) return;
+    // 圈附近、還沒判定的那一隻（離 hit 最近的）
+    var target = null, near = null;
+    items.forEach(function(it){
+      if (it.st !== 'run') return;
+      var d = Math.abs(t - it.hit);
+      if (d <= GOOD && (!target || d < Math.abs(t - target.hit))) target = it;
+      if (!near || d < Math.abs(t - near.hit)) near = it;
+    });
+    if (!target) {
+      // 空按：提示太早／太晚，鎖一下
+      lockUntil = t + LOCK;
+      if (near && Math.abs(t - near.hit) < 0.6) floatText(HX(), GY - S * 1.3, t < near.hit ? '太早' : '太晚', '#9A8F82', .5);
+      ring.t0 = t; ring.c = '#B5ADA2';
+      beep(180, 160, .06, 'sine', .05);
+      return;
+    }
+    jump(target, Math.abs(t - target.hit) <= PERFECT);
+  }
+
+  function jump(it, perfect){
+    var x = posX(it);
+    if (it.tut) { tut = null; taught = true; nextHit = t + 1.6; floatText(HX(), GY - S * 2.1, '就是這樣！開始數羊', '#4F7A5A', 1.2); }
+    it.st = 'jump'; it.j0 = t; it.jx0 = x;
+    // 固定跳躍時間，水平速度調到最高點剛好在柵欄上方
+    it.vx = Math.max(vOf(it), (x - FX) / (JD / 2));
+    ring.t0 = t;
+    if (it.type === 'p') {
+      wrong++; lives--; shake = 0.35; ring.c = '#B3302E';
+      if (oops.indexOf(it.pid) < 0) oops.push(it.pid);
+      floatText(FX, GY - FH * 2.6, '數錯！這是' + it.name, '#B3302E', 1.3);
+      beep(220, 110, .3, 'square', .08);
+      if (lives <= 0) { st = 'dying'; setTimeout(end, 900); }
+    } else {
+      cnt[it.type]++; seen++;
+      ring.c = perfect ? '#E0B040' : '#C9A15B';
+      if (!it.tut) floatText(HX(), GY - S * 1.35, perfect ? '完美！' : '不錯', perfect ? '#B48A2C' : '#8B603A', .6);
+      floatText(FX, GY - FH * 2.9, seen + ' 隻羊' + (it.type === 'k' ? '　金羊 +5' : it.type === 'g' ? '　+2' : ''), it.type === 'k' ? '#B48A2C' : '#8B603A', .9);
+      beep(it.type === 'k' ? 660 : 520, it.type === 'k' ? 1320 : 880, .14, 'sine', .1);
+    }
+    $('#tip').classList.add('hide');
+    hud();
+  }
+
+  function floatText(x, y, s, color, life){ floats.push({ x:x, y:y, s:s, c:color, t0:t, life:life }); }
+
+  function update(dt){
+    if (st === 'play') {
+      t += dt;
+      if (tut && tut.st === 'run' && t > tut.hit) t = tut.hit;   // 教學羊走到圈中央就停住等玩家按
+      // 出場：讓 pending 這隻剛好在 nextHit 走到判定圈
+      if (pending && t >= nextHit - pending.T) {
+        var it = pending; it.hit = Math.max(nextHit, t + it.T); it.st = 'run';
+        items.push(it);
+        nextHit = it.hit + gapT(t);
+        queue();
+      }
+    } else if (st === 'dying') {
+      t += dt;
+    }
+    items.forEach(function(it){
+      // 過了判定範圍還沒跳 = 漏掉（羊）或答對（商品），停在柵欄前淡出
+      if (it.st === 'run' && t > it.hit + GOOD) {
+        it.st = 'miss'; it.m0 = t; it.mx = posX(it);
+        if (it.type === 'p') floatText(BX(), GY - S * 1.3, '好險', '#4F7A5A', .7);
+        else floatText(BX(), GY - S * 1.3, '漏數了', '#9A8F82', .7);
+      }
+      if (it.st === 'miss' && t - it.m0 > 0.6) it.st = 'gone';
+      if (it.st === 'jump' && jumpX(it) < -S) it.st = 'gone';
+    });
+    items = items.filter(function(it){ return it.st !== 'gone'; });
+    floats = floats.filter(function(f){ return t - f.t0 < f.life; });
+    if (shake > 0) shake -= dt;
+  }
+  var jumpX = function(it){ return it.jx0 - it.vx * (t - it.j0); };
+
+  /* ---------- 畫面 ---------- */
+  function drawBg(){
+    var g = ctx.createLinearGradient(0, 0, 0, GY);
+    g.addColorStop(0, '#F6F0E4'); g.addColorStop(1, '#EADFCB');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // 遠山
+    hill(GY - H * 0.2, H * 0.06, 0.004, '#DCCFB6', 0);
+    hill(GY - H * 0.11, H * 0.05, 0.006, '#CDBF9F', 2);
+    // 太陽（淡金）
+    ctx.fillStyle = 'rgba(232,196,120,.45)'; ctx.beginPath(); ctx.arc(W * 0.8, GY - H * 0.36, Math.min(W, H) * 0.07, 0, 7); ctx.fill();
+    // 地面
+    ctx.fillStyle = '#D9D2B4'; ctx.fillRect(0, GY, W, H - GY);
+    ctx.fillStyle = '#CFC6A4'; ctx.fillRect(0, GY, W, 4);
+    // 左邊的羊圈小屋
+    barn(FX * 0.36, GY);
+    // 草叢
+    ctx.strokeStyle = '#B8AE88'; ctx.lineWidth = 2;
+    for (var i = 0; i < 14; i++) { var gx = (i * 137) % W, gy = GY + 18 + (i * 53) % Math.max(20, H - GY - 40); ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx - 4, gy - 9); ctx.moveTo(gx + 4, gy); ctx.lineTo(gx + 6, gy - 10); ctx.stroke(); }
+  }
+  function hill(y, amp, k, color, ph){
+    ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(0, GY);
+    for (var x = 0; x <= W; x += 16) ctx.lineTo(x, y + Math.sin(x * k + ph) * amp);
+    ctx.lineTo(W, GY); ctx.closePath(); ctx.fill();
+  }
+  function barn(x, y){
+    var w = S * 1.5, h = S * 1.1;
+    ctx.fillStyle = '#C79B6D'; ctx.fillRect(x - w / 2, y - h, w, h);
+    ctx.fillStyle = '#8B603A'; ctx.beginPath(); ctx.moveTo(x - w / 2 - 8, y - h); ctx.lineTo(x, y - h - S * 0.55); ctx.lineTo(x + w / 2 + 8, y - h); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#FFFDF8'; ctx.fillRect(x - w * 0.18, y - h * 0.62, w * 0.36, h * 0.62);
+    ctx.strokeStyle = '#C79B6D'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x - w * 0.18, y - h * 0.62); ctx.lineTo(x + w * 0.18, y); ctx.moveTo(x + w * 0.18, y - h * 0.62); ctx.lineTo(x - w * 0.18, y); ctx.stroke();
+    // 春聯小方塊
+    ctx.fillStyle = '#B3302E'; ctx.save(); ctx.translate(x, y - h - S * 0.18); ctx.rotate(Math.PI / 4); ctx.fillRect(-S * 0.12, -S * 0.12, S * 0.24, S * 0.24); ctx.restore();
+    ctx.fillStyle = '#F6D57A'; ctx.font = '700 ' + Math.round(S * 0.17) + 'px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('春', x, y - h - S * 0.17);
+  }
+  function fence(){
+    var w = S * 0.5;
+    ctx.fillStyle = '#A07A52'; ctx.strokeStyle = '#7C5B3A'; ctx.lineWidth = 2;
+    [FX - w / 2, FX + w / 2].forEach(function(px){ ctx.fillRect(px - 5, GY - FH - 8, 10, FH + 8); ctx.strokeRect(px - 5, GY - FH - 8, 10, FH + 8); });
+    [0.85, 0.45].forEach(function(r){ var ry = GY - FH * r; ctx.fillRect(FX - w / 2 - 10, ry, w + 20, 8); ctx.strokeRect(FX - w / 2 - 10, ry, w + 20, 8); });
+  }
+  // 判定圈：地上一個圓圈；有東西接近時外圈縮進來（縮到跟圈一樣大就按），按下去閃一下
+  function drawRing(){
+    var x = HX(), y = GY + 4, rx = S * 0.52, ry = S * 0.19;
+    var inZone = items.some(function(it){ return it.st === 'run' && Math.abs(t - it.hit) <= GOOD; });
+    ctx.save();
+    ctx.fillStyle = inZone ? 'rgba(224,176,64,.45)' : 'rgba(201,161,91,.28)';
+    ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, 7); ctx.fill();
+    ctx.lineWidth = 3.5; ctx.strokeStyle = inZone ? '#B48A2C' : '#A07A52'; ctx.stroke();
+    // 接近提示：最近那一隻還沒到時，外圈從大縮到圈的大小
+    items.forEach(function(it){
+      if (it.st !== 'run') return;
+      var k = (it.hit - t) / 0.7;
+      if (k < 0 || k > 1) return;
+      ctx.globalAlpha = 1 - k * 0.6;
+      ctx.lineWidth = 2; ctx.strokeStyle = it.type === 'k' ? '#C9A15B' : '#A07A52';
+      ctx.beginPath(); ctx.ellipse(x, y, rx * (1 + k * 1.2), ry * (1 + k * 1.2), 0, 0, 7); ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+    if (tut && tut.st === 'run') drawTutorial(x, y);
+    // 按下去的閃光
+    var p = (t - ring.t0) / 0.3;
+    if (p >= 0 && p < 1) {
+      ctx.globalAlpha = 1 - p; ctx.lineWidth = 4; ctx.strokeStyle = ring.c;
+      ctx.beginPath(); ctx.ellipse(x, y, rx * (1 + p * 0.5), ry * (1 + p * 0.5), 0, 0, 7); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+  }
+  // 開場教學：圈上方跳動的箭頭＋說明；羊停在圈中央時改成紅字「就是現在」，圈一直閃
+  function drawTutorial(x, y){
+    var now = performance.now() / 1000, wait = t >= tut.hit;
+    var ay = GY - S * 1.55 + Math.sin(now * 6) * 6;
+    if (wait) {
+      var p = (now * 1.6) % 1;
+      ctx.globalAlpha = 1 - p; ctx.lineWidth = 4; ctx.strokeStyle = '#E0B040';
+      ctx.beginPath(); ctx.ellipse(x, y, S * 0.52 * (1 + p * 0.6), S * 0.19 * (1 + p * 0.6), 0, 0, 7); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    var c = wait ? '#B3302E' : '#8B603A';
+    ctx.fillStyle = c;
+    ctx.beginPath(); ctx.moveTo(x - 14, ay - 18); ctx.lineTo(x + 14, ay - 18); ctx.lineTo(x, ay); ctx.closePath(); ctx.fill();
+    ctx.fillRect(x - 5, ay - 34, 10, 17);
+    var s = wait ? '就是現在！點一下' : '羊貓走進圓圈就點一下';
+    ctx.font = '700 ' + Math.round(Math.max(16, S * 0.24)) + 'px "PingFang TC","Microsoft JhengHei",sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    var tw = ctx.measureText(s).width + 28;
+    var tx = Math.max(tw / 2 + 8, Math.min(W - tw / 2 - 8, x)), ty = ay - 56;
+    ctx.fillStyle = 'rgba(255,253,248,.95)';
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(tx - tw / 2, ty - 18, tw, 36, 18); else ctx.rect(tx - tw / 2, ty - 18, tw, 36);
+    ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = wait ? '#B3302E' : '#BCA17F'; ctx.stroke();
+    ctx.fillStyle = c; ctx.fillText(s, tx, ty + 1);
+  }
+  function drawItem(it){
+    var x, y = GY, up = false, alpha = 1;
+    if (it.st === 'run') x = posX(it);
+    else if (it.st === 'miss') { x = BX() + Math.sin((t - it.m0) * 40) * (t - it.m0 < 0.25 ? 3 : 0); alpha = Math.max(0, 1 - (t - it.m0 - 0.1) / 0.5); }
+    else { x = jumpX(it); var p = (t - it.j0) / JD; if (p < 1) { y = GY - FH * 1.9 * 4 * p * (1 - p); up = true; } }
+    var img = it.type === 'p' ? PIMG[it.pid] : IMG[it.type];
+    var bobY = it.st === 'run' ? Math.abs(Math.sin(t * 12 + it.hit)) * 3 : 0;
+    ctx.save(); ctx.globalAlpha = Math.min(1, alpha);
+    // 影子
+    ctx.fillStyle = 'rgba(90,70,50,.15)'; ctx.beginPath(); ctx.ellipse(x, GY + 3, S * 0.38, S * 0.07, 0, 0, 7); ctx.fill();
+    // 面向左走：水平翻轉
+    ctx.translate(x, y - bobY);   // 招財貓、羊貓都是正面，不翻轉（字才不會反）
+    if (img.complete) {
+      // 羊貓插圖沒有腳：跳的時候往前傾一點，看起來像在跳
+      var sh = S * 1.05, sw = sh * SHEEP_AR;
+      if (up && it.type !== 'p') ctx.rotate(-0.22 * Math.sin(Math.PI * Math.min(1, (t - it.j0) / JD)));
+      ctx.drawImage(img, -sw / 2, -sh + S * 0.04, sw, sh);
+    }
+    ctx.restore();
+    // 商品頭上標名字，讓人有機會看清楚
+    if (it.type === 'p' && it.st !== 'jump') {
+      ctx.globalAlpha = Math.min(1, alpha);
+      ctx.font = '700 ' + Math.round(Math.max(11, S * 0.15)) + 'px "PingFang TC","Microsoft JhengHei",sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+      ctx.fillStyle = 'rgba(255,253,248,.85)'; var tw = ctx.measureText(it.name).width + 12;
+      ctx.fillRect(x - tw / 2, y - S - 22, tw, 20);
+      ctx.fillStyle = '#8B603A'; ctx.fillText(it.name, x, y - S - 5);
+      ctx.globalAlpha = 1;
+    }
+  }
+  function drawFloats(){
+    floats.forEach(function(f){
+      var p = (t - f.t0) / f.life;
+      ctx.globalAlpha = 1 - p * p;
+      ctx.font = '700 ' + Math.round(Math.max(15, S * 0.22)) + 'px "PingFang TC","Microsoft JhengHei",sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,253,248,.9)';
+      var x = Math.max(80, Math.min(W - 80, f.x));
+      ctx.strokeText(f.s, x, f.y - p * 26); ctx.fillStyle = f.c; ctx.fillText(f.s, x, f.y - p * 26);
+    });
+    ctx.globalAlpha = 1;
+  }
+  function draw(){
+    ctx.save();
+    if (shake > 0) ctx.translate((Math.random() - .5) * 10 * shake / .35, 0);
+    drawBg(); fence();
+    // 遠的先畫：已跳過的在柵欄左邊，正在走的照到達時間排
+    drawRing();
+    items.slice().sort(function(a, b){ return b.hit - a.hit; }).forEach(drawItem);
+    drawFloats();
+    ctx.restore();
+  }
+
+  function loop(now){
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (st === 'play' || st === 'dying') update(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(function(n){ last = n; loop(n); });
+
+  /* ---------- 操作 ---------- */
+  cv.addEventListener('pointerdown', function(e){ e.preventDefault(); tap(); });
+  addEventListener('keydown', function(e){
+    if (e.target.tagName === 'INPUT') return;
+    if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'Enter') {
+      e.preventDefault();
+      if (st === 'play') tap();
+      else if (st === 'idle' && $('#ovStart').classList.contains('on')) start();
+    }
+  });
+  $('#startBtn').addEventListener('click', start);
+  $('#againBtn').addEventListener('click', start);
+
+  /* ---------- 排行榜 ---------- */
+  function boardHtml(title, rows){
+    return '<div class="t">' + esc(title) + '</div>' + (rows && rows.length
+      ? '<ol>' + rows.map(function(r, i){ return '<li><span>' + (i + 1) + '. ' + esc(r.nick) + '</span><b>' + r.score + ' 分</b></li>'; }).join('') + '</ol>'
+      : '<div class="none">今天還沒有人上榜，第一名就是你！</div>');
+  }
+  NY.api('/api/sheep').then(function(d){
+    if (!d.ok) { $('#boardStart').innerHTML = ''; return; }
+    $('#boardStart').innerHTML = boardHtml('今日排行榜（前 3 名送公仔）', (d.top || []).slice(0, 3));
+    if (d.closed) $('#prize').innerHTML = '新年活動已經在 2/20 結束，謝謝大家！遊戲還可以玩，但不再計分。';
+  });
+  if (!NY.started()) { var pv = document.createElement('div'); pv.className = 'preview'; pv.textContent = '搶先試玩中・2027/1/1 正式開跑'; document.body.appendChild(pv); }
+
+  /* ---------- 結束、送分數 ---------- */
+  var final = null;
+  function end(){
+    st = 'over';
+    final = { w:cnt.w, g:cnt.g, k:cnt.k, wrong:wrong, secs:Math.round(t) };
+    var sc = score();
+    $('#eScore').textContent = sc; $('#eW').textContent = cnt.w; $('#eG').textContent = cnt.g; $('#eK').textContent = cnt.k;
+    $('#endTitle').textContent = sc >= 100 ? '數羊大師！' : sc >= TICKET ? '數得好！' : '數到睡著了';
+    // 害你數錯的商品
+    var box = $('#oops');
+    if (oops.length) {
+      box.innerHTML = '<div class="t">害你數錯的商品（點了看看）</div>' + oops.map(function(id){
+        var p = NY.PRODUCTS.filter(function(x){ return x.id === id; })[0];
+        return '<a href="' + esc(p.url) + '" target="_blank" rel="noopener"><img src="' + NY.productURL(id) + '" alt=""><span>' + esc(p.name) + '</span><em>去官網看 ›</em></a>';
+      }).join('');
+      box.hidden = false;
+    } else box.hidden = true;
+    $('#result').hidden = true; $('#form').hidden = true; $('#err').textContent = '';
+    $('#ovEnd').classList.add('on');
+    var email = NY.getEmail();
+    if (email) submit(email); else { $('#form').hidden = false; }
+  }
+
+  function submit(email){
+    var btn = $('#form .btn'); btn.disabled = true;
+    $('#err').textContent = '';
+    return NY.api('/api/sheep', { email:email, consent:true, w:final.w, g:final.g, k:final.k, wrong:final.wrong, secs:final.secs, src:NY.src, website:$('#form').website.value })
+      .then(function(d){
+        btn.disabled = false;
+        if (!d.ok) { $('#form').hidden = false; $('#err').textContent = d.error || '送出失敗，請再試一次'; return; }
+        NY.setEmail(email);
+        $('#form').hidden = true;
+        var sc = score(), h;
+        if (d.closed) h = '活動已經結束，這局不列入排行榜。';
+        else if (!d.counted) h = '這局的分數怪怪的，沒有列入排行榜，再玩一次看看！';
+        else {
+          h = '今天第 <b>' + d.rank + '</b> 名　今日最高 <b>' + d.best + '</b> 分';
+          h += d.ticket ? '<br><span class="tk">已拿到今天的抽獎券</span>' : '<br>今天再拿到 ' + d.ticketScore + ' 分就有抽獎券（還差 ' + Math.max(0, d.ticketScore - d.best) + ' 分）';
+        }
+        $('#resBox').innerHTML = h;
+        $('#code').textContent = d.code;
+        $('#boardEnd').innerHTML = d.top ? boardHtml('今日排行榜', d.top.slice(0, 5)) : '';
+        $('#mail').textContent = email;
+        $('#result').hidden = false;
+      });
+  }
+  $('#form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = this.email.value.trim().toLowerCase();
+    if (!NY.EMAIL_RE.test(email)) { $('#err').textContent = '請輸入正確的 Email'; return; }
+    if (!this.consent.checked) { $('#err').textContent = '請勾選同意，才能寄送活動結果給你'; return; }
+    submit(email);
+  });
+  $('#copyBtn').addEventListener('click', function(){ NY.copy($('#code').textContent, this); });
+  $('#swapBtn').addEventListener('click', function(){ NY.setEmail(''); $('#result').hidden = true; $('#form').hidden = false; $('#form').email.value = ''; $('#form').email.focus(); });
+})();
+</script>
+</body>
+</html>

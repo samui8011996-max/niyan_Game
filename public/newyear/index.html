@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>泥研新年村｜2027 羊年活動</title>
+<meta name="description" content="泥研製所 2027 羊年新年村：到喵神廟求一支新年籤領 95 折，去羊圈牧場數羊拚排行榜抽羊貓公仔。活動到 2/20 元宵。">
+<meta property="og:title" content="泥研新年村｜喵神廟求籤＋羊圈牧場數羊">
+<meta property="og:description" content="求一支新年籤領官網 95 折，數羊拚排行榜抽羊貓公仔。活動到 2/20 元宵。">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="common.css">
+<style>
+  html,body{background:#E4DAC4;}
+  .map{position:fixed; inset:0; overflow:hidden;
+    background:
+      radial-gradient(ellipse 60% 18% at 50% 28%, rgba(255,253,248,.55), transparent 70%),
+      linear-gradient(180deg,#F4EDE0 0%,#EDE3D0 22%,#DCD3B5 23%,#D6CCAA 100%);}
+  .ground{position:absolute; inset:0; width:100%; height:100%;}
+  .title{position:absolute; z-index:4; left:50%; top:58px; transform:translateX(-50%); text-align:center; pointer-events:none; white-space:nowrap;}
+  .title h1{margin:0; display:inline-block; padding:6px 22px; border-radius:12px; background:var(--red); color:#F6D57A; font-size:20px; letter-spacing:6px; box-shadow:0 3px 0 #862220;}
+  .title p{margin:6px 0 0; font-size:12px; color:var(--brown); font-weight:700;}
+
+  .spot{position:absolute; z-index:2; transform:translate(-50%,-100%); display:flex; flex-direction:column; align-items:center; gap:2px;
+    padding:0; border:0; background:none; cursor:pointer; text-decoration:none; color:var(--ink); -webkit-tap-highlight-color:transparent;}
+  .spot svg{display:block; width:var(--w,120px); height:auto; filter:drop-shadow(0 6px 4px rgba(90,70,40,.15)); transition:transform .15s;}
+  .spot:hover svg,.spot:focus-visible svg{transform:translateY(-4px) scale(1.04);}
+  .spot .lb{padding:3px 12px; border-radius:999px; background:var(--paper); border:1.5px solid var(--tea); font-size:13px; font-weight:700; white-space:nowrap; box-shadow:0 2px 0 rgba(0,0,0,.08);}
+  .spot .lb small{display:block; font-size:10px; font-weight:400; color:var(--grey); text-align:center; letter-spacing:0;}
+  .spot.hot .lb{background:var(--red); color:#fff; border-color:var(--red);}
+  .spot.hot .lb small{color:#F6D57A;}
+  .spot.hot::after{content:""; position:absolute; top:-8px; right:8px; width:12px; height:12px; border-radius:50%; background:#F6D57A; box-shadow:0 0 0 4px rgba(246,213,122,.35); animation:bob 1.6s ease-in-out infinite;}
+
+  /* 直式（手機）位置 */
+  #temple{left:30%; top:40%; --w:min(36vw,150px);}
+  #sheep{left:70%; top:52%; --w:min(34vw,160px);}
+  #board{left:50%; top:66%; --w:min(22vw,92px);}
+  #shop{left:25%; top:84%; --w:min(32vw,130px);}
+  /* 橫式（電腦） */
+  @media (min-aspect-ratio:1/1){
+    #temple{left:22%; top:52%; --w:min(20vw,190px);}
+    #sheep{left:76%; top:56%; --w:min(22vw,210px);}
+    #board{left:50%; top:52%; --w:min(10vw,100px);}
+    #shop{left:36%; top:88%; --w:min(16vw,150px);}
+  }
+
+  /* 招財貓：搖手，點了說吉祥話 */
+  .lucky{position:absolute; z-index:2; width:var(--w,min(13vw,60px)); transform:translate(-50%,-100%); padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent;}
+  .lucky img{display:block; width:100%; transform-origin:50% 100%; animation:wave 1.8s ease-in-out infinite alternate; filter:drop-shadow(0 4px 3px rgba(90,70,40,.18));}
+  .lucky:nth-of-type(2n) img{animation-delay:-.9s;}
+  @keyframes wave{from{transform:rotate(-4deg);} to{transform:rotate(4deg);}}
+  #lk1{left:80%; top:30%;} #lk2{left:13%; top:62%;} #lk3{left:84%; top:78%;} #lk4{left:58%; top:95%;}
+  @media (min-aspect-ratio:1/1){
+    .lucky{--w:min(6vw,72px);}
+    #lk1{left:9%; top:82%;} #lk2{left:62%; top:34%;} #lk3{left:91%; top:86%;} #lk4{left:62%; top:90%;}
+  }
+  @media (prefers-reduced-motion:reduce){ .lucky img{animation:none;} }
+
+  /* 走來走去的羊貓 NPC */
+  .npc{position:absolute; z-index:3; width:min(14vw,64px); transform:translate(-50%,-100%); cursor:pointer; transition:left linear, top linear;}
+  .npc img{display:block; width:100%; animation:bob .5s ease-in-out infinite;}
+  .npc.idle img{animation:none;}
+  .npc.flip img{transform:scaleX(-1);}
+  .bubble{position:absolute; z-index:6; bottom:100%; left:50%; transform:translateX(-50%); margin-bottom:6px; width:max-content; max-width:200px; padding:7px 11px; border-radius:12px;
+    background:var(--paper); border:1.5px solid var(--tea); font-size:12px; line-height:1.55; color:var(--ink); text-align:center; animation:pop .25s ease; pointer-events:none;}
+  .bubble::after{content:""; position:absolute; top:100%; left:50%; margin-left:-6px; border:6px solid transparent; border-top-color:var(--tea);}
+
+  /* 公告欄 */
+  .tabs{display:flex; gap:6px; margin:0 0 12px;}
+  .tabs button{flex:1; padding:8px 4px; border:0; border-radius:999px; background:#F3EEE5; font-size:13px; cursor:pointer; color:var(--grey);}
+  .tabs button.on{background:var(--brown); color:#fff;}
+  .pane{display:none; text-align:left; font-size:13px; line-height:1.8;} .pane.on{display:block;}
+  .pane h3{margin:10px 0 4px; font-size:14px; color:var(--brown);}
+  .pane ol{margin:0; padding:0; list-style:none; display:grid; gap:4px;}
+  .pane li{display:flex; justify-content:space-between; padding:5px 12px; border-radius:10px; background:#FBF7F0;}
+  .pane li:nth-child(1){background:#F8E9C2;} .pane li:nth-child(2){background:#ECEAE6;}
+  .pane ul{margin:0; padding-left:18px;}
+  .pane .none{color:var(--grey);}
+</style>
+</head>
+<body>
+<div class="map" id="map">
+  <!-- 地面的小路 -->
+  <svg class="ground" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M50 24 C40 40 62 48 50 60 S36 80 50 100" fill="none" stroke="#EFE6D0" stroke-width="9" stroke-linecap="round"/>
+    <path d="M50 60 C60 56 70 54 76 52 M50 60 C40 52 34 44 28 40" fill="none" stroke="#EFE6D0" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+  <div class="lanterns"></div>
+  <button type="button" class="lucky" id="lk1" data-cat="fu" aria-label="招財貓"><img alt=""></button>
+  <button type="button" class="lucky" id="lk2" data-cat="jin" aria-label="招財貓"><img alt=""></button>
+  <button type="button" class="lucky" id="lk3" data-cat="fu" aria-label="招財貓"><img alt=""></button>
+  <button type="button" class="lucky" id="lk4" data-cat="jin" aria-label="招財貓"><img alt=""></button>
+  <div class="title"><h1>泥研新年村</h1><p id="period">即日起至 2/20 元宵</p></div>
+
+  <a class="spot hot" id="temple" href="temple/">
+    <svg viewBox="0 0 160 130">
+      <rect x="18" y="116" width="124" height="10" rx="3" fill="#C9B79A"/>
+      <rect x="30" y="58" width="100" height="58" fill="#F3E7D2" stroke="#C9A77E" stroke-width="2"/>
+      <rect x="34" y="58" width="8" height="58" fill="#B3302E"/><rect x="118" y="58" width="8" height="58" fill="#B3302E"/>
+      <path d="M10 60 Q80 36 150 60 L136 48 Q80 22 24 48 Z" fill="#8B603A"/>
+      <path d="M24 48 Q80 22 136 48 L124 34 Q80 12 36 34 Z" fill="#A9774A"/>
+      <rect x="62" y="24" width="36" height="13" rx="2" fill="#B3302E" stroke="#C9A15B" stroke-width="1.5"/>
+      <ellipse cx="80" cy="104" rx="18" ry="12" fill="#EDC966" stroke="#B48A2C" stroke-width="1.5"/>
+      <path d="M66 86 L64 72 L74 80 Z M94 86 L96 72 L86 80 Z" fill="#EDC966" stroke="#B48A2C" stroke-width="1.5"/>
+      <ellipse cx="80" cy="88" rx="15" ry="12" fill="#F3D98A" stroke="#B48A2C" stroke-width="1.5"/>
+      <path d="M73 87 q2 -2 4 0 M83 87 q2 -2 4 0" stroke="#3E342C" stroke-width="1.5" fill="none"/>
+    </svg>
+    <span class="lb">喵神廟<small>求新年籤・領 95 折</small></span>
+  </a>
+
+  <a class="spot hot" id="sheep" href="sheep/">
+    <svg viewBox="0 0 170 130">
+      <rect x="20" y="40" width="70" height="72" fill="#C79B6D"/>
+      <path d="M12 42 L55 10 L98 42 Z" fill="#8B603A"/>
+      <rect x="42" y="70" width="26" height="42" fill="#FFFDF8"/><path d="M42 70 L68 112 M68 70 L42 112" stroke="#C79B6D" stroke-width="2"/>
+      <rect x="49" y="22" width="12" height="12" transform="rotate(45 55 28)" fill="#B3302E"/>
+      <g fill="#A07A52" stroke="#7C5B3A" stroke-width="1.5">
+        <rect x="96" y="84" width="6" height="30"/><rect x="128" y="84" width="6" height="30"/><rect x="158" y="84" width="6" height="30"/>
+        <rect x="92" y="90" width="76" height="5"/><rect x="92" y="102" width="76" height="5"/></g>
+      <image href="" x="104" y="58" width="48" height="44" id="pen-sheep"/>
+    </svg>
+    <span class="lb">羊圈牧場<small>數羊競賽・抽羊貓公仔</small></span>
+  </a>
+
+  <button type="button" class="spot" id="board">
+    <svg viewBox="0 0 90 100">
+      <rect x="14" y="40" width="6" height="58" fill="#8B603A"/><rect x="70" y="40" width="6" height="58" fill="#8B603A"/>
+      <rect x="6" y="8" width="78" height="56" rx="4" fill="#C79B6D" stroke="#8B603A" stroke-width="2"/>
+      <rect x="14" y="16" width="30" height="22" fill="#FFFDF8"/><rect x="48" y="16" width="28" height="16" fill="#F8E9C2"/><rect x="24" y="42" width="40" height="16" fill="#FFFDF8"/>
+      <circle cx="29" cy="16" r="2.5" fill="#B3302E"/><circle cx="62" cy="16" r="2.5" fill="#B3302E"/><circle cx="44" cy="42" r="2.5" fill="#B3302E"/>
+    </svg>
+    <span class="lb">公告欄<small>排行榜・中獎・規則</small></span>
+  </button>
+
+  <a class="spot" id="shop" href="https://www.niyan-cement.com/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 150 120">
+      <rect x="18" y="44" width="114" height="68" fill="#F3E7D2" stroke="#C9A77E" stroke-width="2"/>
+      <path d="M10 46 h130 l-10 -20 h-110z" fill="#BCA17F"/>
+      <g fill="#FFFDF8"><path d="M10 46 h16 v6 a8 8 0 0 1 -16 0z"/><path d="M42 46 h16 v6 a8 8 0 0 1 -16 0z"/><path d="M74 46 h16 v6 a8 8 0 0 1 -16 0z"/><path d="M106 46 h16 v6 a8 8 0 0 1 -16 0z"/></g>
+      <g fill="#BCA17F"><path d="M26 46 h16 v6 a8 8 0 0 1 -16 0z"/><path d="M58 46 h16 v6 a8 8 0 0 1 -16 0z"/><path d="M90 46 h16 v6 a8 8 0 0 1 -16 0z"/><path d="M122 46 h18 v6 a9 8 0 0 1 -18 0z"/></g>
+      <rect x="30" y="66" width="40" height="30" fill="#EAF2F2" stroke="#C9A77E" stroke-width="1.5"/>
+      <rect x="86" y="66" width="30" height="46" fill="#8B603A"/>
+      <rect x="40" y="10" width="70" height="16" rx="3" fill="#757575"/><text x="75" y="22" font-size="10" text-anchor="middle" fill="#fff" letter-spacing="2">NIYAN</text>
+      <circle cx="42" cy="88" r="7" fill="#FFFDF8" stroke="#BCA17F"/><circle cx="58" cy="88" r="7" fill="#EDC966" stroke="#B48A2C"/>
+    </svg>
+    <span class="lb">泥研雜貨店<small>逛官網</small></span>
+  </a>
+
+</div>
+
+<!-- 公告欄 -->
+<div class="ov" id="ovBoard">
+  <div class="card">
+    <button type="button" class="x" data-close aria-label="關閉">×</button>
+    <h2>新年村公告欄</h2>
+    <div class="tabs"><button type="button" class="on" data-tab="rank">數羊排行榜</button><button type="button" data-tab="win">中獎公告</button><button type="button" data-tab="rule">活動規則</button></div>
+    <div class="pane on" id="p-rank"><div class="none">載入中…</div></div>
+    <div class="pane" id="p-win"><div class="none">載入中…</div></div>
+    <div class="pane" id="p-rule">
+      <h3>活動期間</h3>
+      <p style="margin:0">即日起至 2027/2/20（六）元宵 23:59</p>
+      <h3>喵神廟求新年籤</h3>
+      <ul>
+        <li>擲到聖筊就能求籤，留下信箱即得泥研製所官網 95 折碼。</li>
+        <li>不滿意可以一直重抽。</li>
+      </ul>
+      <h3>羊圈牧場數羊</h3>
+      <ul>
+        <li>羊貓要跳過柵欄：白 +1、灰 +2、金 +5；泥研製所的商品不能跳，跳錯扣 1 條命。</li>
+        <li>不限遊玩次數，每個信箱每天只算最高分；同分時先達到的排前面。</li>
+        <li>每日排行榜前 3 名得羊貓公仔（第 1 名金、第 2 名灰、第 3 名白）。</li>
+        <li>當天任一局達 60 分得 1 張抽獎券，每人每天最多 1 張。</li>
+        <li>得獎者以 Email 通知，憑兌換碼在官網下單兌換。</li>
+      </ul>
+      <h3>其他</h3>
+      <ul>
+        <li>95 折碼每位會員限用一次，兩個活動共用同一組。</li>
+        <li>分數異常（例如明顯不是正常遊玩）的紀錄不列入排行榜。</li>
+        <li>泥研製所保留修改活動內容的權利，以本公告欄最新內容為準。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="paper"></div>
+
+<script src="common.js"></script>
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var esc = NY.esc;
+  var url = function(svg){ return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); };
+  $('#pen-sheep').setAttribute('href', NY.sheepURL('w'));
+
+  // 帶著來源參數進各遊戲（common.js 也會用 sessionStorage 記住）
+  if (NY.src) ['#temple', '#sheep'].forEach(function(id){ var a = $(id); a.href = a.getAttribute('href') + '?src=' + encodeURIComponent(NY.src); });
+  if (NY.closed()) $('#period').textContent = '活動已在 2/20 元宵結束，謝謝大家！';
+  else if (!NY.started()) $('#period').textContent = '搶先試玩中・2027/1/1 正式開跑';
+
+  /* ---------- 招財貓：點了說吉祥話 ---------- */
+  var LUCKY = ['恭喜發財！', '招財進寶～', '羊年行大運！', '金運滿滿！', '福氣到你家！', '財源滾滾來～', '新年快樂，萬事如意！'];
+  document.querySelectorAll('.lucky').forEach(function(b, i){
+    b.querySelector('img').src = NY.assetURL('luckycat-' + b.dataset.cat + '.svg');
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      var old = b.querySelector('.bubble'); if (old) old.remove();
+      var bb = document.createElement('div'); bb.className = 'bubble';
+      bb.textContent = LUCKY[(Math.random() * LUCKY.length) | 0];
+      b.appendChild(bb); setTimeout(function(){ bb.remove(); }, 2200);
+    });
+  });
+
+  /* ---------- 羊貓 NPC：在地圖上隨機走動，點了會說話 ---------- */
+  var TIPS = [
+    '喵神廟擲到聖筊就能求籤喔！',
+    '求完籤留信箱，送你官網 95 折！',
+    '不滿意的籤可以回來重抽喔～',
+    '數羊的時候，商品千萬不能跳！',
+    '金羊貓跑超快，一隻 5 分！',
+    '每天排行榜前 3 名有羊貓公仔！',
+    '當天一局 60 分就有抽獎券～',
+    '後面會出現長得很像我的商品，小心！',
+    '新年快樂，羊年行大運！',
+  ];
+  var KINDS = ['w', 'g', 'w', 'k'];
+  var map = $('#map'), npcs = [];
+  KINDS.slice(0, innerWidth < 500 ? 3 : 4).forEach(function(k, i){
+    var el = document.createElement('div'); el.className = 'npc idle';
+    el.innerHTML = '<img alt="羊貓" src="' + NY.sheepURL(k) + '">';
+    var n = { el:el, x:20 + Math.random() * 60, y:55 + Math.random() * 35 };
+    place(n, 0);
+    el.addEventListener('click', function(e){ e.stopPropagation(); say(n); });
+    map.appendChild(el); npcs.push(n);
+    setTimeout(function(){ walk(n); }, 600 + i * 900);
+  });
+  function place(n, ms){ n.el.style.transitionDuration = ms + 'ms'; n.el.style.left = n.x + '%'; n.el.style.top = n.y + '%'; }
+  function walk(n){
+    if (n.talking) { setTimeout(function(){ walk(n); }, 1500); return; }
+    var nx = 8 + Math.random() * 84, ny = 50 + Math.random() * 42;
+    var dist = Math.hypot((nx - n.x) * innerWidth / 100, (ny - n.y) * innerHeight / 100);
+    var ms = Math.max(800, dist / 40 * 1000);   // 每秒走 40px
+    n.el.classList.toggle('flip', nx < n.x);     // 圖面向右，往左走就翻過來
+    n.el.classList.remove('idle');
+    n.x = nx; n.y = ny; place(n, ms);
+    setTimeout(function(){ n.el.classList.add('idle'); setTimeout(function(){ walk(n); }, 800 + Math.random() * 2500); }, ms);
+  }
+  function say(n){
+    var old = n.el.querySelector('.bubble'); if (old) old.remove();
+    var b = document.createElement('div'); b.className = 'bubble'; b.textContent = TIPS[Math.floor(Math.random() * TIPS.length)];
+    n.el.appendChild(b); n.talking = true;
+    // 停在原地講話
+    var r = n.el.getBoundingClientRect(), mr = map.getBoundingClientRect();
+    n.x = (r.left + r.width / 2 - mr.left) / mr.width * 100; n.y = (r.bottom - mr.top) / mr.height * 100;
+    place(n, 0); n.el.classList.add('idle');
+    clearTimeout(n.tt); n.tt = setTimeout(function(){ b.remove(); n.talking = false; }, 2800);
+  }
+
+  /* ---------- 公告欄 ---------- */
+  var loaded = false;
+  $('#board').addEventListener('click', function(){ $('#ovBoard').classList.add('on'); if (!loaded) loadBoard(); });
+  $('#ovBoard').addEventListener('click', function(e){ if (e.target === this || e.target.hasAttribute('data-close')) this.classList.remove('on'); });
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      document.querySelectorAll('.pane').forEach(function(p){ p.classList.toggle('on', p.id === 'p-' + b.dataset.tab); });
+    });
+  });
+  var MEDAL = ['金羊貓', '灰羊貓', '白羊貓'];
+  function list(rows, medal){
+    return rows && rows.length ? '<ol>' + rows.map(function(r, i){
+      return '<li><span>' + (i + 1) + '. ' + esc(r.nick) + (medal ? '　' + MEDAL[i] : '') + '</span><b>' + r.score + ' 分</b></li>';
+    }).join('') + '</ol>' : '<div class="none">還沒有人上榜</div>';
+  }
+  function loadBoard(){
+    loaded = true;
+    NY.api('/api/sheep').then(function(d){
+      if (!d.ok) { $('#p-rank').innerHTML = '<div class="none">讀不到排行榜，請稍後再試</div>'; loaded = false; return; }
+      $('#p-rank').innerHTML = '<h3 style="margin-top:0">今天（' + esc(d.day) + '）前 10 名</h3>' + list(d.top) +
+        '<p class="note">每個信箱每天只算最高分，隔天 00:00 重新計算。</p><a class="btn" href="sheep/" style="margin-top:6px">去數羊</a>';
+      $('#p-win').innerHTML = '<h3 style="margin-top:0">昨天（' + esc(d.yesterday.day) + '）得獎名單</h3>' + list(d.yesterday.top, true) +
+        '<p class="note">得獎者會收到 Email 通知與兌換碼，請在活動結束前到官網兌換。抽獎券得主另行公告。</p>';
+    });
+  }
+})();
+</script>
+</body>
+</html>

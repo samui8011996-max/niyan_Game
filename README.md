@@ -21,6 +21,38 @@
 | `官網嵌入碼_聖誕.html` | 聖誕遊戲，貼到 SHOPLINE「自訂 HTML」 |
 | `官網嵌入碼.html` | 招財貓遊戲，貼到 SHOPLINE「自訂 HTML」 |
 
+## 2027 新年活動（泥研新年村）
+
+活動期間台灣時間 2027/1/1 00:00 ～ 2/20 23:59（`lib/newyear.js` 和 `public/newyear/common.js` 的 START／END，兩邊要一起改）。開跑前可以搶先試玩；結束後不再存籤、不再收分數。
+
+| 網址 | 內容 |
+|---|---|
+| `/newyear/` | 新年村地圖：喵神廟、羊圈牧場、泥研雜貨店（官網）、公告欄、施工中 |
+| `/newyear/temple/` | 喵神廟：擲筊 → 搖籤筒 → 籤詩 → 留信箱領 95 折，籤存進 D1 |
+| `/newyear/sheep/` | 羊圈牧場數羊：羊貓要跳、商品不能跳，每日排行榜 |
+
+| 檔案 | 用途 |
+|---|---|
+| `functions/api/fortune.js` | GET 抽籤（簽章後交給前端）、POST 存籤＋回傳折扣碼；印卡後鎖住 |
+| `functions/api/sheep.js` | GET 今日前 10／昨日前 3；POST 伺服器重算分數、擋不合理分數、每天只留最高分 |
+| `lib/newyear.js`、`lib/fortune.js` | 共用設定、名單、簽章、Brevo 寄信；抽籤機率和組句 |
+| `fortune/籤文.txt` | 籤文原稿（直接改這個） |
+| `fortune/build.mjs` | 籤文 → `fortune/seed.sql`，順便檢查數量和標點 |
+| `schema_newyear.sql` | `fortune_fragments`、`fortune_draws`、`sheep_daily` |
+| `官網嵌入碼_新年.html` | 貼到 SHOPLINE「自訂 HTML」 |
+
+可調的地方：等級機率在 `lib/fortune.js` 的 `GRADES`；數羊分數、出場比例、速度、抽獎券門檻、獎品文字在 `public/newyear/sheep/index.html` 最上面（分數和門檻要跟 `functions/api/sheep.js` 一起改）；混進羊群的商品名單和連結在 `public/newyear/common.js` 的 `NY.PRODUCTS`。
+
+上線前：
+
+1. 建表：`wrangler d1 execute game --remote --file=schema_newyear.sql`
+2. 匯入籤文：`node fortune/build.mjs`，再 `wrangler d1 execute game --remote --file=fortune/seed.sql`（之後改籤文也是這兩步，已抽的籤不受影響）
+3. SHOPLINE 建優惠碼 `MIAO95`（95 折、每位會員限用一次），名稱要跟 `wrangler.toml` 的 `NY_COUPON_CODE` 一樣
+4. Cloudflare Pages 加 Secret `NY_SECRET`（隨便一串長亂碼，籤的簽章用；沒設會用 `ADMIN_KEY`）
+5. 想寄「籤詩＋折扣碼」確認信才要設：`BREVO_KEY`（Secret）、`BREVO_SENDER`（Brevo 驗證過的寄件信箱）、`BREVO_LIST_ID`（名單編號）。沒設就不寄，不影響領碼
+
+印卡在出貨幫手「官網」分頁的「喵神籤小卡」；每日排行在「數羊每日排行」。
+
 ## 部署
 
 推到 GitHub `main` 分支，Cloudflare Pages 會自動部署。
