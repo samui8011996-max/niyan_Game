@@ -51,6 +51,7 @@
     .stage::before{content:""; position:absolute; top:0; bottom:0; left:-150%; right:-150%; z-index:-1;
       background:linear-gradient(180deg,#56B4E6 0%,#8ED0F0 14%,#C9EAF8 22%,#BCC965 22%,#B4C35E 100%);}
     .hills, .map .paper{left:-150%; right:-150%;}
+    .hills{background-position:1920px bottom; background-size:1280px 100%;}  /* 往兩邊延伸後，每張山圖仍固定 1280 寬、起點對回原位，形狀才不會變 */
     #cl1{--w:240px;} #cl2{--w:220px;} #cl3{--w:150px;} #cl4{--w:200px;}
     .npc{width:64px;}
     .sakura{--sw:44px;}
@@ -376,16 +377,37 @@
   KINDS.forEach(function(k, i){
     var el = document.createElement('div'); el.className = 'npc idle';
     el.innerHTML = '<img alt="羊貓" src="' + NY.sheepURL(k) + '">';
-    var n = { el:el, x:20 + Math.random() * 60, y:55 + Math.random() * 35 };
+    var n = { el:el, x:50, y:70 };
+    for (var t = 0; t < 60; t++) { n.x = 8 + Math.random() * 84; n.y = 50 + Math.random() * 42; if (!hitsBuilding(n.x, n.y)) break; }
     place(n, 0);
     el.addEventListener('click', function(e){ e.stopPropagation(); say(n); });
     map.appendChild(el); npcs.push(n);
+    // 圖片載完、建築大小確定後再檢查一次：一開始就壓到建築的話換個位置
+    addEventListener('load', function(){ for (var t = 0; t < 60 && hitsBuilding(n.x, n.y); t++) { n.x = 8 + Math.random() * 84; n.y = 50 + Math.random() * 42; place(n, 0); } });
     setTimeout(function(){ walk(n); }, 600 + i * 900);
   });
+  // 羊貓站在 (x%, y%) 時，身體的框會不會碰到建築或招牌
+  function hitsBuilding(x, y){
+    var mr = map.getBoundingClientRect(), k = mr.width / map.offsetWidth;
+    var w = 64 * k, h = 70 * k, pad = 6 * k;
+    var L = mr.left + x / 100 * mr.width - w / 2, B = mr.top + y / 100 * mr.height, T = B - h, R = L + w;
+    var els = document.querySelectorAll('.spot, .spot .lb');
+    for (var i = 0; i < els.length; i++) {
+      var r = els[i].getBoundingClientRect();
+      if (R > r.left - pad && L < r.right + pad && B > r.top - pad && T < r.bottom + pad) return true;
+    }
+    return false;
+  }
   function place(n, ms){ n.el.style.transitionDuration = ms + 'ms'; n.el.style.left = n.x + '%'; n.el.style.top = n.y + '%'; }
   function walk(n){
     if (n.talking) { setTimeout(function(){ walk(n); }, 1500); return; }
-    var nx = 8 + Math.random() * 84, ny = 50 + Math.random() * 42;
+    // 找一個不會壓到建築（含招牌）的目的地，一路上也不能穿過建築
+    var nx = n.x, ny = n.y, ok = false;
+    for (var t = 0; t < 40 && !ok; t++) {
+      nx = 8 + Math.random() * 84; ny = 50 + Math.random() * 42; ok = true;
+      for (var s = 1; s <= 12; s++) if (hitsBuilding(n.x + (nx - n.x) * s / 12, n.y + (ny - n.y) * s / 12)) { ok = false; break; }
+    }
+    if (!ok) { setTimeout(function(){ walk(n); }, 1500); return; }
     var dist = Math.hypot((nx - n.x) * innerWidth / 100, (ny - n.y) * innerHeight / 100);
     var ms = Math.max(800, dist / 40 * 1000);   // 每秒走 40px
     n.el.classList.toggle('flip', nx < n.x);     // 圖面向右，往左走就翻過來
