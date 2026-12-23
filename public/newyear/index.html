@@ -50,6 +50,8 @@
     #cl1{--w:240px;} #cl2{--w:220px;} #cl3{--w:150px;} #cl4{--w:200px;}
     .npc{width:64px;}
     .sakura{--sw:44px;}
+    /* 燈籠釘在畫面頂端，大小跟畫布一起縮放 */
+    .lanterns{height:calc(56px * var(--k,1)); background-size:auto calc(56px * var(--k,1));}
   }
   .roads-ai{display:none;}
   @media (min-aspect-ratio:1/1){ .roads-ai{display:inline;} .roads-auto{display:none;} }
@@ -117,9 +119,8 @@
 </head>
 <body>
 <div class="map" id="map">
-  <div class="lanterns"></div>
-  <div class="title"><h1>泥研新年村</h1><p id="period">即日起至 2/20 元宵</p></div>
   <!-- 場景畫布：電腦版固定 1280×760 整張等比例縮放，路和建築永遠對齊；手機版就是整個畫面 -->
+  <div class="lanterns"></div>
   <div class="stage" id="stage">
   <!-- 建築雜點材質：喵神和羊圈裡的羊不套，疊在最上面保持乾淨 -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="speck" color-interpolation-filters="sRGB">
@@ -166,12 +167,12 @@
       <path d="M6 10 Q80 22 154 10 L151 21 Q80 33 9 21 Z" fill="#3E342C"/>
       <path d="M16 22 Q80 32 144 22 L144 30 Q80 39 16 30 Z" fill="#B8402E"/>
       <rect x="70" y="27" width="20" height="36" rx="1.5" fill="#3E342C" stroke="#E9B949" stroke-width="1.5"/>
-      <g fill="#F2B84B" font-size="9" font-weight="700" text-anchor="middle"><text x="80" y="38">喵</text><text x="80" y="48">神</text><text x="80" y="58">籤</text></g>
+      <g fill="#F2B84B" font-size="9" font-weight="700" text-anchor="middle"><text x="80" y="38">貓</text><text x="80" y="48">神</text><text x="80" y="58">籤</text></g>
       <image href="" x="65" y="17.6" width="30" height="8.6" id="temple-logo"/>
       </g>
       <image href="" x="56" y="67" width="48" height="54" id="temple-cat"/>
     </svg>
-    <span class="lb">喵神籤<small>求新年籤・領 95 折</small></span>
+    <span class="lb">貓神籤<small>求新年籤・領 95 折</small></span>
   </a>
 
   <a class="spot hot" id="sheep" href="sheep/">
@@ -317,7 +318,7 @@
   }
   function fitStage(){
     var st = document.getElementById('stage');
-    st.style.setProperty('--k', Math.max(innerWidth / 1280, innerHeight / 760));
+    var k=Math.max(innerWidth / 1280, innerHeight / 760); st.style.setProperty('--k', k); document.getElementById('map').style.setProperty('--k', k);
   }
   fitStage(); layRoads(); addEventListener('resize', function(){ fitStage(); layRoads(); });
   // 山腳櫻花：[左%, 底%, 大小]，幾叢密、中間留空
@@ -336,8 +337,6 @@
 
   // 帶著來源參數進各遊戲（common.js 也會用 sessionStorage 記住）
   if (NY.src) ['#temple', '#sheep'].forEach(function(id){ var a = $(id); a.href = a.getAttribute('href') + '?src=' + encodeURIComponent(NY.src); });
-  if (NY.closed()) $('#period').textContent = '活動已在 2/20 元宵結束，謝謝大家！';
-  else if (!NY.started()) $('#period').textContent = '搶先試玩中・2027/1/1 正式開跑';
 
   /* ---------- 招財貓：點了說吉祥話 ---------- */
   var LUCKY = ['恭喜發財！', '招財進寶～', '羊年行大運！', '金運滿滿！', '福氣到你家！', '財源滾滾來～', '新年快樂，萬事如意！'];
