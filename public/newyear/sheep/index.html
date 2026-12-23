@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="../common.css">
 <style>
-  html,body{background:#EADFCB;}
+  html,body{background:#EDE2BE;}
   #cv{position:fixed; inset:0; display:block; width:100%; height:100%; touch-action:none; cursor:pointer;}
   .hud{position:fixed; z-index:10; top:56px; left:0; right:0; display:flex; align-items:center; gap:6px; padding:0 10px; pointer-events:none; font-weight:700;}
   .pill{display:inline-flex; align-items:center; gap:4px; background:rgba(255,253,248,.94); border:1.5px solid var(--tea); border-radius:999px; padding:3px 11px; font-size:14px; white-space:nowrap;}
@@ -272,9 +272,9 @@
     it.vx = Math.max(vOf(it), (x - FX) / (JD / 2));
     ring.t0 = t;
     if (it.type === 'p') {
-      wrong++; lives--; shake = 0.35; ring.c = '#B3302E';
+      wrong++; lives--; shake = 0.35; ring.c = '#A13A1E';
       if (oops.indexOf(it.pid) < 0) oops.push(it.pid);
-      floatText(FX, GY - FH * 2.6, '數錯！這是' + it.name, '#B3302E', 1.3);
+      floatText(FX, GY - FH * 2.6, '數錯！這是' + it.name, '#A13A1E', 1.3);
       beep(220, 110, .3, 'square', .08);
       if (lives <= 0) { st = 'dying'; setTimeout(end, 900); }
     } else {
@@ -323,20 +323,20 @@
   /* ---------- 畫面 ---------- */
   function drawBg(){
     var g = ctx.createLinearGradient(0, 0, 0, GY);
-    g.addColorStop(0, '#F6F0E4'); g.addColorStop(1, '#EADFCB');
+    g.addColorStop(0, '#C6DEE9'); g.addColorStop(1, '#EEF4F3');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     // 遠山
-    hill(GY - H * 0.2, H * 0.06, 0.004, '#DCCFB6', 0);
-    hill(GY - H * 0.11, H * 0.05, 0.006, '#CDBF9F', 2);
+    hill(GY - H * 0.2, H * 0.06, 0.004, '#DCCD9C', 0);
+    hill(GY - H * 0.11, H * 0.05, 0.006, '#CDB980', 2);
     // 太陽（淡金）
-    ctx.fillStyle = 'rgba(232,196,120,.45)'; ctx.beginPath(); ctx.arc(W * 0.8, GY - H * 0.36, Math.min(W, H) * 0.07, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(241,193,102,.6)'; ctx.beginPath(); ctx.arc(W * 0.8, GY - H * 0.36, Math.min(W, H) * 0.07, 0, 7); ctx.fill();
     // 地面
-    ctx.fillStyle = '#D9D2B4'; ctx.fillRect(0, GY, W, H - GY);
-    ctx.fillStyle = '#CFC6A4'; ctx.fillRect(0, GY, W, 4);
+    ctx.fillStyle = '#E4D4A4'; ctx.fillRect(0, GY, W, H - GY);
+    ctx.fillStyle = '#D3BF85'; ctx.fillRect(0, GY, W, 4);
     // 左邊的羊圈小屋
     barn(FX * 0.36, GY);
     // 草叢
-    ctx.strokeStyle = '#B8AE88'; ctx.lineWidth = 2;
+    ctx.strokeStyle = '#B79858'; ctx.lineWidth = 2;
     for (var i = 0; i < 14; i++) { var gx = (i * 137) % W, gy = GY + 18 + (i * 53) % Math.max(20, H - GY - 40); ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx - 4, gy - 9); ctx.moveTo(gx + 4, gy); ctx.lineTo(gx + 6, gy - 10); ctx.stroke(); }
   }
   function hill(y, amp, k, color, ph){
@@ -351,8 +351,8 @@
     ctx.fillStyle = '#FFFDF8'; ctx.fillRect(x - w * 0.18, y - h * 0.62, w * 0.36, h * 0.62);
     ctx.strokeStyle = '#C79B6D'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x - w * 0.18, y - h * 0.62); ctx.lineTo(x + w * 0.18, y); ctx.moveTo(x + w * 0.18, y - h * 0.62); ctx.lineTo(x - w * 0.18, y); ctx.stroke();
     // 春聯小方塊
-    ctx.fillStyle = '#B3302E'; ctx.save(); ctx.translate(x, y - h - S * 0.18); ctx.rotate(Math.PI / 4); ctx.fillRect(-S * 0.12, -S * 0.12, S * 0.24, S * 0.24); ctx.restore();
-    ctx.fillStyle = '#F6D57A'; ctx.font = '700 ' + Math.round(S * 0.17) + 'px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('春', x, y - h - S * 0.17);
+    ctx.fillStyle = '#A13A1E'; ctx.save(); ctx.translate(x, y - h - S * 0.18); ctx.rotate(Math.PI / 4); ctx.fillRect(-S * 0.12, -S * 0.12, S * 0.24, S * 0.24); ctx.restore();
+    ctx.fillStyle = '#F1C166'; ctx.font = '700 ' + Math.round(S * 0.17) + 'px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('春', x, y - h - S * 0.17);
   }
   function fence(){
     var w = S * 0.5;
@@ -398,7 +398,7 @@
       ctx.beginPath(); ctx.ellipse(x, y, S * 0.52 * (1 + p * 0.6), S * 0.19 * (1 + p * 0.6), 0, 0, 7); ctx.stroke();
       ctx.globalAlpha = 1;
     }
-    var c = wait ? '#B3302E' : '#8B603A';
+    var c = wait ? '#A13A1E' : '#8B603A';
     ctx.fillStyle = c;
     ctx.beginPath(); ctx.moveTo(x - 14, ay - 18); ctx.lineTo(x + 14, ay - 18); ctx.lineTo(x, ay); ctx.closePath(); ctx.fill();
     ctx.fillRect(x - 5, ay - 34, 10, 17);
@@ -410,7 +410,7 @@
     ctx.fillStyle = 'rgba(255,253,248,.95)';
     ctx.beginPath();
     if (ctx.roundRect) ctx.roundRect(tx - tw / 2, ty - 18, tw, 36, 18); else ctx.rect(tx - tw / 2, ty - 18, tw, 36);
-    ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = wait ? '#B3302E' : '#BCA17F'; ctx.stroke();
+    ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = wait ? '#A13A1E' : '#BCA17F'; ctx.stroke();
     ctx.fillStyle = c; ctx.fillText(s, tx, ty + 1);
   }
   function drawItem(it){

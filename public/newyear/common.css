@@ -1,14 +1,15 @@
-/* 泥研新年村共用樣式：品牌米白／奶茶棕／灰＋少量年節紅、金；水彩紙紋沿用聖誕遊戲 */
+/* 泥研新年村共用樣式：色票 Espresso／Eau trouble／Terre cuite／Bleu porcelaine／Nuage de lait／Miel doré */
 :root{
-  --bg:#EFEDE9;      /* 米白 */
-  --tea:#BCA17F;     /* 奶茶棕 */
+  --bg:#FEFAF0;      /* 奶白 Nuage de lait */
+  --tea:#B79858;     /* 奶茶金 Eau trouble */
   --brown:#8B603A;   /* 深咖 */
   --grey:#757575;
-  --ink:#4A3F35;
-  --paper:#FFFDF8;
-  --red:#B3302E;     /* 年節紅，少量點綴 */
+  --ink:#542916;     /* 深咖 Espresso */
+  --paper:#FEFAF0;
+  --red:#A13A1E;     /* 赤陶紅 Terre cuite，少量點綴 */
   --green:#4F7A5A;
-  --gold:#C9A15B;
+  --gold:#F1C166;    /* 蜂蜜金 Miel doré */
+  --blue:#88B8CE;    /* 瓷藍 Bleu porcelaine */
   --grass:#D9D2B4;
 }
 *{box-sizing:border-box;}
@@ -23,12 +24,12 @@ a{color:var(--brown);}
 @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
 @keyframes pop{0%{transform:scale(.6); opacity:0;}70%{transform:scale(1.05);}100%{transform:scale(1); opacity:1;}}
 
-/* 水彩紙紋：整個畫面疊一層，不擋點擊 */
-.paper{position:fixed; inset:0; z-index:50; pointer-events:none; background:url(../assets/watercolor.jpg) center/cover; mix-blend-mode:multiply; opacity:.22;}
+/* 2026-12-23 拿掉水彩紙紋（使用者覺得像水墨畫），改用乾淨色塊 */
+.paper{display:none;}
 
 /* 上方的紅燈籠串 */
 .lanterns{position:absolute; top:0; left:0; right:0; height:56px; pointer-events:none; z-index:3;
-  background:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='56'%3E%3Cpath d='M0 6 Q60 22 120 6' stroke='%238B603A' stroke-width='1.5' fill='none'/%3E%3Cline x1='60' y1='14' x2='60' y2='20' stroke='%238B603A' stroke-width='1.5'/%3E%3Crect x='54' y='19' width='12' height='4' rx='1' fill='%23C9A15B'/%3E%3Cellipse cx='60' cy='33' rx='12' ry='11' fill='%23B3302E'/%3E%3Cpath d='M60 22 V44 M53 24 Q49 33 53 42 M67 24 Q71 33 67 42' stroke='%23862220' stroke-width='1' fill='none'/%3E%3Crect x='54' y='43' width='12' height='4' rx='1' fill='%23C9A15B'/%3E%3Cpath d='M58 47 v7 M60 47 v8 M62 47 v7' stroke='%23C9A15B' stroke-width='1'/%3E%3C/svg%3E") repeat-x top center;}
+  background:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='56'%3E%3Cpath d='M0 6 Q60 22 120 6' stroke='%238B603A' stroke-width='1.5' fill='none'/%3E%3Cline x1='60' y1='14' x2='60' y2='20' stroke='%238B603A' stroke-width='1.5'/%3E%3Crect x='54' y='19' width='12' height='4' rx='1' fill='%23C9A15B'/%3E%3Cellipse cx='60' cy='33' rx='12' ry='11' fill='%23A13A1E'/%3E%3Cpath d='M60 22 V44 M53 24 Q49 33 53 42 M67 24 Q71 33 67 42' stroke='%237A2C17' stroke-width='1' fill='none'/%3E%3Crect x='54' y='43' width='12' height='4' rx='1' fill='%23C9A15B'/%3E%3Cpath d='M58 47 v7 M60 47 v8 M62 47 v7' stroke='%23C9A15B' stroke-width='1'/%3E%3C/svg%3E") repeat-x top center;}
 
 /* 卡片／彈窗 */
 .ov{position:fixed; inset:0; z-index:20; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(74,63,53,.45);}
