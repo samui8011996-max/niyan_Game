@@ -46,7 +46,7 @@
   .stage{position:absolute; inset:0;}
   @media (min-aspect-ratio:1/1){
     /* 電腦版：畫布固定 1280×760，用 --k 等比例放大到蓋滿畫面（比例不同時裁掉一點邊） */
-    .stage{inset:auto; left:50%; top:0; width:1280px; height:760px; transform-origin:50% 0; transform:translate(-50%, var(--ty,0px)) scale(var(--k,1));}
+    .stage{inset:auto; left:50%; top:50%; width:1280px; height:760px; transform:translate(-50%,-50%) scale(var(--k,1));}
     /* 超寬螢幕：上下最多裁 20%，左右多出來的地方用天空、山、草地、紙紋延伸補滿 */
     .stage::before{content:""; position:absolute; top:0; bottom:0; left:-150%; right:-150%; z-index:-1;
       background:linear-gradient(180deg,#56B4E6 0%,#8ED0F0 14%,#C9EAF8 22%,#BCC965 22%,#B4C35E 100%);}
@@ -321,9 +321,7 @@
   }
   function fitStage(){
     var st = document.getElementById('stage');
-    var k=Math.min(Math.max(innerWidth / 1280, innerHeight / 760), innerHeight / (760 * 0.85));
-    // 畫面比較扁時，優先裁上面的天空（最多 100px），底下的雜貨店才不會被切掉
-    var extra=Math.max(0, 760 * k - innerHeight); st.style.setProperty('--ty', -Math.min(extra, 100 * k) + 'px'); st.style.setProperty('--k', k); document.getElementById('map').style.setProperty('--k', k);
+    var k=Math.min(Math.max(innerWidth / 1280, innerHeight / 760), innerHeight / (760 * 0.8)); st.style.setProperty('--k', k); document.getElementById('map').style.setProperty('--k', k);
   }
   fitStage(); layRoads(); addEventListener('resize', function(){ fitStage(); layRoads(); });
   // 山腳櫻花：[左%, 底%, 大小]，幾叢密、中間留空
