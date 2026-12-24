@@ -29,8 +29,8 @@
   .deco{position:absolute; z-index:1; transform:translate(-50%,-100%); pointer-events:none; filter:saturate(.8) brightness(.9);}
   .deco.dk{filter:saturate(1.05) brightness(.68);}   /* 淺色松樹跟草地太像，壓深 */
   .hole .tr{display:block; width:100%; position:relative; z-index:2; pointer-events:none; filter:drop-shadow(0 3px 2px rgba(140,60,30,.18));}   /* 樹不加白邊 */
-  .hole .pk{position:absolute; z-index:1; left:50%; width:calc(var(--T) * .78); height:calc(var(--T) * 1.32); bottom:calc(var(--T) * .78); transform:translateX(-50%); overflow:hidden; pointer-events:none;}
-  .hole .who{position:absolute; left:0; bottom:0; width:100%; transform:translateY(105%); transition:transform .16s ease-out;
+  .hole .pk{position:absolute; z-index:1; left:50%; width:calc(var(--T) * .78 + 12px); height:calc(var(--T) * 1.32 + 6px); bottom:calc(var(--T) * .78); transform:translateX(-50%); overflow:hidden; pointer-events:none;}
+  .hole .who{position:absolute; left:6px; bottom:0; width:calc(100% - 12px);   /* 左右各留 6px 給白邊，不然會被 .pk 的 overflow 切掉 */ transform:translateY(105%); transition:transform .16s ease-out;
     filter:url(#wedge);}   /* 白邊：往外擴再修圓，羊毛凹凸處才不會缺角 */
   .hole.up .who{transform:translateY(0);}
   /* 抱元寶的羊貓：元寶跟著一起冒出來 */
