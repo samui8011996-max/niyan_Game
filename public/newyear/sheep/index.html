@@ -27,6 +27,7 @@
   /* 樹洞：羊貓／招財貓從樹後面冒出來 */
   .hole{position:absolute; z-index:2; width:var(--T); transform:translate(-50%,-100%); cursor:pointer; -webkit-tap-highlight-color:transparent;}
   .deco{position:absolute; z-index:1; transform:translate(-50%,-100%); pointer-events:none; filter:saturate(.8) brightness(.9);}
+  .deco.dk{filter:saturate(1.05) brightness(.68);}   /* 淺色松樹跟草地太像，壓深 */
   .hole .tr{display:block; width:100%; position:relative; z-index:2; pointer-events:none; filter:drop-shadow(0 3px 2px rgba(140,60,30,.18));}   /* 樹不加白邊 */
   .hole .pk{position:absolute; z-index:1; left:50%; width:calc(var(--T) * .78); height:calc(var(--T) * 1.05); bottom:calc(var(--T) * .78); transform:translateX(-50%); overflow:hidden; pointer-events:none;}
   .hole .who{position:absolute; left:0; bottom:0; width:100%; transform:translateY(105%); transition:transform .16s ease-out;
@@ -262,9 +263,9 @@
   var holes = [], penBox = { x:0, y:0 };
   function layout(){
     var W = innerWidth, H = innerHeight, wide = W > H * 1.05;
-    var cols = wide ? 5 : 3, rows = wide ? 3 : 4, pts = [];
-    // 樹林範圍（百分比）：電腦版羊圈在左、樹林在右；手機版樹林在上、羊圈在下
-    var x0 = wide ? 34 : 14, x1 = wide ? 95 : 86, y0 = wide ? 44 : 36, y1 = wide ? 90 : 74;
+    var cols = wide ? 6 : 3, rows = wide ? 3 : 4, pts = [];
+    // 樹林範圍（百分比）：羊圈在正中間上方、靠山腳；樹林鋪在下面
+    var x0 = wide ? 8 : 14, x1 = wide ? 92 : 86, y0 = wide ? 63 : 57, y1 = wide ? 94 : 93;
     for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
       var off = (r % 2 ? 0.5 : 0) - 0.25;   // 交錯排，比較像樹林
       var jx = Math.sin(r * 7.3 + c * 3.1) * 0.22, jy = Math.cos(r * 5.7 + c * 4.3) * 0.18;   // 每棵亂偏一點，不要排太整齊
@@ -272,9 +273,9 @@
     }
     var T = Math.round(Math.max(60, Math.min(112, wide ? Math.min(W / 11.5, H / 6.4) : Math.min(W / 4.4, H / 9.5))));
     scene.style.setProperty('--T', T + 'px');
-    var P = Math.round(wide ? Math.min(W * 0.27, H * 0.5, 380) : Math.min(W * 0.62, H * 0.3, 300));
+    var P = Math.round(wide ? Math.min(W * 0.2, H * 0.34, 280) : Math.min(W * 0.5, H * 0.22, 240));
     var pen = $('#pen'); pen.style.setProperty('--P', P + 'px');
-    pen.style.left = (wide ? 17 : 50) + '%'; pen.style.top = (wide ? 84 : 93) + '%';
+    pen.style.left = '50%'; pen.style.top = (wide ? 36 : 33) + '%';
     if (!holes.length) pts.forEach(function(p, i){
       var el = document.createElement('div'); el.className = 'hole';
       el.innerHTML = '<div class="pk"><img class="who" alt=""></div><img class="tr" alt=""><span class="nm"></span>';
@@ -302,7 +303,8 @@
         for (var k = 0; k < n; k++) {
           var side = (k % 2 ? 1 : -1) * (rnd() < 0.2 ? -1 : 1);
           var im = document.createElement('img'); im.className = 'deco'; im.alt = '';
-          im.src = NY.assetURL(DECO[Math.floor(rnd() * DECO.length)] + '.webp');
+          var tn = DECO[Math.floor(rnd() * DECO.length)]; im.src = NY.assetURL(tn + '.webp');
+          if (/pine-(light|mid)/.test(tn) || rnd() < 0.25) im.classList.add('dk');
           im.dataset.dx = (side * (0.45 + rnd() * 0.4)).toFixed(3);       // 左右偏多少（樹寬的倍數）
           im.dataset.dy = (-0.35 + rnd() * 0.45).toFixed(3);               // 上下偏多少（多半往後一點）
           im.dataset.f = (0.55 + rnd() * 0.3).toFixed(3);
@@ -361,7 +363,6 @@
       return;
     }
     cnt[w.type]++;
-    pop(r.left + r.width / 2, r.top, w.type === 'k' ? '金羊 +5' : w.type === 'g' ? '+2' : '+1', w.type === 'k' ? '#B48A2C' : '#8B603A');
     beep(w.type === 'k' ? 660 : 520, w.type === 'k' ? 1320 : 880, .14, 'sine', .1);
     jumpToPen(r, w.type);
     h.el.classList.add('hit'); h.who = null; h.cool = t + 0.35;
@@ -389,7 +390,7 @@
   // 羊貓從樹後跳起來，畫一道弧線跳進羊圈，留在圈裡
   function jumpToPen(r, type){
     var inBox = $('#penIn').getBoundingClientRect();
-    var tx = inBox.left + inBox.width * (0.08 + Math.random() * 0.84), ty = inBox.top + inBox.height * (0.38 + Math.random() * 0.32);
+    var tx = inBox.left + inBox.width * (0.08 + Math.random() * 0.84), ty = inBox.top + inBox.height * (0.64 + Math.random() * 0.24);
     var sw = $('#pen').getBoundingClientRect().width * 0.16;
     var f = document.createElement('img'); f.className = 'fly'; f.src = NY.sheepURL(type);
     f.style.left = r.left + 'px'; f.style.top = r.top + 'px'; f.style.width = r.width + 'px';
@@ -405,14 +406,12 @@
         kf.push({ transform:'translate(' + dx * q + 'px,' + (dy * q - lift) + 'px) scale(' + sq + ') rotate(' + dir * 10 + 'deg)', offset:q, easing:'ease-in' });
       }
     }
+    kf.forEach(function(k){ k.opacity = 1; }); kf[kf.length - 1].opacity = 0;   // 最後一跳落進圈裡時淡掉
     var a = f.animate(kf, { duration:380 * hops, fill:'forwards' });
     a.onfinish = function(){
-      f.remove();
-      var im = document.createElement('img'); im.src = NY.sheepURL(type); im.alt = '';
-      im.style.left = ((tx - inBox.left) / inBox.width * 100) + '%'; im.style.top = ((ty - inBox.top) / inBox.height * 100) + '%';
-      im.style.zIndex = Math.round(ty);
-      var box = $('#penIn'); box.appendChild(im);
-      while (box.children.length > 36) box.removeChild(box.firstChild);   // 圈裡最多畫 36 隻
+      f.remove();   // 跳進羊圈就不見，改在羊圈上方跳出分數
+      var pb = $('#pen').getBoundingClientRect();
+      pop(tx, pb.top + pb.height * 0.3, type === 'k' ? '金羊 +5' : type === 'g' ? '+2' : '+1', type === 'k' ? '#B48A2C' : '#8B603A');
       penN++; $('#penCnt').textContent = '羊圈 ' + penN + ' 隻';
     };
   }
