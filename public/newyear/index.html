@@ -23,8 +23,8 @@
     padding:0; border:0; background:none; cursor:pointer; text-decoration:none; color:var(--ink); -webkit-tap-highlight-color:transparent;}
   .spot svg{display:block; width:var(--w,120px); height:auto; transition:transform .15s; /* 白邊貼紙：八個方向各推一層白，再落一點陰影 */ filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 4px 3px rgba(140,60,30,.22));}
   .spot:hover svg,.spot:focus-visible svg{transform:translateY(-4px) scale(1.04);}
-  /* 標籤＝實心手繪對話框（參考辦公室雷雕款），尾巴在左下／右下交錯；框由程式畫（drawBubbles） */
-  .spot .lb{position:relative; isolation:isolate; margin-bottom:8px; padding:5px 16px 6px; font-size:13px; font-weight:700; white-space:nowrap; color:#fff;}
+  /* 標籤＝實心對話框（橢圓＋彎鉤小尾巴），尾巴在左下／右下交錯；框由程式畫（drawBubbles） */
+  .spot .lb{position:relative; isolation:isolate; margin-bottom:10px; padding:6px 20px 7px; font-size:13px; font-weight:700; white-space:nowrap; color:#fff;}
   .spot .lb svg.bb{position:absolute; z-index:-1; left:0; top:0; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 2px 0 rgba(0,0,0,.08)); transition:none; pointer-events:none;}
   .spot:hover .lb svg.bb,.spot:focus-visible .lb svg.bb{transform:none;}
   .lb .bb path{fill:var(--brown); stroke:none;}
@@ -354,27 +354,27 @@
     var st = document.getElementById('stage');
     var k=Math.min(Math.max(innerWidth / 1280, innerHeight / 760), innerHeight / (760 * 0.94)); /* 上下最多裁 6%，天空和底下的樹才不會被切掉 */ st.style.setProperty('--k', k); document.getElementById('map').style.setProperty('--k', k);
   }
-  // 手繪對話框：依標籤實際大小畫一個圓胖的框，左上角拉出尾巴
+  // 對話框：圓胖的橢圓＋一個彎鉤小尾巴（照使用者給的對話框圖），尾巴左下／右下交錯
   function drawBubbles(){
     document.querySelectorAll('.spot .lb').forEach(function(lb, n){
       var w = lb.offsetWidth, h = lb.offsetHeight; if (!w) return;
-      var svg = lb.querySelector('svg.bb');
-      if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'bb'); svg.setAttribute('aria-hidden', 'true'); svg.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'path')); lb.insertBefore(svg, lb.firstChild); }
+      var svg = lb.querySelector('svg.bb'), NS = 'http://www.w3.org/2000/svg';
+      if (!svg) { svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'bb'); svg.setAttribute('aria-hidden', 'true'); svg.appendChild(document.createElementNS(NS, 'path')); svg.appendChild(document.createElementNS(NS, 'path')); lb.insertBefore(svg, lb.firstChild); }
       svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-      var cx = w / 2, cy = h / 2, rx = w / 2, ry = h / 2, N = 48, pts = [], seed = n * 7 + 3;
+      var cx = w / 2, cy = h / 2, e = 2 / 2.4, N = 72, d = '', f = function(v){ return v.toFixed(1); };
       for (var i = 0; i < N; i++) {
-        var a = i / N * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
-        var e = 2 / 2.8, wob = 1 + 0.025 * Math.sin(a * 3 + seed) + 0.015 * Math.sin(a * 5 + seed * 2);   // 有點方的橢圓＋手繪的抖
-        pts.push([cx + rx * wob * Math.sign(c) * Math.pow(Math.abs(c), e), cy + ry * wob * Math.sign(s) * Math.pow(Math.abs(s), e)]);
+        var a = i / N * Math.PI * 2, c = Math.cos(a), sn = Math.sin(a);
+        d += (i ? ' L' : 'M') + f(cx + cx * Math.sign(c) * Math.pow(Math.abs(c), e)) + ' ' + f(cy + cy * Math.sign(sn) * Math.pow(Math.abs(sn), e));
       }
-      // 尾巴：一個左下、一個右下交錯，往外下方翹
-      var L = n % 2 === 0, t0 = Math.round(N * (L ? 0.28 : 0.16)), t1 = Math.round(N * (L ? 0.34 : 0.22));
-      var tip = [L ? w * 0.1 - h * 0.15 : w * 0.9 + h * 0.15, h * 1.42], ctl = L ? w * 0.17 : w * 0.83;
-      var d = 'M' + pts[t1][0].toFixed(1) + ' ' + pts[t1][1].toFixed(1);
-      for (var k = 1; k <= N - (t1 - t0); k++) { var p = pts[(t1 + k) % N]; d += ' L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
-      d += ' Q' + (tip[0] + (L ? 1 : -1) * h * 0.1).toFixed(1) + ' ' + (h * 0.98).toFixed(1) + ' ' + tip[0].toFixed(1) + ' ' + tip[1].toFixed(1);
-      d += ' Q' + ctl.toFixed(1) + ' ' + (h * 0.98).toFixed(1) + ' ' + pts[t1][0].toFixed(1) + ' ' + pts[t1][1].toFixed(1) + ' Z';
-      svg.firstChild.setAttribute('d', d);
+      svg.firstChild.setAttribute('d', d + ' Z');
+      // 尾巴：底邊靠一側長出來，往外下方彎一個鉤，尖端圓圓的
+      var L = n % 2 === 0, X = function(x){ return L ? x : w - x; };
+      var drop = Math.max(8, h * 0.3), b0 = w * 0.27, b1 = b0 + h * 0.5, by = h * 0.8, tx = b0 - h * 0.12, ty = h + drop;
+      var t = 'M' + f(X(b0)) + ' ' + f(by) +
+        ' C' + f(X(b0 + h * 0.03)) + ' ' + f(h + drop * 0.25) + ' ' + f(X(b0 - h * 0.02)) + ' ' + f(h + drop * 0.7) + ' ' + f(X(tx)) + ' ' + f(ty - h * 0.03) +
+        ' Q' + f(X(tx - h * 0.03)) + ' ' + f(ty + h * 0.03) + ' ' + f(X(tx + h * 0.05)) + ' ' + f(ty + h * 0.02) +
+        ' C' + f(X(tx + h * 0.3)) + ' ' + f(ty) + ' ' + f(X(b1 - h * 0.12)) + ' ' + f(h + drop * 0.15) + ' ' + f(X(b1)) + ' ' + f(h * 0.92) + ' Z';
+      svg.lastChild.setAttribute('d', t);
     });
   }
   fitStage(); layRoads(); drawBubbles(); addEventListener('resize', function(){ fitStage(); layRoads(); drawBubbles(); });

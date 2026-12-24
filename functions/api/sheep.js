@@ -1,6 +1,6 @@
 // 羊圈牧場數羊
 // GET  /api/sheep                       → 今天前 10 名（打碼信箱＋分數）、昨天前 3 名
-// POST /api/sheep { email, consent, w, g, k, wrong, secs, src }
+// POST /api/sheep { email, consent, w, g, k, y(元寶), wrong, secs, src }
 //      → 伺服器自己算分（白×1＋灰×2＋金×5），不合理的分數直接丟掉；同一個信箱每天只留最高分
 //        回傳今天排名、有沒有拿到今天的抽獎券、95 折碼
 //
@@ -9,18 +9,20 @@
 import { json, readLeadBody, saveLead, couponCode, nyClosed, nyStarted, twDay, mask, brevoAddContact } from '../../lib/newyear.js';
 
 const SHEEP_POINTS = { w: 1, g: 2, k: 5 };
+const YUANBAO_POINTS = 3;   // 抱元寶的羊貓多加幾分（前端 YB.pts 一起改）
 const TICKET_SCORE = 60;   // 當天任一局過這個分數 = 1 張抽獎券（每人每天最多 1 張）
 const PER_SEC = 3;                // 每秒最多數幾隻羊（遊戲本身不可能更快）
 
 function sheepScore(b) {
   const n = (v, max) => Math.max(0, Math.min(max, Math.floor(Number(v) || 0)));
   const secs = n(b.secs, 3600);
-  const w = n(b.w, 100000), g = n(b.g, 100000), k = n(b.k, 100000), wrong = n(b.wrong, 100);
+  const w = n(b.w, 100000), g = n(b.g, 100000), k = n(b.k, 100000), y = n(b.y, 100000), wrong = n(b.wrong, 100);
   const total = w + g + k;
   if (wrong > 3) return null;                                   // 3 條命，跳錯不可能超過 3 次
   if (total > secs * PER_SEC + 3) return null;                  // 數太快
   if (k > Math.ceil(total * 0.1) + 1) return null;              // 金羊貓太多（正常約 3%）
-  return { w, g, k, wrong, secs, score: w * SHEEP_POINTS.w + g * SHEEP_POINTS.g + k * SHEEP_POINTS.k };
+  if (y > Math.ceil((w + g) * 0.3) + 2) return null;            // 元寶太多（正常約 15%）
+  return { w, g, k, wrong, secs, score: w * SHEEP_POINTS.w + g * SHEEP_POINTS.g + k * SHEEP_POINTS.k + y * YUANBAO_POINTS };
 }
 
 async function top(db, day, n) {

@@ -29,10 +29,20 @@
   .deco{position:absolute; z-index:1; transform:translate(-50%,-100%); pointer-events:none; filter:saturate(.8) brightness(.9);}
   .deco.dk{filter:saturate(1.05) brightness(.68);}   /* 淺色松樹跟草地太像，壓深 */
   .hole .tr{display:block; width:100%; position:relative; z-index:2; pointer-events:none; filter:drop-shadow(0 3px 2px rgba(140,60,30,.18));}   /* 樹不加白邊 */
-  .hole .pk{position:absolute; z-index:1; left:50%; width:calc(var(--T) * .78); height:calc(var(--T) * 1.05); bottom:calc(var(--T) * .78); transform:translateX(-50%); overflow:hidden; pointer-events:none;}
+  .hole .pk{position:absolute; z-index:1; left:50%; width:calc(var(--T) * .78); height:calc(var(--T) * 1.32); bottom:calc(var(--T) * .78); transform:translateX(-50%); overflow:hidden; pointer-events:none;}
   .hole .who{position:absolute; left:0; bottom:0; width:100%; transform:translateY(105%); transition:transform .16s ease-out;
     filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 -2px 0 #fff);}
   .hole.up .who{transform:translateY(0);}
+  /* 抱元寶的羊貓：元寶跟著一起冒出來 */
+  .hole .yb{position:absolute; left:14%; width:72%; bottom:calc(var(--T) * .74); display:none; transform:translateY(calc(var(--T) * 1.7));   /* 元寶頂在頭上 */ transition:transform .16s ease-out; filter:drop-shadow(0 0 1.5px #fff);}
+  .hole.yb .yb{display:block;}
+  .hole.up .yb{transform:translateY(0);}
+  .hole.hit .yb{transition:transform .1s ease-in; transform:translateY(calc(var(--T) * 1.7));}
+  .fly img{display:block; width:100%;}
+  /* 打到元寶噴金幣（聖誕遊戲 money.svg 的銅錢、小元寶） */
+  .coin{position:fixed; z-index:8; pointer-events:none; background:url(../../assets/money.svg) no-repeat; filter:saturate(2.2) brightness(1.08) drop-shadow(1.2px 0 0 #fff) drop-shadow(-1.2px 0 0 #fff) drop-shadow(0 1.2px 0 #fff) drop-shadow(0 -1.2px 0 #fff) drop-shadow(0 2px 2px rgba(140,60,30,.3));}
+  .spark{position:fixed; z-index:8; pointer-events:none; border-radius:50%;}
+  .fly .yb{position:absolute; left:14%; width:72%; bottom:84%;}
   .hole.hit .who{transition:transform .1s ease-in; transform:translateY(105%);}
   .hole.bad .who{transform:translateY(0) rotate(-8deg); animation:no .12s linear 4 alternate;}
   @keyframes no{to{transform:translateY(0) rotate(8deg);}}
@@ -45,9 +55,11 @@
   .pen > svg.front{position:absolute; left:0; top:0; pointer-events:none;}
   .pen .in{position:absolute; left:55%; right:2%; top:44%; bottom:14%;}
   .pen .in img{position:absolute; width:calc(var(--P) * .16); transform:translate(-50%,-100%);}
-  .pen .cnt{position:absolute; left:50%; top:100%; transform:translate(-50%,4px); white-space:nowrap; padding:3px 12px; border-radius:999px; background:var(--red); color:#fff; font-size:13px; font-weight:700;}
+  .pen .cnt{position:absolute; left:50%; top:100%; transform:translate(-50%,4px); white-space:nowrap; padding:4px 16px 5px; border-radius:14px; background:var(--red); color:#fff; font-size:15px; font-weight:700; text-align:center; line-height:1.35; box-shadow:0 0 0 2.5px #fff;}
+  .pen .cnt b{font-size:19px; color:#FBE7B7; margin:0 2px;}
+  .pen .cnt small{display:block; font-size:12px; color:#FBE7B7;}
   .fly{position:fixed; z-index:6; pointer-events:none; transform-origin:50% 100%;}
-  .pop{position:fixed; z-index:7; pointer-events:none; font-weight:700; font-size:17px; transform:translate(-50%,-50%); -webkit-text-stroke:4px rgba(255,253,248,.9); paint-order:stroke fill; animation:pop .8s ease-out forwards;}
+  .pop{position:fixed; z-index:7; pointer-events:none; font-weight:900; font-size:30px; transform:translate(-50%,-50%); -webkit-text-stroke:7px #fff; paint-order:stroke fill; white-space:nowrap; text-shadow:0 3px 3px rgba(140,60,30,.25); animation:pop .8s ease-out forwards;}
   @keyframes pop{to{transform:translate(-50%,-150%); opacity:0;}}
   .flash{position:fixed; inset:0; z-index:5; pointer-events:none; background:rgba(184,64,46,.25); opacity:0;}
   .flash.on{animation:flash .5s ease-out;}
@@ -56,7 +68,7 @@
   .hud{position:fixed; z-index:10; top:56px; left:0; right:0; display:flex; align-items:center; gap:6px; padding:0 10px; pointer-events:none; font-weight:700;}
   .pill{display:inline-flex; align-items:center; gap:4px; background:rgba(255,253,248,.94); border:1.5px solid var(--tea); border-radius:999px; padding:3px 11px; font-size:14px; white-space:nowrap;}
   .pill b{color:var(--red); font-size:18px;}
-  .pill img{width:22px; height:20px;}
+  .pill img{width:22px; height:20px; object-fit:contain;}
   .lives{color:var(--red); letter-spacing:2px; font-size:16px;}
   .lives .off{color:#D9D3CA;}
   .sp{flex:1;}
@@ -83,7 +95,7 @@
   .big small{font-size:16px; color:var(--ink); margin-left:4px;}
   .tally{display:flex; justify-content:center; gap:14px; margin:6px 0 10px; font-size:14px; font-weight:700;}
   .tally span{display:inline-flex; align-items:center; gap:3px;}
-  .tally img{width:26px; height:24px;}
+  .tally img{width:26px; height:24px; object-fit:contain;}
   .res{margin:8px 0; padding:10px; border-radius:14px; background:#F6F1E8; font-size:14px; line-height:1.8;}
   .res b{color:var(--red); font-size:17px;}
   .res .tk{color:var(--green); font-weight:700;}
@@ -141,14 +153,14 @@
           <path d="M120 91.4 q3 1.2 6 0 M150 103.4 q3 1.2 6 0"/></g>
         <g fill="#4A2D17"><circle cx="99" cy="92.5" r=".9"/><circle cx="131" cy="92.5" r=".9"/><circle cx="161" cy="92.5" r=".9"/><circle cx="99" cy="104.5" r=".9"/><circle cx="131" cy="104.5" r=".9"/><circle cx="161" cy="104.5" r=".9"/></g>
     </g></svg>
-    <div class="cnt" id="penCnt">羊圈 0 隻</div>
+    <div class="cnt" id="penCnt"></div>
   </div>
 </div>
 <div class="flash" id="flash"></div>
 <div class="lanterns"></div>
 <div class="hud">
   <span class="pill">分數 <b id="hScore">0</b></span>
-  <span class="pill"><img data-sheep="w" alt=""><span id="hW">0</span><img data-sheep="g" alt=""><span id="hG">0</span><img data-sheep="k" alt=""><span id="hK">0</span></span>
+  <span class="pill"><img data-sheep="w" alt=""><span id="hW">0</span><img data-sheep="g" alt=""><span id="hG">0</span><img data-sheep="k" alt=""><span id="hK">0</span><img data-asset="yuanbao.webp" alt="元寶"><span id="hY">0</span></span>
   <span class="sp"></span>
   <span class="pill lives" id="hLives" title="跑掉 3 隻羊就結束"></span>
   <button type="button" class="pill mute" id="mute" aria-label="音效">♪</button>
@@ -170,7 +182,7 @@
     <div class="prize" id="prize"></div>
     <div class="board" id="boardStart"><div class="t">今日排行榜</div><div class="none">載入中…</div></div>
     <button type="button" class="btn" id="startBtn">開始數羊</button>
-    <p class="note">越玩越快，後面會一次冒好幾隻。點到招財貓（胖胖貓、雙手貓）馬上結束；羊貓沒點到讓牠跑掉 3 隻也會結束。</p>
+    <p class="note">抱著元寶的羊貓再多 +3 分！越玩越快，後面會一次冒好幾隻。點到招財貓（胖胖貓、雙手貓）馬上結束；羊貓沒點到讓牠跑掉 3 隻也會結束。</p>
   </div>
 </div>
 
@@ -179,7 +191,7 @@
   <div class="card">
     <h2 id="endTitle">數到睡著了</h2>
     <div class="big"><span id="eScore">0</span><small>分</small></div>
-    <div class="tally"><span><img data-sheep="w" alt="">×<i id="eW">0</i></span><span><img data-sheep="g" alt="">×<i id="eG">0</i></span><span><img data-sheep="k" alt="">×<i id="eK">0</i></span></div>
+    <div class="tally"><span><img data-sheep="w" alt="">×<i id="eW">0</i></span><span><img data-sheep="g" alt="">×<i id="eG">0</i></span><span><img data-sheep="k" alt="">×<i id="eK">0</i></span><span><img data-asset="yuanbao.webp" alt="元寶">×<i id="eY">0</i></span></div>
 
     <!-- 還沒留過信箱 -->
     <form class="form" id="form" novalidate hidden>
@@ -211,6 +223,7 @@
 (function(){
   /* ========== 可調整的設定 ========== */
   var PTS = { w:1, g:2, k:5 };                 // 白／灰／金 分數（後端 functions/api/sheep.js 也要一起改）
+  var YB = { p:0.15, pts:3 };                  // 白／灰羊貓抱元寶的機率、元寶加幾分（後端也要一起改）
   var RATE = { w:70, g:22, k:3 };              // 羊貓出場比例（金羊貓約 3%，後端會檢查不能太多）
   var LIVES = 3;                               // 跑掉幾隻羊就結束
   var TICKET = 60;                             // 當天任一局過這個分數 = 1 張抽獎券
@@ -230,6 +243,7 @@
   $('#prize').innerHTML = PRIZE_HTML;
   document.querySelectorAll('[data-sheep]').forEach(function(el){ el.src = NY.sheepURL(el.dataset.sheep); });
   document.querySelectorAll('[data-product]').forEach(function(el){ el.src = NY.productURL(el.dataset.product); });
+  document.querySelectorAll('[data-asset]').forEach(function(el){ el.src = NY.assetURL(el.dataset.asset); });
   // 先把圖載進快取
   ['w','g','k'].forEach(function(k){ NY.urlImage(NY.sheepURL(k)); });
   NY.PRODUCTS.forEach(function(p){ NY.urlImage(NY.productURL(p.id)); });
@@ -278,8 +292,9 @@
     pen.style.left = '50%'; pen.style.top = (wide ? 36 : 33) + '%';
     if (!holes.length) pts.forEach(function(p, i){
       var el = document.createElement('div'); el.className = 'hole';
-      el.innerHTML = '<div class="pk"><img class="who" alt=""></div><img class="tr" alt=""><span class="nm"></span>';
+      el.innerHTML = '<div class="pk"><img class="who" alt=""><img class="yb" alt=""></div><img class="tr" alt=""><span class="nm"></span>';
       el.querySelector('.tr').src = NY.assetURL(TREES[i % TREES.length] + '.webp');
+      el.querySelector('.yb').src = NY.assetURL('yuanbao.webp');
       var h = { el:el, who:null, i:i };
       $('#holes').appendChild(el); holes.push(h);
     });
@@ -324,7 +339,7 @@
 
   /* ---------- 遊戲狀態 ---------- */
   var st = 'idle', t = 0, last = 0, nextAt = 0;
-  var lives = LIVES, cnt = { w:0, g:0, k:0 }, wrong = 0, oops = [], escaped = 0, penN = 0;
+  var lives = LIVES, cnt = { w:0, g:0, k:0, y:0 }, wrong = 0, oops = [], escaped = 0, penN = 0;
 
   function pickType(s){
     if (Math.random() < pCat(s)) {
@@ -333,7 +348,8 @@
       return { type:'p', pid:p.id, name:p.name };
     }
     var r = Math.random() * (RATE.w + RATE.g + RATE.k);
-    return { type: r < RATE.w ? 'w' : r < RATE.w + RATE.g ? 'g' : 'k' };
+    var ty = r < RATE.w ? 'w' : r < RATE.w + RATE.g ? 'g' : 'k';
+    return { type:ty, yb: ty !== 'k' && s > 3 && Math.random() < YB.p };
   }
   function spawn(){
     var free = holes.filter(function(h){ return h.on && !h.who && !(h.cool > t); });
@@ -345,6 +361,7 @@
     var img = h.el.querySelector('.who');
     img.src = w.type === 'p' ? NY.productURL(w.pid) : NY.sheepURL(w.type);
     h.el.querySelector('.nm').textContent = w.type === 'p' ? w.name : '';
+    h.el.classList.toggle('yb', !!w.yb);
     h.el.classList.remove('hit', 'bad'); h.el.classList.add('up');
   }
   function hide(h){ h.who = null; h.cool = t + 0.35; h.el.classList.remove('up'); }
@@ -362,9 +379,9 @@
       st = 'dying'; setTimeout(end, 1100);
       return;
     }
-    cnt[w.type]++;
-    beep(w.type === 'k' ? 660 : 520, w.type === 'k' ? 1320 : 880, .14, 'sine', .1);
-    jumpToPen(r, w.type);
+    cnt[w.type]++; if (w.yb) { cnt.y++; coins(h.el.querySelector('.yb').getBoundingClientRect()); }
+    beep(w.type === 'k' || w.yb ? 660 : 520, w.type === 'k' || w.yb ? 1320 : 880, .14, 'sine', .1);
+    jumpToPen(r, w.type, w.yb);
     h.el.classList.add('hit'); h.who = null; h.cool = t + 0.35;
     setTimeout(function(){ h.el.classList.remove('up', 'hit'); }, 120);
     $('#tip').classList.add('hide');
@@ -388,11 +405,12 @@
   });
 
   // 羊貓從樹後跳起來，畫一道弧線跳進羊圈，留在圈裡
-  function jumpToPen(r, type){
+  function jumpToPen(r, type, yb){
     var inBox = $('#penIn').getBoundingClientRect();
     var tx = inBox.left + inBox.width * (0.08 + Math.random() * 0.84), ty = inBox.top + inBox.height * (0.64 + Math.random() * 0.24);
     var sw = $('#pen').getBoundingClientRect().width * 0.16;
-    var f = document.createElement('img'); f.className = 'fly'; f.src = NY.sheepURL(type);
+    var f = document.createElement('div'); f.className = 'fly';
+    f.innerHTML = '<img alt="" src="' + NY.sheepURL(type) + '">' + (yb ? '<img class="yb" alt="" src="' + NY.assetURL('yuanbao.webp') + '">' : '');
     f.style.left = r.left + 'px'; f.style.top = r.top + 'px'; f.style.width = r.width + 'px';
     document.body.appendChild(f);
     var dx = tx - sw / 2 - r.left, dy = ty - sw * 1.13 - r.top, s = sw / r.width;
@@ -411,9 +429,40 @@
     a.onfinish = function(){
       f.remove();   // 跳進羊圈就不見，改在羊圈上方跳出分數
       var pb = $('#pen').getBoundingClientRect();
-      pop(tx, pb.top + pb.height * 0.3, type === 'k' ? '金羊 +5' : type === 'g' ? '+2' : '+1', type === 'k' ? '#B48A2C' : '#8B603A');
-      penN++; $('#penCnt').textContent = '羊圈 ' + penN + ' 隻';
+      pop(tx, pb.top + pb.height * 0.3, (type === 'k' ? '金羊 +5' : type === 'g' ? '+2' : '+1') + (yb ? ' 元寶 +' + YB.pts : ''), type === 'k' || yb ? '#B48A2C' : '#8B603A');
+      penN++; penPts += (type === 'k' ? PTS.k : type === 'g' ? PTS.g : PTS.w) + (yb ? YB.pts : 0); penLabel();
     };
+  }
+  // 噴金幣：銅錢、小元寶往四周彈出再掉下來，加幾點金色亮點
+  var MONEY = [[503, 254, 130, 130], [196, 186, 192, 136]];   // money.svg 裡 銅錢、小元寶 的位置
+  function coins(r){
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    for (var i = 0; i < 14; i++) {
+      var m = MONEY[i % 3 === 2 ? 1 : 0], sz = 16 + Math.random() * 12, k = sz / Math.max(m[2], m[3]);
+      var d = document.createElement('div'); d.className = 'coin';
+      d.style.width = m[2] * k + 'px'; d.style.height = m[3] * k + 'px';
+      d.style.left = cx - m[2] * k / 2 + 'px'; d.style.top = cy - m[3] * k / 2 + 'px';
+      d.style.backgroundSize = 831.67 * k + 'px ' + 533 * k + 'px';
+      d.style.backgroundPosition = -m[0] * k + 'px ' + -m[1] * k + 'px';
+      document.body.appendChild(d);
+      var a = (i / 14) * Math.PI * 2 + Math.random() * 0.4, v = 60 + Math.random() * 70;
+      var dx = Math.cos(a) * v, up = -40 - Math.random() * 70 + Math.sin(a) * v * 0.5, rot = (Math.random() - 0.5) * 540;
+      d.animate([
+        { transform:'translate(0,0) scale(.4) rotate(0deg)', opacity:1 },
+        { transform:'translate(' + dx * 0.7 + 'px,' + up + 'px) scale(1) rotate(' + rot * 0.5 + 'deg)', opacity:1, offset:0.4 },
+        { transform:'translate(' + dx + 'px,' + (up + 110) + 'px) scale(.9) rotate(' + rot + 'deg)', opacity:0 }
+      ], { duration:750 + Math.random() * 250, easing:'cubic-bezier(.2,.7,.4,1)', fill:'forwards' }).onfinish = (function(el){ return function(){ el.remove(); }; })(d);
+    }
+    for (var j = 0; j < 10; j++) {
+      var sp = document.createElement('div'); sp.className = 'spark'; var z = 4 + Math.random() * 5;
+      sp.style.width = sp.style.height = z + 'px'; sp.style.left = cx + 'px'; sp.style.top = cy + 'px';
+      sp.style.background = ['#FFF1C2', '#F6D57A', '#FFFDF8'][j % 3]; sp.style.boxShadow = '0 0 6px #F6D57A';
+      document.body.appendChild(sp);
+      var b = Math.random() * Math.PI * 2, u = 40 + Math.random() * 60;
+      sp.animate([{ transform:'translate(-50%,-50%) scale(1)', opacity:1 }, { transform:'translate(calc(-50% + ' + Math.cos(b) * u + 'px), calc(-50% + ' + Math.sin(b) * u + 'px)) scale(0)', opacity:0 }],
+        { duration:500 + Math.random() * 200, easing:'ease-out', fill:'forwards' }).onfinish = (function(el){ return function(){ el.remove(); }; })(sp);
+    }
+    beep(1320, 1760, .18, 'triangle', .08); setTimeout(function(){ beep(1568, 2093, .16, 'triangle', .07); }, 90);
   }
   function pop(x, y, s, c){
     var d = document.createElement('div'); d.className = 'pop'; d.textContent = s; d.style.color = c;
@@ -422,9 +471,9 @@
   }
 
   function start(){
-    lives = LIVES; cnt = { w:0, g:0, k:0 }; wrong = 0; oops = []; escaped = 0; penN = 0; t = 0; nextAt = 0.8;
+    lives = LIVES; cnt = { w:0, g:0, k:0, y:0 }; wrong = 0; oops = []; escaped = 0; penN = 0; t = 0; nextAt = 0.8;
     holes.forEach(function(h){ h.who = null; h.cool = 0; h.el.classList.remove('up', 'hit', 'bad'); });
-    $('#penIn').innerHTML = ''; $('#penCnt').textContent = '羊圈 0 隻';
+    $('#penIn').innerHTML = ''; penPts = 0; penLabel();
     st = 'play'; last = performance.now();
     $('#ovStart').classList.remove('on'); $('#ovEnd').classList.remove('on');
     $('#tip').classList.remove('hide');
@@ -432,12 +481,15 @@
   }
   function hud(){
     $('#hScore').textContent = score();
-    $('#hW').textContent = cnt.w; $('#hG').textContent = cnt.g; $('#hK').textContent = cnt.k;
+    $('#hW').textContent = cnt.w; $('#hG').textContent = cnt.g; $('#hK').textContent = cnt.k; $('#hY').textContent = cnt.y;
     var h = ''; for (var i = 0; i < LIVES; i++) h += i < lives ? '♥' : '<span class="off">♥</span>';
     $('#hLives').innerHTML = h;
   }
-  var score = function(){ return cnt.w * PTS.w + cnt.g * PTS.g + cnt.k * PTS.k; };
-  hud();
+  // 羊圈牌子：累積分數（排行榜看這個）＋數到幾隻羊（跳進羊圈才算進來）
+  var penPts = 0;
+  function penLabel(){ $('#penCnt').innerHTML = '分數<b>' + penPts + '</b>分<small>羊數 ' + penN + ' 隻羊</small>';   /* 排行榜比分數，分數放大 */ }
+  var score = function(){ return cnt.w * PTS.w + cnt.g * PTS.g + cnt.k * PTS.k + cnt.y * YB.pts; };
+  hud(); penLabel();
 
   function loop(){
     var now = performance.now(), dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
@@ -486,9 +538,9 @@
   function end(){
     st = 'over';
     holes.forEach(function(h){ h.who = null; h.el.classList.remove('up', 'bad'); });
-    final = { w:cnt.w, g:cnt.g, k:cnt.k, wrong:wrong, secs:Math.round(t) };
+    final = { w:cnt.w, g:cnt.g, k:cnt.k, y:cnt.y, wrong:wrong, secs:Math.round(t) };
     var sc = score();
-    $('#eScore').textContent = sc; $('#eW').textContent = cnt.w; $('#eG').textContent = cnt.g; $('#eK').textContent = cnt.k;
+    $('#eScore').textContent = sc; $('#eW').textContent = cnt.w; $('#eG').textContent = cnt.g; $('#eK').textContent = cnt.k; $('#eY').textContent = cnt.y;
     $('#endTitle').textContent = wrong ? '點到招財貓了！' : sc >= 100 ? '數羊大師！' : sc >= TICKET ? '數得好！' : '羊都跑掉了';
     var box = $('#oops');
     if (oops.length) {
@@ -507,7 +559,7 @@
   function submit(email){
     var btn = $('#form .btn'); btn.disabled = true;
     $('#err').textContent = '';
-    return NY.api('/api/sheep', { email:email, consent:true, w:final.w, g:final.g, k:final.k, wrong:final.wrong, secs:final.secs, src:NY.src, website:$('#form').website.value })
+    return NY.api('/api/sheep', { email:email, consent:true, w:final.w, g:final.g, k:final.k, y:final.y, wrong:final.wrong, secs:final.secs, src:NY.src, website:$('#form').website.value })
       .then(function(d){
         btn.disabled = false;
         if (!d.ok) { $('#form').hidden = false; $('#err').textContent = d.error || '送出失敗，請再試一次'; return; }
