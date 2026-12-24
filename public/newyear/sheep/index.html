@@ -12,7 +12,7 @@
 <style>
   html,body{background:#BCC965; overflow:hidden;}
   /* 場景：跟新年村地圖同一套（藍天、雲、山、櫻花、白邊貼紙樹、紙紋） */
-  .scene{position:fixed; inset:0; overflow:hidden; touch-action:manipulation; user-select:none; -webkit-user-select:none;
+  .scene{position:fixed; inset:0; z-index:0; overflow:hidden; touch-action:manipulation; user-select:none; -webkit-user-select:none;
     background:linear-gradient(180deg,#56B4E6 0%,#8ED0F0 12%,#C9EAF8 20%,#BCC965 20%,#B4C35E 100%);}
   .scene .paper{position:absolute; z-index:1;}
   .cloud{position:absolute; z-index:0; pointer-events:none; width:var(--w,160px); animation:drift 14s ease-in-out infinite alternate;}
@@ -26,6 +26,7 @@
 
   /* 樹洞：羊貓／招財貓從樹後面冒出來 */
   .hole{position:absolute; z-index:2; width:var(--T); transform:translate(-50%,-100%); cursor:pointer; -webkit-tap-highlight-color:transparent;}
+  .deco{position:absolute; z-index:1; transform:translate(-50%,-100%); pointer-events:none; filter:saturate(.8) brightness(.9) drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 -1.5px 0 #fff);}
   .hole .tr{display:block; width:100%; position:relative; z-index:2; pointer-events:none;}
   .hole .pk{position:absolute; z-index:1; left:50%; width:calc(var(--T) * .78); height:calc(var(--T) * 1.05); bottom:calc(var(--T) * .78); transform:translateX(-50%); overflow:hidden; pointer-events:none;}
   .hole .who{position:absolute; left:0; bottom:0; width:100%; transform:translateY(105%); transition:transform .16s ease-out;
@@ -40,6 +41,7 @@
   /* 羊圈：主地圖同一棟 */
   .pen{position:absolute; z-index:3; width:var(--P); transform:translate(-50%,-100%); pointer-events:none;}
   .pen > svg{display:block; width:100%; height:auto; filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 4px 3px rgba(140,60,30,.22));}
+  .pen > svg.front{position:absolute; left:0; top:0; pointer-events:none;}
   .pen .in{position:absolute; left:55%; right:2%; top:44%; bottom:14%;}
   .pen .in img{position:absolute; width:calc(var(--P) * .16); transform:translate(-50%,-100%);}
   .pen .cnt{position:absolute; left:50%; top:100%; transform:translate(-50%,4px); white-space:nowrap; padding:3px 12px; border-radius:999px; background:var(--red); color:#fff; font-size:13px; font-weight:700;}
@@ -108,7 +110,8 @@
   <div class="hills" aria-hidden="true"></div>
   <div id="sakuraRow" aria-hidden="true"></div>
   <div class="paper"></div>
-  <div id="holes"></div>
+  <div id="forest" aria-hidden="true"></div>
+<div id="holes"></div>
   <div class="pen" id="pen">
     <svg viewBox="0 0 170 130">
       <g filter="url(#speck)">
@@ -123,13 +126,20 @@
         <path d="M218 278 H276 M218 330 H276" stroke="#542916" stroke-width="4"/>
         <circle cx="267" cy="306" r="4.5" fill="#F2B84B"/>
       </svg>
-      <g fill="#A07A52" stroke="#7C5B3A" stroke-width="1.5">
-        <rect x="96" y="84" width="6" height="30"/><rect x="128" y="84" width="6" height="30"/><rect x="158" y="84" width="6" height="30"/>
-        <rect x="92" y="90" width="76" height="5"/><rect x="92" y="102" width="76" height="5"/></g>
       </g>
-      
     </svg>
     <div class="in" id="penIn"></div>
+    <!-- 柵欄另外一層蓋在羊前面，羊才會站在柵欄後 -->
+    <svg class="front" viewBox="0 0 170 130" aria-hidden="true"><g filter="url(#speck)">
+        <g fill="#B98A57" stroke="#5E3A1E" stroke-width="1.4" stroke-linejoin="round">
+          <path d="M95.5 114 V86 L99 82.5 L102.5 86 V114 Z"/><path d="M127.5 114 V86 L131 82.5 L134.5 86 V114 Z"/><path d="M157.5 114 V86 L161 82.5 L164.5 86 V114 Z"/>
+          <rect x="91.5" y="89.5" width="77" height="6" rx="1"/><rect x="91.5" y="101.5" width="77" height="6" rx="1"/></g>
+        <g fill="none" stroke="#7A4F2A" stroke-width=".8" stroke-linecap="round" opacity=".85">
+          <path d="M99 88 V112 M131 88 V112 M161 88 V112"/>
+          <path d="M94 92 H112 M116 93.4 H140 M145 92 H166 M94 104 H106 M110 105.4 H138 M142 104 H166"/>
+          <path d="M120 91.4 q3 1.2 6 0 M150 103.4 q3 1.2 6 0"/></g>
+        <g fill="#4A2D17"><circle cx="99" cy="92.5" r=".9"/><circle cx="131" cy="92.5" r=".9"/><circle cx="161" cy="92.5" r=".9"/><circle cx="99" cy="104.5" r=".9"/><circle cx="131" cy="104.5" r=".9"/><circle cx="161" cy="104.5" r=".9"/></g>
+    </g></svg>
     <div class="cnt" id="penCnt">羊圈 0 隻</div>
   </div>
 </div>
@@ -159,7 +169,7 @@
     <div class="prize" id="prize"></div>
     <div class="board" id="boardStart"><div class="t">今日排行榜</div><div class="none">載入中…</div></div>
     <button type="button" class="btn" id="startBtn">開始數羊</button>
-    <p class="note">越玩越快。點到招財貓馬上結束；羊貓沒點到讓牠跑掉 3 隻也會結束。</p>
+    <p class="note">越玩越快，後面會一次冒好幾隻。點到招財貓（胖胖貓、雙手貓）馬上結束；羊貓沒點到讓牠跑掉 3 隻也會結束。</p>
   </div>
 </div>
 
@@ -207,11 +217,12 @@
     '<b>當天任一局 ' + TICKET + ' 分以上</b>：得 1 張抽獎券（每人每天 1 張）<br>' +
     '不限遊玩次數，每天只算你的最高分。活動到 2/20 元宵。';
   // 難度：一般人約 60～80 秒能到 60 分，之後越來越快
-  var upT  = function(s){ return Math.max(0.72, 1.7 - s * 0.012); };          // 冒出來停留幾秒
-  var gapT = function(s){ return Math.max(0.5, 1.0 - s * 0.006) + Math.random() * 0.25; };   // 隔多久冒下一隻
+  var upT  = function(s){ return Math.max(0.75, 1.7 - s * 0.012); };          // 冒出來停留幾秒
+  var gapT = function(s){ return Math.max(0.38, 1.0 - s * 0.008) + Math.random() * 0.2; };   // 隔多久冒下一批
+  var burst = function(s){ var r = Math.random(); return s > 50 && r < 0.3 ? 3 : s > 20 && r < 0.4 ? 2 : 1; };   // 一次冒幾隻（越後面越常一次好幾隻）
   var pCat = function(s){ return s < 4 ? 0 : Math.min(0.35, 0.14 + s * 0.003); };          // 冒出招財貓的機率
-  var maxUp = function(s){ return s < 15 ? 2 : s < 40 ? 3 : 4; };
-  var EASY = ['pink', 'black', 'green'];       // 前 40 秒只出跟羊貓顏色差很多的招財貓
+  var maxUp = function(s){ return s < 10 ? 2 : s < 25 ? 3 : s < 45 ? 4 : s < 70 ? 5 : 6; };   // 同時最多幾隻在外面
+  var HIT = 1.0;                               // 點擊判定半徑（樹寬的倍數），點在羊附近就算
 
   var $ = function(s){ return document.querySelector(s); };
   var esc = NY.esc;
@@ -251,14 +262,15 @@
   var holes = [], penBox = { x:0, y:0 };
   function layout(){
     var W = innerWidth, H = innerHeight, wide = W > H * 1.05;
-    var cols = wide ? 4 : 3, rows = 3, pts = [];
+    var cols = wide ? 5 : 3, rows = wide ? 3 : 4, pts = [];
     // 樹林範圍（百分比）：電腦版羊圈在左、樹林在右；手機版樹林在上、羊圈在下
-    var x0 = wide ? 36 : 14, x1 = wide ? 92 : 86, y0 = wide ? 44 : 38, y1 = wide ? 90 : 72;
+    var x0 = wide ? 34 : 14, x1 = wide ? 95 : 86, y0 = wide ? 44 : 36, y1 = wide ? 90 : 74;
     for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
       var off = (r % 2 ? 0.5 : 0) - 0.25;   // 交錯排，比較像樹林
-      pts.push([x0 + (x1 - x0) * (c + 0.5 + off * 0.5) / cols, y0 + (y1 - y0) * r / (rows - 1)]);
+      var jx = Math.sin(r * 7.3 + c * 3.1) * 0.22, jy = Math.cos(r * 5.7 + c * 4.3) * 0.18;   // 每棵亂偏一點，不要排太整齊
+      pts.push([x0 + (x1 - x0) * (c + 0.5 + off * 0.5 + jx) / cols, y0 + (y1 - y0) * (r + jy) / (rows - 1)]);
     }
-    var T = Math.round(Math.max(64, Math.min(118, wide ? Math.min(W / 10, H / 6.2) : Math.min(W / 4.4, H / 8))));
+    var T = Math.round(Math.max(60, Math.min(112, wide ? Math.min(W / 11.5, H / 6.4) : Math.min(W / 4.4, H / 9.5))));
     scene.style.setProperty('--T', T + 'px');
     var P = Math.round(wide ? Math.min(W * 0.27, H * 0.5, 380) : Math.min(W * 0.62, H * 0.3, 300));
     var pen = $('#pen'); pen.style.setProperty('--P', P + 'px');
@@ -268,7 +280,6 @@
       el.innerHTML = '<div class="pk"><img class="who" alt=""></div><img class="tr stick" alt=""><span class="nm"></span>';
       el.querySelector('.tr').src = NY.assetURL(TREES[i % TREES.length] + '.webp');
       var h = { el:el, who:null, i:i };
-      el.addEventListener('pointerdown', function(e){ e.preventDefault(); whack(h); });
       $('#holes').appendChild(el); holes.push(h);
     });
     holes.forEach(function(h, i){
@@ -276,6 +287,36 @@
       if (p) { h.el.style.left = p[0] + '%'; h.el.style.top = p[1] + '%'; h.el.style.zIndex = 2 + Math.round(p[1]); }
     });
     holes.forEach(function(h, i){ h.on = i < pts.length; });
+    forest(wide, pts, T);
+  }
+  // 樹林背景：洞與洞之間、後面再補一堆樹（不會擋到冒出來的羊／貓）
+  var DECO = ['mtree-pine-dark', 'mtree-round', 'mtree-pine-light', 'mtree-bush', 'mtree-pine-mid', 'mtree-sakura', 'mtree-pine-dark', 'mtree-bush'];
+  function forest(wide, pts, T){
+    // 每棵能點的樹旁邊再補 2～3 棵，位置打散；只建一次，縮放時只改大小
+    var box = $('#forest'), key = wide ? 'w' : 'n';
+    if (box.dataset.k !== key) {
+      box.innerHTML = ''; box.dataset.k = key;
+      var seed = 11, rnd = function(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+      pts.forEach(function(p){
+        var n = 2 + (rnd() < 0.5 ? 1 : 0);
+        for (var k = 0; k < n; k++) {
+          var side = (k % 2 ? 1 : -1) * (rnd() < 0.2 ? -1 : 1);
+          var im = document.createElement('img'); im.className = 'deco'; im.alt = '';
+          im.src = NY.assetURL(DECO[Math.floor(rnd() * DECO.length)] + '.webp');
+          im.dataset.dx = (side * (0.45 + rnd() * 0.4)).toFixed(3);       // 左右偏多少（樹寬的倍數）
+          im.dataset.dy = (-0.35 + rnd() * 0.45).toFixed(3);               // 上下偏多少（多半往後一點）
+          im.dataset.f = (0.55 + rnd() * 0.3).toFixed(3);
+          im.dataset.x = p[0]; im.dataset.y = p[1];
+          box.appendChild(im);
+        }
+      });
+    }
+    box.querySelectorAll('img').forEach(function(im){
+      im.style.left = 'calc(' + im.dataset.x + '% + ' + Math.round(T * im.dataset.dx) + 'px)';
+      im.style.top = 'calc(' + im.dataset.y + '% + ' + Math.round(T * im.dataset.dy) + 'px)';
+      im.style.width = Math.round(T * im.dataset.f) + 'px';
+      im.style.zIndex = 1;
+    });
   }
   addEventListener('resize', layout); layout();
 
@@ -285,7 +326,7 @@
 
   function pickType(s){
     if (Math.random() < pCat(s)) {
-      var pool = s < 40 ? NY.PRODUCTS.filter(function(p){ return EASY.indexOf(p.color) >= 0; }) : NY.PRODUCTS;
+      var pool = NY.PRODUCTS;                  // 胖胖招財貓（金運／招福）＋雙手貓，六色全上
       var p = pool[Math.floor(Math.random() * pool.length)];
       return { type:'p', pid:p.id, name:p.name };
     }
@@ -329,20 +370,42 @@
     hud();
   }
 
+  // 點擊判定：點在冒出來的羊／貓附近（含樹冠）就算，挑最近的那隻
+  scene.addEventListener('pointerdown', function(e){
+    if (st !== 'play') return;
+    e.preventDefault();
+    var best = null, bd = 1e9;
+    holes.forEach(function(h){
+      if (!h.on || !h.who || h.el.classList.contains('hit')) return;
+      var r = h.el.querySelector('.pk').getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height * 0.6;
+      var R = r.width * HIT * 1.1, dx = e.clientX - cx, dy = (e.clientY - cy) * (e.clientY > cy ? 0.7 : 1);
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if (d < R && d < bd) { bd = d; best = h; }
+    });
+    if (best) whack(best);
+  });
+
   // 羊貓從樹後跳起來，畫一道弧線跳進羊圈，留在圈裡
   function jumpToPen(r, type){
     var inBox = $('#penIn').getBoundingClientRect();
-    var tx = inBox.left + inBox.width * (0.08 + Math.random() * 0.84), ty = inBox.top + inBox.height * (0.55 + Math.random() * 0.45);
+    var tx = inBox.left + inBox.width * (0.08 + Math.random() * 0.84), ty = inBox.top + inBox.height * (0.38 + Math.random() * 0.32);
     var sw = $('#pen').getBoundingClientRect().width * 0.16;
     var f = document.createElement('img'); f.className = 'fly'; f.src = NY.sheepURL(type);
     f.style.left = r.left + 'px'; f.style.top = r.top + 'px'; f.style.width = r.width + 'px';
     document.body.appendChild(f);
-    var dx = tx - sw / 2 - r.left, dy = ty - sw * 1.13 - r.top, s = sw / r.width, peak = Math.min(r.top, ty) - r.top - 90;
-    var a = f.animate([
-      { transform:'translate(0,0) scale(1)' },
-      { transform:'translate(' + dx * 0.5 + 'px,' + peak + 'px) scale(' + (1 + s) / 2 + ') rotate(-12deg)', offset:0.5 },
-      { transform:'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')' }
-    ], { duration:620, easing:'ease-in-out', fill:'forwards' });
+    var dx = tx - sw / 2 - r.left, dy = ty - sw * 1.13 - r.top, s = sw / r.width;
+    // 一蹦一蹦跳回羊圈：先往上大跳出樹，再兩下小跳落進圈裡
+    var dist = Math.sqrt(dx * dx + dy * dy), hops = dist > 380 ? 3 : 2, kf = [], dir = dx < 0 ? 1 : -1;
+    for (var i = 0; i <= hops; i++) {
+      var p = i / hops, sc = 1 + (s - 1) * p;
+      kf.push({ transform:'translate(' + dx * p + 'px,' + dy * p + 'px) scale(' + sc + ',' + sc * (i && i < hops ? 0.86 : 1) + ')', offset:p, easing:'ease-out' });
+      if (i < hops) {
+        var q = (i + 0.5) / hops, sq = 1 + (s - 1) * q, lift = (i ? 60 : 110) + Math.abs(dx) * 0.06;
+        kf.push({ transform:'translate(' + dx * q + 'px,' + (dy * q - lift) + 'px) scale(' + sq + ') rotate(' + dir * 10 + 'deg)', offset:q, easing:'ease-in' });
+      }
+    }
+    var a = f.animate(kf, { duration:380 * hops, fill:'forwards' });
     a.onfinish = function(){
       f.remove();
       var im = document.createElement('img'); im.src = NY.sheepURL(type); im.alt = '';
@@ -381,7 +444,7 @@
     var now = performance.now(), dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
     if (st === 'play') {
       t += dt;
-      if (t >= nextAt) { spawn(); nextAt = t + gapT(t); }
+      if (t >= nextAt) { for (var b = burst(t); b > 0; b--) spawn(); nextAt = t + gapT(t); }
       holes.forEach(function(h){
         if (!h.who || t < h.who.until) return;
         if (h.who.type !== 'p') {

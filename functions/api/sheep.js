@@ -10,7 +10,7 @@ import { json, readLeadBody, saveLead, couponCode, nyClosed, nyStarted, twDay, m
 
 const SHEEP_POINTS = { w: 1, g: 2, k: 5 };
 const TICKET_SCORE = 60;   // 當天任一局過這個分數 = 1 張抽獎券（每人每天最多 1 張）
-const PER_SEC = 1.5;              // 每秒最多數幾隻羊（遊戲本身不可能更快）
+const PER_SEC = 3;                // 每秒最多數幾隻羊（遊戲本身不可能更快）
 
 function sheepScore(b) {
   const n = (v, max) => Math.max(0, Math.min(max, Math.floor(Number(v) || 0)));
