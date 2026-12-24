@@ -160,7 +160,7 @@
 <div class="lanterns"></div>
 <div class="hud">
   <span class="pill">分數 <b id="hScore">0</b></span>
-  <span class="pill"><img data-sheep="w" alt=""><span id="hW">0</span><img data-sheep="g" alt=""><span id="hG">0</span><img data-sheep="k" alt=""><span id="hK">0</span><img data-asset="yuanbao.webp" alt="元寶"><span id="hY">0</span></span>
+  <span class="pill"><img data-sheep="w" alt=""><span id="hW">0</span><img data-sheep="g" alt=""><span id="hG">0</span><img data-sheep="k" alt=""><span id="hK">0</span><img data-asset="yuanbao-gold.svg" alt="元寶"><span id="hY">0</span></span>
   <span class="sp"></span>
   <span class="pill lives" id="hLives" title="跑掉 3 隻羊就結束"></span>
   <button type="button" class="pill mute" id="mute" aria-label="音效">♪</button>
@@ -191,7 +191,7 @@
   <div class="card">
     <h2 id="endTitle">數到睡著了</h2>
     <div class="big"><span id="eScore">0</span><small>分</small></div>
-    <div class="tally"><span><img data-sheep="w" alt="">×<i id="eW">0</i></span><span><img data-sheep="g" alt="">×<i id="eG">0</i></span><span><img data-sheep="k" alt="">×<i id="eK">0</i></span><span><img data-asset="yuanbao.webp" alt="元寶">×<i id="eY">0</i></span></div>
+    <div class="tally"><span><img data-sheep="w" alt="">×<i id="eW">0</i></span><span><img data-sheep="g" alt="">×<i id="eG">0</i></span><span><img data-sheep="k" alt="">×<i id="eK">0</i></span><span><img data-asset="yuanbao-gold.svg" alt="元寶">×<i id="eY">0</i></span></div>
 
     <!-- 還沒留過信箱 -->
     <form class="form" id="form" novalidate hidden>
@@ -294,7 +294,7 @@
       var el = document.createElement('div'); el.className = 'hole';
       el.innerHTML = '<div class="pk"><img class="who" alt=""><img class="yb" alt=""></div><img class="tr" alt=""><span class="nm"></span>';
       el.querySelector('.tr').src = NY.assetURL(TREES[i % TREES.length] + '.webp');
-      el.querySelector('.yb').src = NY.assetURL('yuanbao.webp');
+      el.querySelector('.yb').src = NY.assetURL('yuanbao-gold.svg');
       var h = { el:el, who:null, i:i };
       $('#holes').appendChild(el); holes.push(h);
     });
@@ -410,7 +410,7 @@
     var tx = inBox.left + inBox.width * (0.08 + Math.random() * 0.84), ty = inBox.top + inBox.height * (0.64 + Math.random() * 0.24);
     var sw = $('#pen').getBoundingClientRect().width * 0.16;
     var f = document.createElement('div'); f.className = 'fly';
-    f.innerHTML = '<img alt="" src="' + NY.sheepURL(type) + '">' + (yb ? '<img class="yb" alt="" src="' + NY.assetURL('yuanbao.webp') + '">' : '');
+    f.innerHTML = '<img alt="" src="' + NY.sheepURL(type) + '">' + (yb ? '<img class="yb" alt="" src="' + NY.assetURL('yuanbao-gold.svg') + '">' : '');
     f.style.left = r.left + 'px'; f.style.top = r.top + 'px'; f.style.width = r.width + 'px';
     document.body.appendChild(f);
     var dx = tx - sw / 2 - r.left, dy = ty - sw * 1.13 - r.top, s = sw / r.width;
