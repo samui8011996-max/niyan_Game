@@ -10,15 +10,28 @@
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="../common.css">
 <style>
-  html,body{background:#F6CDA4;}
+  html,body{background:#B4C35E;}
+  /* 背景：跟新年村地圖同一套（藍天、雲、山、黃綠草地、紙紋），固定不捲動 */
+  .bg{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+    background:linear-gradient(180deg,#56B4E6 0%,#8ED0F0 12%,#C9EAF8 21%,#BCC965 21%,#B4C35E 100%);}
+  .bg .paper{position:absolute;}
+  .cloud{position:absolute; width:var(--w,160px); animation:drift 14s ease-in-out infinite alternate;}
+  .cloud svg{display:block; width:100%; height:auto;}
+  @keyframes drift{from{transform:translateX(-8px);}to{transform:translateX(8px);}}
+  #cl1{left:-2%; top:7%; --w:min(30vw,220px);} #cl2{left:72%; top:4%; --w:min(26vw,190px); animation-delay:-6s;}
+  .sakura,.tree{position:absolute; transform:translate(-50%,-100%); width:calc(var(--sw,min(8vw,36px)) * var(--f,1));
+    filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff);}
+  .tree{--sw:min(12vw,58px);}
+  @media (min-aspect-ratio:1/1){ .sakura{--sw:42px;} .tree{--sw:64px;} }
+  .hills{position:absolute; left:0; right:0; top:8%; height:13%; background:url(../../assets/newyear/mountain.svg) repeat-x left bottom/auto 100%;}
   body{overflow-y:auto; height:auto; min-height:100%;}
   .scene{position:relative; z-index:2; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; align-items:center; padding:64px 16px calc(70px + env(safe-area-inset-bottom));}
   .temple{width:100%; max-width:420px; flex:0 0 auto;}
-  .temple svg{display:block; width:100%; height:auto;}
-  .god{transform-origin:50% 90%; animation:bob 3s ease-in-out infinite;}
+  .temple > svg{display:block; width:100%; height:auto; overflow:visible; filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 4px 3px rgba(90,60,30,.2));}
+  .god{transform-box:fill-box; transform-origin:50% 100%; animation:bob 3s ease-in-out infinite;}
   .smoke{animation:smoke 4s ease-in-out infinite; transform-origin:50% 100%;}
   @keyframes smoke{0%{opacity:0; transform:translateY(6px);}40%{opacity:.6;}100%{opacity:0; transform:translateY(-18px);}}
-  .panel{width:100%; max-width:400px; margin-top:-6px; background:var(--paper); border-radius:24px; padding:20px 18px 18px; text-align:center; box-shadow:0 12px 30px rgba(90,60,30,.18); animation:pop .35s ease;}
+  .panel{width:100%; max-width:400px; margin-top:6px; background:var(--paper); border-radius:24px; padding:20px 18px 18px; text-align:center; box-shadow:0 12px 30px rgba(90,60,30,.18); animation:pop .35s ease;}
   .panel h1{margin:0 0 4px; font-size:22px; letter-spacing:3px;}
   .step{display:none;} .step.on{display:block; animation:fade .3s ease;}
 
@@ -60,36 +73,71 @@
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute"><filter id="stone" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <!-- 石像：大塊深淺斑駁＋細砂粒 -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="8" result="m"/>
+    <feColorMatrix in="m" values="0 0 0 0 .35  0 0 0 0 .33  0 0 0 0 .31  0 0 0 .55 -0.25" result="md"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="2" result="g"/>
+    <feColorMatrix in="g" values="0 0 0 0 .3  0 0 0 0 .28  0 0 0 0 .26  14 0 0 0 -10.2" result="gd"/>
+    <feColorMatrix in="g" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 14 0 0 -10.3" result="gw"/>
+    <feMerge result="tx"><feMergeNode in="md"/><feMergeNode in="gd"/><feMergeNode in="gw"/></feMerge>
+    <feComposite in="tx" in2="SourceAlpha" operator="in" result="tx2"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tx2"/></feMerge>
+  </filter><filter id="speck" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="5" result="n"/>
+    <feColorMatrix in="n" values="0 0 0 0 .27  0 0 0 0 .17  0 0 0 0 .09  22 0 0 0 -15.6" result="dk"/>
+    <feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 22 0 0 -15.8" result="wt"/>
+    <feComposite in="dk" in2="SourceAlpha" operator="in" result="dk2"/>
+    <feComposite in="wt" in2="SourceAlpha" operator="in" result="wt2"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="dk2"/><feMergeNode in="wt2"/></feMerge>
+  </filter></svg>
+  <div class="cloud" id="cl1"><svg viewBox="0 0 200 80"><path d="M14 78 Q2 78 4 64 Q6 50 22 52 Q22 32 44 32 Q52 12 76 14 Q98 2 116 20 Q138 10 150 32 Q176 28 180 50 Q198 52 196 66 Q194 78 180 78 Z" fill="#fff"/><path d="M14 78 Q2 78 4 66 Q60 74 196 68 Q194 78 180 78 Z" fill="#E3F2FA"/></svg></div>
+  <div class="cloud" id="cl2"><svg viewBox="0 0 200 80"><path d="M14 78 Q2 78 4 64 Q6 50 22 52 Q22 32 44 32 Q52 12 76 14 Q98 2 116 20 Q138 10 150 32 Q176 28 180 50 Q198 52 196 66 Q194 78 180 78 Z" fill="#fff"/><path d="M14 78 Q2 78 4 66 Q60 74 196 68 Q194 78 180 78 Z" fill="#E3F2FA"/></svg></div>
+  <div class="hills"></div>
+  <div id="sakuraRow"></div>
+  <div class="paper"></div>
+</div>
 <div class="lanterns"></div>
 <div class="scene">
-  <!-- 喵神廟（暫代圖，之後可換成奈四畫的版本） -->
+  <!-- 神社：地圖同款鳥居（喵神坐中間），左右兩隻灰色胖胖貓（招福、金運）站在梯形石台上當護衛 -->
   <div class="temple" aria-hidden="true">
-    <svg viewBox="0 0 400 230">
-      <rect x="40" y="200" width="320" height="16" rx="4" fill="#C9B79A"/>
-      <rect x="60" y="188" width="280" height="14" rx="3" fill="#D8C8AC"/>
-      <rect x="80" y="96" width="240" height="94" fill="#F3E7D2" stroke="#C9A77E" stroke-width="2"/>
-      <rect x="86" y="96" width="14" height="92" fill="#B8402E"/><rect x="300" y="96" width="14" height="92" fill="#B8402E"/>
-      <path d="M40 98 Q200 70 360 98 L340 84 Q200 52 60 84 Z" fill="#8B603A"/>
-      <path d="M60 84 Q200 52 340 84 L320 66 Q200 38 80 66 Z" fill="#A9774A"/>
-      <path d="M40 98 q-10 -4 -14 -14 q10 2 18 8z M360 98 q10 -4 14 -14 q-10 2 -18 8z" fill="#8B603A"/>
-      <rect x="168" y="54" width="64" height="20" rx="3" fill="#B8402E" stroke="#C9A15B" stroke-width="2"/>
-      <text x="200" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#F2B84B" letter-spacing="3">喵神廟</text>
-      <!-- 喵神 -->
-      <g class="god">
-        <ellipse cx="200" cy="164" rx="40" ry="26" fill="#EDC966" stroke="#B48A2C" stroke-width="2"/>
-        <path d="M172 120 L168 96 L186 110 Z M228 120 L232 96 L214 110 Z" fill="#EDC966" stroke="#B48A2C" stroke-width="2" stroke-linejoin="round"/>
-        <ellipse cx="200" cy="128" rx="30" ry="25" fill="#F3D98A" stroke="#B48A2C" stroke-width="2"/>
-        <path d="M186 126 q4 -4 8 0 M206 126 q4 -4 8 0" stroke="#3E342C" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-        <path d="M198 133 l4 0 l-2 2.5z" fill="#D9776A"/>
-        <g fill="#F0A595" opacity=".5"><ellipse cx="182" cy="136" rx="5" ry="3"/><ellipse cx="218" cy="136" rx="5" ry="3"/></g>
-        <circle cx="200" cy="108" r="5" fill="#B8402E"/>
-        <rect x="186" y="156" width="28" height="16" rx="3" fill="#B8402E"/><text x="200" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#F2B84B">福</text>
+    <svg viewBox="0 0 400 236">
+      <ellipse cx="200" cy="184" rx="88" ry="9" fill="#E9AF80"/>
+      <svg x="100" y="28" width="200" height="162.5" viewBox="0 0 160 130">
+      <g filter="url(#speck)">
+      <ellipse cx="80" cy="121" rx="62" ry="6" fill="#E9AF80"/>
+      <rect x="33" y="30" width="10" height="90" fill="#B8402E"/><rect x="117" y="30" width="10" height="90" fill="#B8402E"/>
+      <rect x="30" y="112" width="16" height="9" rx="1.5" fill="#3E342C"/><rect x="114" y="112" width="16" height="9" rx="1.5" fill="#3E342C"/>
+      <rect x="22" y="44" width="116" height="8" fill="#B8402E"/>
+      <path d="M6 10 Q80 22 154 10 L151 21 Q80 33 9 21 Z" fill="#3E342C"/>
+      <path d="M16 22 Q80 32 144 22 L144 30 Q80 39 16 30 Z" fill="#B8402E"/>
+      <rect x="70" y="27" width="20" height="36" rx="1.5" fill="#3E342C" stroke="#E9B949" stroke-width="1.5"/>
+      <g><!-- 直匾：水の尼 LOGO 切三字直排 --><clipPath id="tc0"><rect x="75.3" y="30.3" width="9.4" height="9.4"/></clipPath><image class="tlogo" href="" x="75.300" y="30.3" width="32.759" height="9.4" clip-path="url(#tc0)"/><clipPath id="tc1"><rect x="75.3" y="40.3" width="9.4" height="9.4"/></clipPath><image class="tlogo" href="" x="63.193" y="40.3" width="32.759" height="9.4" clip-path="url(#tc1)"/><clipPath id="tc2"><rect x="75.3" y="50.3" width="9.4" height="9.4"/></clipPath><image class="tlogo" href="" x="51.386" y="50.3" width="32.759" height="9.4" clip-path="url(#tc2)"/></g>
       </g>
-      <!-- 香爐 -->
-      <path d="M120 186 h40 l-4 -18 h-32z" fill="#8B603A"/><path d="M134 168 v-16 M140 168 v-20 M146 168 v-16" stroke="#7A5A25" stroke-width="1.5"/>
-      <g class="smoke" fill="none" stroke="#C9B79A" stroke-width="2"><path d="M140 146 q-6 -8 0 -16 q6 -8 0 -16"/></g>
-      <path d="M240 186 h40 l-4 -18 h-32z" fill="#8B603A"/>
-      <g fill="#E6C068"><circle cx="252" cy="166" r="5"/><circle cx="262" cy="164" r="5"/><circle cx="270" cy="167" r="5"/></g>
+      <image href="" x="56" y="67" width="48" height="54" id="temple-cat" class="god"/>
+    
+      </svg>
+      <!-- 左：招福：簡單梯形石台＋灰色胖胖貓（翻面版：舉手朝外，字不翻） -->
+      <g transform="translate(4 0)">
+        <ellipse cx="62" cy="222" rx="32" ry="4" fill="#000" opacity=".12"/>
+        <g filter="url(#speck)" stroke="#7E766B" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M37 221 L87 221 L82 204 L42 204 Z" fill="#BDB6AA"/>
+          <rect x="39" y="199" width="46" height="6" rx="2" fill="#D8D2C7"/>
+        </g>
+        <path d="M54 205 V221 M70 205 V221" stroke="#8E867A" stroke-width="1" opacity=".7"/>
+        <g><image class="guard" filter="url(#stone)" data-cat="fu" href="" x="39" y="149" width="46" height="52"/></g>
+      </g>
+      <!-- 右：金運：簡單梯形石台＋灰色胖胖貓（翻面版：舉手朝外，字不翻） -->
+      <g transform="translate(272 0)">
+        <ellipse cx="62" cy="222" rx="32" ry="4" fill="#000" opacity=".12"/>
+        <g filter="url(#speck)" stroke="#7E766B" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M37 221 L87 221 L82 204 L42 204 Z" fill="#BDB6AA"/>
+          <rect x="39" y="199" width="46" height="6" rx="2" fill="#D8D2C7"/>
+        </g>
+        <path d="M54 205 V221 M70 205 V221" stroke="#8E867A" stroke-width="1" opacity=".7"/>
+        <g><image class="guard" filter="url(#stone)" data-cat="jin" href="" x="39" y="149" width="46" height="52"/></g>
+      </g>
     </svg>
   </div>
 
@@ -158,6 +206,18 @@
 <div class="paper"></div>
 
 <script src="../common.js"></script>
+<script>
+  document.getElementById('temple-cat').setAttribute('href', NY.assetURL('luckycat-fu-yellow.svg'));
+  document.querySelectorAll('.tlogo').forEach(function(im){ im.setAttribute('href', NY.assetURL('logo-mizunoni.svg')); });
+  // 山腳櫻花一叢一叢、兩側幾棵樹（跟地圖同一批素材）
+  [[2,22,1],[5,22.8,1.25],[8,21.8,.85],[17,22.4,.95],[27,22,1.1],[30.5,23,1.3],[40,22.2,.85],[60,22.3,.9],[69,22,1.1],[72.5,23,1.35],[82,22.3,.95],[91,22.6,1.2],[94.5,21.9,.9],[98,22.7,1.05]].forEach(function(t){
+    var im = document.createElement('img'); im.className = 'sakura'; im.alt = ''; im.style.left = t[0] + '%'; im.style.top = t[1] + '%'; im.style.setProperty('--f', t[2]);
+    im.src = NY.assetURL('mtree-sakura.webp'); document.getElementById('sakuraRow').appendChild(im); });
+  [['mtree-pine-light',6,48,1],['mtree-round',13,70,.8],['mtree-pine-dark',93,52,1.1],['mtree-bush',86,76,.8],['mtree-pine-mid',4,92,.9],['mtree-round',95,94,1]].forEach(function(t){
+    var im = document.createElement('img'); im.className = 'tree'; im.alt = ''; im.style.left = t[1] + '%'; im.style.top = t[2] + '%'; im.style.setProperty('--f', t[3]);
+    im.src = NY.assetURL(t[0] + '.webp'); document.getElementById('sakuraRow').appendChild(im); });
+  document.querySelectorAll('.guard').forEach(function(im){ im.setAttribute('href', NY.assetURL('luckycat-' + im.getAttribute('data-cat') + '-grey-flip.svg')); });
+</script>
 <script>
 (function(){
   var $ = function(s){ return document.querySelector(s); };

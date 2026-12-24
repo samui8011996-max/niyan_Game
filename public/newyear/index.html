@@ -394,15 +394,25 @@
   KINDS.forEach(function(k, i){
     var el = document.createElement('div'); el.className = 'npc idle';
     el.innerHTML = '<img alt="羊貓" src="' + NY.sheepURL(k) + '">';
-    var n = { el:el, x:50, y:70 };
-    for (var t = 0; t < 300; t++) { n.x = 8 + Math.random() * 84; n.y = Y0() + Math.random() * (94 - Y0()); if (!hitsBuilding(n.x, n.y) && !nearOther(n, n.x, n.y)) break; }
+    var n = { el:el, x:50, y:70, home: k === 'w' };   // 白羊貓顧家：只在羊圈前面走
+    n.h = 70;
+    for (var t = 0; t < 300; t++) { pick(n); if (!hitsBuilding(n.x, n.y) && !nearOther(n, n.x, n.y)) break; }
     place(n, 0);
     el.addEventListener('click', function(e){ e.stopPropagation(); say(n); });
     map.appendChild(el); npcs.push(n);
     // 圖片載完、建築大小確定後再檢查一次：一開始就壓到建築的話換個位置
-    addEventListener('load', function(){ for (var t = 0; t < 300 && (hitsBuilding(n.x, n.y) || nearOther(n, n.x, n.y)); t++) { n.x = 8 + Math.random() * 84; n.y = Y0() + Math.random() * (94 - Y0()); place(n, 0); } });
+    addEventListener('load', function(){ n.h = el.offsetHeight * map.getBoundingClientRect().width / map.offsetWidth; for (var t = 0; t < 300 && (hitsBuilding(n.x, n.y) || nearOther(n, n.x, n.y)); t++) { pick(n); place(n, 0); } });
     setTimeout(function(){ walk(n); }, 600 + i * 900);
   });
+  // 隨機選一個目的地：顧家的羊貓在羊圈柵欄前面（羊圈圖下緣往下 0～60px、柵欄那半邊），其他的全地圖
+  function pick(n){
+    if (n.home) {
+      var mr = map.getBoundingClientRect(), r = document.querySelector('#sheep > svg').getBoundingClientRect(), k = mr.width / map.offsetWidth;
+      var px = r.left + r.width * (0.45 + Math.random() * 0.5), py = r.bottom + (6 + Math.random() * 26) * k + n.h;
+      n.x = (px - mr.left) / mr.width * 100; n.y = (py - mr.top) / mr.height * 100; return n;
+    }
+    n.x = 8 + Math.random() * 84; n.y = Y0() + Math.random() * (94 - Y0()); return n;
+  }
   function Y0(){ return map.offsetWidth >= map.offsetHeight ? 50 : 30; }   // 可以走的最上緣（手機版畫面長，往上一點也能走）
   // 羊貓站在 (x%, y%) 時，身體的框會不會碰到建築或招牌
   function hitsBuilding(x, y){
@@ -431,7 +441,7 @@
     // 找一個不會壓到建築（含招牌）的目的地，一路上也不能穿過建築
     var nx = n.x, ny = n.y, ok = false;
     for (var t = 0; t < 120 && !ok; t++) {
-      nx = 8 + Math.random() * 84; ny = Y0() + Math.random() * (94 - Y0()); ok = !nearOther(n, nx, ny);
+      var q = { home: n.home, h: n.el.offsetHeight * map.getBoundingClientRect().width / map.offsetWidth }; pick(q); nx = q.x; ny = q.y; ok = !nearOther(n, nx, ny);
       if (!ok) continue;
       for (var s = 1; s <= 12; s++) if (hitsBuilding(n.x + (nx - n.x) * s / 12, n.y + (ny - n.y) * s / 12)) { ok = false; break; }
     }
