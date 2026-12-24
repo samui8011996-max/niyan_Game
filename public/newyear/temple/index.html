@@ -71,7 +71,7 @@
   .verdict.good{color:var(--red);}
 
   /* 籤筒 */
-  .tube{display:block; width:76px; height:124px; margin:4px auto 8px;}
+  .tube{display:block; width:76px; height:124px; margin:4px auto 8px; overflow:visible;}   /* 籤抽出來會超出籤筒上緣，不要被切掉 */
   .tube.shake{animation:shk .12s linear infinite;}
   @keyframes shk{0%,100%{transform:rotate(-6deg);}50%{transform:rotate(6deg);}}
   .stick{transition:transform .5s ease;}
