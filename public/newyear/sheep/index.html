@@ -21,13 +21,13 @@
   #cl1{left:-3%; top:8%; --w:min(30vw,220px);} #cl2{left:70%; top:5%; --w:min(28vw,200px); animation-delay:-5s;} #cl3{left:38%; top:11%; --w:min(18vw,130px); animation-delay:-9s;}
   .hills{position:absolute; left:0; right:0; top:8%; height:13%; z-index:0; pointer-events:none; background:url(../../assets/newyear/mountain.svg) repeat-x left bottom/auto 100%;}
   .sakura{position:absolute; z-index:0; width:calc(var(--sw,min(8vw,36px)) * var(--f,1)); transform:translate(-50%,-100%); pointer-events:none;
-    filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff);}
+    }
   .stick{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 3px 2px rgba(140,60,30,.18));}
 
   /* 樹洞：羊貓／招財貓從樹後面冒出來 */
   .hole{position:absolute; z-index:2; width:var(--T); transform:translate(-50%,-100%); cursor:pointer; -webkit-tap-highlight-color:transparent;}
-  .deco{position:absolute; z-index:1; transform:translate(-50%,-100%); pointer-events:none; filter:saturate(.8) brightness(.9) drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 -1.5px 0 #fff);}
-  .hole .tr{display:block; width:100%; position:relative; z-index:2; pointer-events:none;}
+  .deco{position:absolute; z-index:1; transform:translate(-50%,-100%); pointer-events:none; filter:saturate(.8) brightness(.9);}
+  .hole .tr{display:block; width:100%; position:relative; z-index:2; pointer-events:none; filter:drop-shadow(0 3px 2px rgba(140,60,30,.18));}   /* 樹不加白邊 */
   .hole .pk{position:absolute; z-index:1; left:50%; width:calc(var(--T) * .78); height:calc(var(--T) * 1.05); bottom:calc(var(--T) * .78); transform:translateX(-50%); overflow:hidden; pointer-events:none;}
   .hole .who{position:absolute; left:0; bottom:0; width:100%; transform:translateY(105%); transition:transform .16s ease-out;
     filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 -2px 0 #fff);}
@@ -277,7 +277,7 @@
     pen.style.left = (wide ? 17 : 50) + '%'; pen.style.top = (wide ? 84 : 93) + '%';
     if (!holes.length) pts.forEach(function(p, i){
       var el = document.createElement('div'); el.className = 'hole';
-      el.innerHTML = '<div class="pk"><img class="who" alt=""></div><img class="tr stick" alt=""><span class="nm"></span>';
+      el.innerHTML = '<div class="pk"><img class="who" alt=""></div><img class="tr" alt=""><span class="nm"></span>';
       el.querySelector('.tr').src = NY.assetURL(TREES[i % TREES.length] + '.webp');
       var h = { el:el, who:null, i:i };
       $('#holes').appendChild(el); holes.push(h);
