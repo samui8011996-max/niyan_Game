@@ -80,9 +80,10 @@
   #sheep{left:66%; top:52%; --w:min(42vw,210px);}
   #board{left:62%; top:75%; --w:min(26vw,120px);}
   #shop{left:27%; top:88%; --w:min(42vw,175px);}
-  /* 商品去背圖：先只放圖，之後再接賣場 */
-  .prod{cursor:default;}
-  .prod img{display:block; width:var(--w,80px);}
+  /* 商品去背圖：點了開官網賣場 */
+  .prod{cursor:pointer;}
+  .prod img{display:block; width:var(--w,80px); transition:transform .15s;}
+  .prod:hover img,.prod:focus-visible img{transform:translateY(-4px) scale(1.04);}
   #psheep img{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 4px 3px rgba(140,60,30,.22));}
   #pbag img{filter:drop-shadow(0 4px 3px rgba(140,60,30,.22));}
   #pbag{left:91%; top:98%; --w:min(13vw,56px);} #psheep{left:75%; top:97%; --w:min(15vw,62px);}
@@ -238,8 +239,8 @@
     </svg>
     <span class="lb">泥研雜貨店<small>逛官網</small></span>
   </a>
-  <div class="spot prod" id="pbag"><img alt="新年福袋"><span class="lb">福袋</span></div>
-  <div class="spot prod" id="psheep"><img alt="羊貓擴香石"></div>
+  <a class="spot prod" id="pbag" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E9%99%90%E5%AE%9A%E3%80%91%E8%81%96%E8%AA%95%E9%A9%9A%E5%A5%87%E7%A6%8F%E8%A2%8B" target="_blank" rel="noopener"><img alt="新年福袋"><span class="lb">福袋</span></a>
+  <a class="spot prod" id="psheep" href="https://www.niyan-cement.com/products/%E3%80%90%E4%B8%89%E7%BE%8A%E9%96%8B%E6%B3%B0%E3%80%91%E7%BE%8A%E5%B9%B4%E5%96%9C%E6%B0%A3%E6%B4%8B%E6%B4%8B%E8%83%96%E8%83%96%E8%B2%93" target="_blank" rel="noopener"><img alt="羊年喜氣洋洋胖胖貓"></a>
   </div>
 
 </div>
