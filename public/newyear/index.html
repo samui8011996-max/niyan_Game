@@ -23,15 +23,10 @@
     padding:0; border:0; background:none; cursor:pointer; text-decoration:none; color:var(--ink); -webkit-tap-highlight-color:transparent;}
   .spot svg{display:block; width:var(--w,120px); height:auto; transition:transform .15s; /* 白邊貼紙：八個方向各推一層白，再落一點陰影 */ filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 4px 3px rgba(140,60,30,.22));}
   .spot:hover svg,.spot:focus-visible svg{transform:translateY(-4px) scale(1.04);}
-  /* 標籤＝實心對話框（橢圓＋彎鉤小尾巴），尾巴在左下／右下交錯；框由程式畫（drawBubbles） */
-  .spot .lb{position:relative; isolation:isolate; margin-bottom:-5px; padding:13px 20px 15px; font-size:13px; font-weight:700; white-space:nowrap; color:#fff;}
-  .spot .lb svg.bb{position:absolute; z-index:-1; left:0; top:0; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 2px 0 rgba(0,0,0,.08)); transition:none; pointer-events:none;}
-  .spot:hover .lb svg.bb,.spot:focus-visible .lb svg.bb{transform:none;}
-  .lb .bb path{fill:var(--brown); stroke:none;}
-  .spot.hot .lb .bb path{fill:var(--red);}
-  .spot .lb small{display:block; font-size:10px; font-weight:400; color:#F6E3B4; text-align:center; letter-spacing:0;}
-  .spot.hot .lb{color:#fff;}
-  .spot.hot .lb small{color:#F2B84B;}
+  /* 標籤：一般長方形米白框（細咖啡邊、小圓角） */
+  .spot .lb{padding:3px 12px; border-radius:6px; background:#FFFDF6; border:1.5px solid var(--tea); color:var(--ink); font-size:13px; font-weight:700; white-space:nowrap; text-align:center; box-shadow:0 2px 0 rgba(0,0,0,.08);}
+  .spot .lb small{display:block; font-size:10px; font-weight:400; color:var(--grey); text-align:center; letter-spacing:0;}
+  .spot.hot .lb{color:var(--red);}
   .spot.hot::after{content:""; position:absolute; top:-8px; right:8px; width:12px; height:12px; border-radius:50%; background:#F2B84B; box-shadow:0 0 0 4px rgba(246,213,122,.35); animation:bob 1.6s ease-in-out infinite;}
 
 
@@ -96,10 +91,9 @@
   @media (min-aspect-ratio:1/1){
     #temple{left:22%; top:54%; --w:250px;}
     #sheep{left:76%; top:58%; --w:275px;}
-    /* 對話框放在建築旁邊（用 transform 移，原位空間保留、建築不會跟著動）：貓神籤在鳥居左邊、羊圈牧場在柵欄右上、雜貨店在店左上，尾巴指向建築 */
-    #temple .lb{transform:translate(calc(-50% - var(--w) / 2 + 22px), calc(var(--w) * -0.569 - 14px));}
-    #sheep .lb{transform:translate(calc(50% + var(--w) / 2 - 40px), calc(var(--w) * -0.749 - 14px));}
-    #shop .lb{transform:translate(calc(-50% - var(--w) / 2 + 34px), calc(var(--w) * -0.976 - 14px));}
+    /* 標籤靠近建築又不蓋到圖（用 transform 移，原位空間保留、建築不會跟著動）：羊圈牧場在柵欄正上方、雜貨店在店左邊；貓神籤維持在鳥居下 */
+    #sheep .lb{transform:translate(calc(var(--w) * 0.31), calc(var(--w) * -0.6));}
+    #shop .lb{transform:translate(calc(-50% - var(--w) * 0.47), calc(var(--w) * -0.42));}
     #board{left:50%; top:54%; --w:130px;}
     #shop{left:35%; top:84%; --w:200px;}
     #pbag{left:10%; top:90%; --w:78px;} #psheep{left:87%; top:74%; --w:88px;}
@@ -358,31 +352,12 @@
     var st = document.getElementById('stage');
     var k=Math.min(Math.max(innerWidth / 1280, innerHeight / 760), innerHeight / (760 * 0.94)); /* 上下最多裁 6%，天空和底下的樹才不會被切掉 */ st.style.setProperty('--k', k); document.getElementById('map').style.setProperty('--k', k);
   }
-  // 對話框：圓胖的橢圓＋一個彎鉤小尾巴（照使用者給的對話框圖），尾巴左下／右下交錯
-  function drawBubbles(){
-    document.querySelectorAll('.spot .lb').forEach(function(lb, n){
-      var w = lb.offsetWidth, h = lb.offsetHeight; if (!w) return;
-      var svg = lb.querySelector('svg.bb'), NS = 'http://www.w3.org/2000/svg';
-      if (!svg) { svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'bb'); svg.setAttribute('aria-hidden', 'true'); svg.appendChild(document.createElementNS(NS, 'path')); svg.appendChild(document.createElementNS(NS, 'path')); lb.insertBefore(svg, lb.firstChild); }
-      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-      var cx = w / 2, cy = h / 2, e = 2 / 2.4, N = 72, d = '', f = function(v){ return v.toFixed(1); };
-      for (var i = 0; i < N; i++) {
-        var a = i / N * Math.PI * 2, c = Math.cos(a), sn = Math.sin(a);
-        d += (i ? ' L' : 'M') + f(cx + cx * Math.sign(c) * Math.pow(Math.abs(c), e)) + ' ' + f(cy + cy * Math.sign(sn) * Math.pow(Math.abs(sn), e));
-      }
-      svg.firstChild.setAttribute('d', d + ' Z');
-      // 尾巴：底邊靠一側長出來，往外下方彎一個鉤，尖端圓圓的
-      var L = lb.dataset.tail ? lb.dataset.tail === 'l' : n % 2 === 0, X = function(x){ return L ? x : w - x; };
-      var drop = Math.max(8, h * 0.3), b0 = w * 0.27, b1 = b0 + h * 0.5, by = h * 0.8, tx = b0 - h * 0.12, ty = h + drop;
-      var t = 'M' + f(X(b0)) + ' ' + f(by) +
-        ' C' + f(X(b0 + h * 0.03)) + ' ' + f(h + drop * 0.25) + ' ' + f(X(b0 - h * 0.02)) + ' ' + f(h + drop * 0.7) + ' ' + f(X(tx)) + ' ' + f(ty - h * 0.03) +
-        ' Q' + f(X(tx - h * 0.03)) + ' ' + f(ty + h * 0.03) + ' ' + f(X(tx + h * 0.05)) + ' ' + f(ty + h * 0.02) +
-        ' C' + f(X(tx + h * 0.3)) + ' ' + f(ty) + ' ' + f(X(b1 - h * 0.12)) + ' ' + f(h + drop * 0.15) + ' ' + f(X(b1)) + ' ' + f(h * 0.92) + ' Z';
-      svg.lastChild.setAttribute('d', t);
-    });
-  }
+  function drawBubbles(){}   /* 標籤改回一般長方形框，不畫對話框 */
   fitStage(); layRoads(); drawBubbles(); addEventListener('resize', function(){ fitStage(); layRoads(); drawBubbles(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawBubbles);
+  // 字型、圖片晚載入會讓標籤高度變、建築跟著動：載完再量一次、重畫路和對話框（路才會接到鳥居底、羊圈門口）
+  var relayout = function(){ fitStage(); layRoads(); drawBubbles(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+  addEventListener('load', relayout);
   // 山腳櫻花：[左%, 底%, 大小]，幾叢密、中間留空
   [[1.5,25.6,1.0],[4.2,26.4,1.25],[6.8,25.2,.85],
    [15,25.8,.9],
