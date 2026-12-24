@@ -31,7 +31,7 @@
   .hole .tr{display:block; width:100%; position:relative; z-index:2; pointer-events:none; filter:drop-shadow(0 3px 2px rgba(140,60,30,.18));}   /* 樹不加白邊 */
   .hole .pk{position:absolute; z-index:1; left:50%; width:calc(var(--T) * .78); height:calc(var(--T) * 1.32); bottom:calc(var(--T) * .78); transform:translateX(-50%); overflow:hidden; pointer-events:none;}
   .hole .who{position:absolute; left:0; bottom:0; width:100%; transform:translateY(105%); transition:transform .16s ease-out;
-    filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 -2px 0 #fff);}
+    filter:url(#wedge);}   /* 白邊：往外擴再修圓，羊毛凹凸處才不會缺角 */
   .hole.up .who{transform:translateY(0);}
   /* 抱元寶的羊貓：元寶跟著一起冒出來 */
   .hole .yb{position:absolute; left:14%; width:72%; bottom:calc(var(--T) * .74); display:none; transform:translateY(calc(var(--T) * 1.7));   /* 元寶頂在頭上 */ transition:transform .16s ease-out; filter:drop-shadow(0 0 1.5px #fff);}
@@ -111,7 +111,12 @@
 </head>
 <body>
 <div class="scene" id="scene">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="speck" color-interpolation-filters="sRGB">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wedge" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="2.4" result="d"/><feGaussianBlur in="d" stdDeviation="1.1" result="b"/>
+    <feComponentTransfer in="b" result="o"><feFuncA type="linear" slope="10" intercept="-4"/></feComponentTransfer>
+    <feFlood flood-color="#fff"/><feComposite in2="o" operator="in" result="w"/>
+    <feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="speck" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="5" result="n"/>
     <feColorMatrix in="n" values="0 0 0 0 .27  0 0 0 0 .17  0 0 0 0 .09  22 0 0 0 -15.6" result="dk"/>
     <feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 22 0 0 -15.8" result="wt"/>
