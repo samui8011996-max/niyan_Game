@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>喵神廟求新年籤｜泥研新年村</title>
-<meta name="description" content="擲筊問喵神，求一支 2027 新年運勢籤：財運、人際、健康，外加宜忌。留信箱再送泥研製所官網 95 折。">
+<meta name="description" content="到喵神廟搖籤筒，求一支 2027 新年運勢籤：財運、人際、健康，外加宜忌。留信箱再送泥研製所官網 95 折。">
 <meta property="og:title" content="喵神廟求新年籤｜泥研新年村">
-<meta property="og:description" content="擲筊問喵神，求一支新年運勢籤，再領官網 95 折碼。">
+<meta property="og:description" content="到喵神廟求一支新年運勢籤，再領官網 95 折碼。">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="../common.css">
 <style>
@@ -25,14 +25,20 @@
   @media (min-aspect-ratio:1/1){ .sakura{--sw:42px;} .tree{--sw:64px;} }
   .hills{position:absolute; left:0; right:0; top:8%; height:13%; background:url(../../assets/newyear/mountain.svg) repeat-x left bottom/auto 100%;}
   body{overflow-y:auto; height:auto; min-height:100%;}
-  .scene{position:relative; z-index:2; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; align-items:center; padding:64px 16px calc(70px + env(safe-area-inset-bottom));}
-  .temple{width:100%; max-width:420px; flex:0 0 auto;}
-  .temple > svg{display:block; width:100%; height:auto; overflow:visible; filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 4px 3px rgba(90,60,30,.2));}
-  .god{transform-box:fill-box; transform-origin:50% 100%; animation:bob 3s ease-in-out infinite;}
+  .scene{position:relative; z-index:2; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; align-items:center; padding:52px 14px calc(64px + env(safe-area-inset-bottom));}
+  /* 文字冒險遊戲風：上半是大大的神社，下半是喵神的對話框 */
+  .temple{flex:0 0 auto; height:min(50vh, calc((100vw - 28px) / 1.2)); height:min(50dvh, calc((100vw - 28px) / 1.2)); aspect-ratio:1.2;}
+  .temple > svg{display:block; width:100%; height:100%; overflow:visible; filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 4px 3px rgba(90,60,30,.2));}
+  .god{}   /* 不加動畫：外層白邊濾鏡跟不上會錯位 */
   .smoke{animation:smoke 4s ease-in-out infinite; transform-origin:50% 100%;}
   @keyframes smoke{0%{opacity:0; transform:translateY(6px);}40%{opacity:.6;}100%{opacity:0; transform:translateY(-18px);}}
-  .panel{width:100%; max-width:400px; margin-top:6px; background:var(--paper); border-radius:24px; padding:20px 18px 18px; text-align:center; box-shadow:0 12px 30px rgba(90,60,30,.18); animation:pop .35s ease;}
-  .panel h1{margin:0 0 4px; font-size:22px; letter-spacing:3px;}
+  .panel{position:relative; width:100%; max-width:640px; margin-top:22px; background:var(--paper); border:3px solid #8B603A; border-radius:14px; padding:24px 20px 16px; text-align:center;
+    box-shadow:0 0 0 4px #FFF7EC, 0 12px 30px rgba(90,60,30,.25); animation:pop .35s ease;}
+  .panel .who{position:absolute; left:16px; top:-17px; padding:3px 16px; border-radius:8px; background:var(--red); color:#F2B84B; font-size:15px; font-weight:700; letter-spacing:3px; box-shadow:0 2px 0 #8C2B20;}
+  .panel h1{margin:0 0 6px; font-size:20px; letter-spacing:3px;}
+  .panel .sub{font-size:15px; color:var(--ink); min-height:3.4em;}
+  .panel .sub::after{content:"▼"; display:inline-block; margin-left:4px; font-size:10px; color:var(--tea); animation:bob 1s ease-in-out infinite;}
+  .panel .sub.typing::after{content:"";}
   .step{display:none;} .step.on{display:block; animation:fade .3s ease;}
 
   /* 筊杯 */
@@ -102,9 +108,8 @@
 <div class="scene">
   <!-- 神社：地圖同款鳥居（喵神坐中間），左右兩隻灰色胖胖貓（招福、金運）站在梯形石台上當護衛 -->
   <div class="temple" aria-hidden="true">
-    <svg viewBox="0 0 400 236">
-      <ellipse cx="200" cy="184" rx="88" ry="9" fill="#E9AF80"/>
-      <svg x="100" y="28" width="200" height="162.5" viewBox="0 0 160 130">
+    <svg viewBox="0 0 360 300">
+      <svg x="50" y="6" width="260" height="211.25" viewBox="0 0 160 130">
       <g filter="url(#speck)">
       <ellipse cx="80" cy="121" rx="62" ry="6" fill="#E9AF80"/>
       <rect x="33" y="30" width="10" height="90" fill="#B8402E"/><rect x="117" y="30" width="10" height="90" fill="#B8402E"/>
@@ -119,7 +124,7 @@
     
       </svg>
       <!-- 左：招福：簡單梯形石台＋灰色胖胖貓（翻面版：舉手朝外，字不翻） -->
-      <g transform="translate(4 0)">
+      <g transform="translate(-27.5 15.5) scale(1.25)">
         <ellipse cx="62" cy="222" rx="32" ry="4" fill="#000" opacity=".12"/>
         <g filter="url(#speck)" stroke="#7E766B" stroke-width="1.5" stroke-linejoin="round">
           <path d="M37 221 L87 221 L82 204 L42 204 Z" fill="#BDB6AA"/>
@@ -129,7 +134,7 @@
         <g><image class="guard" filter="url(#stone)" data-cat="fu" href="" x="39" y="149" width="46" height="52"/></g>
       </g>
       <!-- 右：金運：簡單梯形石台＋灰色胖胖貓（翻面版：舉手朝外，字不翻） -->
-      <g transform="translate(272 0)">
+      <g transform="translate(232.5 15.5) scale(1.25)">
         <ellipse cx="62" cy="222" rx="32" ry="4" fill="#000" opacity=".12"/>
         <g filter="url(#speck)" stroke="#7E766B" stroke-width="1.5" stroke-linejoin="round">
           <path d="M37 221 L87 221 L82 204 L42 204 Z" fill="#BDB6AA"/>
@@ -142,12 +147,13 @@
   </div>
 
   <div class="panel">
+    <div class="who">喵神</div>
     <!-- 1. 開始 -->
     <div class="step on" id="s1">
       <h1>喵神廟求新年籤</h1>
-      <p class="sub">先擲筊問喵神，擲到<b>聖筊</b>就能求籤。<br>看看你 2027 的財運、人際、健康！</p>
+      <p class="sub">歡迎來到喵神廟～搖一搖籤筒，<br>本喵幫你看看 2027 的財運、人際、健康！</p>
       <div class="mine" id="mine" hidden></div>
-      <button type="button" class="btn" id="goThrow">開始擲筊</button>
+      <button type="button" class="btn" id="goThrow">開始抽籤</button>
       <p class="note">留信箱就送泥研製所官網 <b>95 折</b>碼。</p>
     </div>
 
@@ -162,8 +168,8 @@
 
     <!-- 3. 搖籤筒 -->
     <div class="step" id="s3">
-      <h1>聖筊！喵神答應了</h1>
-      <p class="sub" style="margin-bottom:0">搖一搖籤筒，抽出你的新年籤</p>
+      <h1>搖籤筒</h1>
+      <p class="sub" style="margin-bottom:0">心裡默念「喵神喵神，請賜我一支新年籤」，<br>然後搖一搖籤筒～</p>
       <svg class="tube" id="tube" viewBox="0 0 110 150">
         <g class="stick"><rect x="49" y="6" width="10" height="70" rx="3" fill="#C9A15B" stroke="#8B603A" stroke-width="1.5"/><rect x="49" y="6" width="10" height="14" rx="3" fill="#B8402E"/></g>
         <g fill="#D9B98C" stroke="#8B603A" stroke-width="1.2"><rect x="30" y="22" width="8" height="50" rx="3"/><rect x="40" y="16" width="8" height="56" rx="3"/><rect x="62" y="18" width="8" height="54" rx="3"/><rect x="72" y="24" width="8" height="48" rx="3"/></g>
@@ -186,7 +192,7 @@
         <button type="submit" class="btn">收下這支籤</button>
         <p class="err" id="err"></p>
       </form>
-      <button type="button" class="btn line" id="redraw1" style="margin-top:8px">不滿意，重新擲筊</button>
+      <button type="button" class="btn line" id="redraw1" style="margin-top:8px">不滿意，重新抽籤</button>
     </div>
 
     <!-- 5. 完成 -->
@@ -207,7 +213,7 @@
 
 <script src="../common.js"></script>
 <script>
-  document.getElementById('temple-cat').setAttribute('href', NY.assetURL('luckycat-fu-yellow.svg'));
+  document.getElementById('temple-cat').setAttribute('href', NY.assetURL('luckycat-round-yellow.svg'));
   document.querySelectorAll('.tlogo').forEach(function(im){ im.setAttribute('href', NY.assetURL('logo-mizunoni.svg')); });
   // 山腳櫻花一叢一叢、兩側幾棵樹（跟地圖同一批素材）
   [[2,22,1],[5,22.8,1.25],[8,21.8,.85],[17,22.4,.95],[27,22,1.1],[30.5,23,1.3],[40,22.2,.85],[60,22.3,.9],[69,22,1.1],[72.5,23,1.35],[82,22.3,.95],[91,22.6,1.2],[94.5,21.9,.9],[98,22.7,1.05]].forEach(function(t){
@@ -224,7 +230,26 @@
   var esc = NY.esc;
   var token = null, card = null;
 
-  function go(id){ document.querySelectorAll('.step').forEach(function(s){ s.classList.toggle('on', s.id === id); }); }
+  function go(id){ document.querySelectorAll('.step').forEach(function(s){ s.classList.toggle('on', s.id === id); }); typeIn(document.querySelector('#' + id + ' .sub')); }
+  /* 文字冒險遊戲的打字效果：喵神的話一個字一個字出來，點對話框直接顯示全部 */
+  var typing = null;
+  function typeIn(el){
+    if (typing) typing(true);
+    if (!el) return;
+    var nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) nodes.push([n, n.nodeValue]);
+    nodes.forEach(function(x){ x[0].nodeValue = ''; });
+    el.classList.add('typing');
+    var i = 0, j = 0, t = setInterval(step, 38);
+    function step(){
+      if (i >= nodes.length) return typing(true);
+      var x = nodes[i]; j++; x[0].nodeValue = x[1].slice(0, j);
+      if (j >= x[1].length) { i++; j = 0; }
+    }
+    typing = function(all){ clearInterval(t); if (all) nodes.forEach(function(x){ x[0].nodeValue = x[1]; }); el.classList.remove('typing'); typing = null; };
+  }
+  document.querySelector('.panel').addEventListener('click', function(){ if (typing) typing(true); });
+  typeIn(document.querySelector('#s1 .sub'));
 
   /* ---------- 籤詩 ---------- */
   function slipHtml(c, no){
@@ -253,7 +278,7 @@
   function setFaces(a, b){ b1.innerHTML = a ? FLAT : ROUND; b2.innerHTML = b ? FLAT : ROUND; }
   setFaces(true, false);
   var throws = 0;
-  $('#goThrow').addEventListener('click', function(){ throws = 0; $('#verdict').textContent = ''; $('#verdict').className = 'verdict'; go('s2'); });
+  $('#goThrow').addEventListener('click', function(){ throws = 0; $('#verdict').textContent = ''; $('#verdict').className = 'verdict'; go('s3'); $('#tube').classList.remove('out'); $('#drawErr').textContent = ''; });   // 不擲筊，直接抽籤
   $('#throwBtn').addEventListener('click', function(){
     var btn = this; btn.disabled = true; throws++;
     var bw = $('#bwei'); bw.classList.remove('fly'); void bw.offsetWidth; bw.classList.add('fly');
@@ -324,7 +349,7 @@
     scrollTo({ top: 0, behavior: 'smooth' });
   }
   $('#copyBtn').addEventListener('click', function(){ NY.copy($('#code').textContent, this); });
-  function redraw(){ throws = 0; $('#verdict').textContent = ''; $('#verdict').className = 'verdict'; go('s2'); }
+  function redraw(){ go('s3'); $('#tube').classList.remove('out'); $('#drawErr').textContent = ''; }
   $('#redraw1').addEventListener('click', redraw);
   $('#redraw2').addEventListener('click', function(){
     if (confirm('再求一支並收下的話，會換成新的籤（以最後收下的為準），確定嗎？')) redraw();
