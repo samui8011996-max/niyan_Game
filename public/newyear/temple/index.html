@@ -24,16 +24,26 @@
   .tree{--sw:min(12vw,58px);}
   @media (min-aspect-ratio:1/1){ .sakura{--sw:42px;} .tree{--sw:64px;} }
   .hills{position:absolute; left:0; right:0; top:8%; height:13%; background:url(../../assets/newyear/mountain.svg) repeat-x left bottom/auto 100%;}
-  body{overflow-y:auto; height:auto; min-height:100%;}
-  .scene{position:relative; z-index:2; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; align-items:center; padding:52px 14px calc(64px + env(safe-area-inset-bottom));}
+  /* 整個畫面固定一頁不捲動：神社在上、對話框吃剩下的高度，內容太長就在框裡面捲 */
+  html,body{height:100%; overflow:hidden;}
+  .scene{position:relative; z-index:2; box-sizing:border-box; height:100vh; height:100dvh; display:flex; flex-direction:column; align-items:center; padding:52px 14px calc(58px + env(safe-area-inset-bottom));}
   /* 文字冒險遊戲風：上半是大大的神社，下半是喵神的對話框 */
-  .temple{flex:0 0 auto; height:min(50vh, calc((100vw - 28px) / 1.2)); height:min(50dvh, calc((100vw - 28px) / 1.2)); aspect-ratio:1.2;}
+  .temple{flex:0 1 auto; min-height:0; transition:height .35s ease; height:min(50vh, calc((100vw - 28px) / 1.2)); height:min(50dvh, calc((100vw - 28px) / 1.2)); aspect-ratio:1.2;}
   .temple > svg{display:block; width:100%; height:100%; overflow:visible; filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 4px 3px rgba(90,60,30,.2));}
   .god{}   /* 不加動畫：外層白邊濾鏡跟不上會錯位 */
   .smoke{animation:smoke 4s ease-in-out infinite; transform-origin:50% 100%;}
   @keyframes smoke{0%{opacity:0; transform:translateY(6px);}40%{opacity:.6;}100%{opacity:0; transform:translateY(-18px);}}
-  .panel{position:relative; width:100%; max-width:640px; margin-top:22px; background:var(--paper); border:3px solid #8B603A; border-radius:14px; padding:24px 20px 16px; text-align:center;
+  .panel{position:relative; display:flex; flex-direction:column; flex:0 1 auto; min-height:0; width:100%; max-width:640px; margin-top:22px; background:var(--paper); border:3px solid #8B603A; border-radius:14px; text-align:center;
     box-shadow:0 0 0 4px #FFF7EC, 0 12px 30px rgba(90,60,30,.25); animation:pop .35s ease;}
+  .pbody{min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:24px 20px 16px; scrollbar-width:thin;}
+  /* 看籤（第 4、5 步）：手機神社縮小讓位給籤；電腦改左右並排，左神社、右籤 */
+  body.result .temple{height:min(24vh, calc((100vw - 28px) / 1.2)); height:min(24dvh, calc((100vw - 28px) / 1.2));}
+  body.result .panel{margin-top:20px;}
+  @media (min-aspect-ratio:1/1){
+    body.result .scene{flex-direction:row; justify-content:center; align-items:center; gap:min(4vw,48px); padding-top:104px;}   /* 上面留給燈籠和試玩標籤 */
+    body.result .temple{height:min(60vh, 42vw / 1.2); height:min(60dvh, 42vw / 1.2);}
+    body.result .panel{width:min(560px, 48vw); max-height:100%; margin-top:0;}
+  }
   .panel .who{position:absolute; left:16px; top:-17px; padding:3px 16px; border-radius:8px; background:var(--red); color:#F2B84B; font-size:15px; font-weight:700; letter-spacing:3px; box-shadow:0 2px 0 #8C2B20;}
   .panel h1{margin:0 0 6px; font-size:20px; letter-spacing:3px;}
   .panel .sub{font-size:15px; color:var(--ink); min-height:3.4em;}
@@ -76,6 +86,32 @@
   .mine b{color:var(--red);}
   .mine button{border:0; background:none; color:var(--brown); text-decoration:underline; cursor:pointer; font-size:13px;}
   .locked{margin:6px 0 10px; padding:8px 12px; border-radius:12px; background:#F8E9C2; font-size:13px; line-height:1.7; color:var(--brown);}
+  /* ---------- 抽到籤：彈出視窗蓋住畫面，日本神社籤紙風（淡粉紅紙、紅色雙框、上方「大吉｜運勢」、內文直書由右往左） ---------- */
+  .omk{position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:14px; background:rgba(45,28,18,.58);}
+  .omk[hidden]{display:none;}
+  .omk-paper{position:relative; width:min(92vw, 520px); max-height:calc(100dvh - 28px); display:flex; flex-direction:column; padding:14px 14px 12px; transform:rotate(-1.2deg);
+    background:radial-gradient(circle, rgba(196,70,70,.22) .7px, transparent 1.1px) 0 0/7px 9px, radial-gradient(circle, rgba(196,70,70,.14) .6px, transparent 1px) 3px 4px/11px 13px, #F8E7E5;
+    box-shadow:0 18px 40px rgba(0,0,0,.35); animation:omk-in .5s cubic-bezier(.2,1.3,.5,1);
+    font-family:"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif; color:#3B2A26;}
+  @keyframes omk-in{0%{transform:translateY(40px) rotate(-6deg) scale(.85); opacity:0;}100%{transform:rotate(-1.2deg); opacity:1;}}
+  .omk-frame{display:flex; flex-direction:column; min-height:0; border:2px solid #CF4B45; box-shadow:0 0 0 3px #F8E7E5, 0 0 0 4.5px #CF4B45;}
+  .omk-head{display:grid; grid-template-columns:1fr 1.25fr; border-bottom:2px solid #CF4B45;}
+  .omk-head > div{display:flex; align-items:center; justify-content:center; padding:10px 6px 8px; font-size:clamp(34px, 9vw, 50px); letter-spacing:.18em; line-height:1;}
+  .omk-head .g{border-right:2px solid #CF4B45; color:#B8302A; font-weight:700;}
+  .omk-head .t small{display:block; margin-top:6px; font-size:11px; letter-spacing:.2em; color:#9A6A60;}
+  .omk-head .t{flex-direction:column;}
+  .omk-body{writing-mode:vertical-rl; height:min(48dvh, 400px); overflow-x:auto; overflow-y:hidden; padding:12px 6px; font-size:15px; line-height:1.75; letter-spacing:.08em; scrollbar-width:thin;}
+  .omk-body .c{padding:0 7px; border-left:1px solid rgba(207,75,69,.55);}
+  .omk-body .c:last-child{border-left:0;}
+  .omk-body .c b{color:#B8302A; margin-bottom:.4em; display:inline-block;}
+  .omk-body .c i{font-style:normal; color:#C8903A; font-size:12px; margin:0 0 .4em; display:inline-block; letter-spacing:0;}
+  .omk-body .c.no{font-size:12px; color:#9A6A60;}
+  .omk-body .y{color:#3F7A3A !important;}
+  .omk-foot{display:flex; gap:8px; justify-content:center; margin-top:12px; font-family:inherit;}
+  .omk-foot [hidden]{display:none;}
+  .omk-foot .btn{min-width:0; flex:1; max-width:220px; padding:11px 10px; font-size:15px;}
+  #s4 .slip, #s5 .slip{display:none;}
+  .linkbtn{border:0; background:none; padding:0; color:var(--brown); text-decoration:underline; cursor:pointer; font-size:13px;}   /* 籤改在彈出視窗看 */
 </style>
 </head>
 <body>
@@ -148,6 +184,7 @@
 
   <div class="panel">
     <div class="who">喵神</div>
+    <div class="pbody">
     <!-- 1. 開始 -->
     <div class="step on" id="s1">
       <h1>喵神廟求新年籤</h1>
@@ -184,6 +221,7 @@
     <!-- 4. 籤詩＋留信箱 -->
     <div class="step" id="s4">
       <div class="slip" id="slip"></div>
+      <p class="note" style="margin:0 0 8px"><button type="button" class="linkbtn" id="seeSlip">再看一次籤詩</button></p>
       <form class="form" id="form" novalidate>
         <p class="sub" style="margin:0 0 8px;text-align:center">喜歡這支籤嗎？留下信箱，<br>送你官網 <b>95 折</b>碼</p>
         <input type="email" name="email" placeholder="你的 Email" autocomplete="email" inputmode="email" required>
@@ -199,12 +237,27 @@
     <div class="step" id="s5">
       <div class="locked" id="locked" hidden>你的籤已經印成小卡，跟著包裹出發了，不能再換囉。</div>
       <div class="slip" id="slip2"></div>
+      <button type="button" class="btn line" id="seeSlip2" style="margin:0 0 6px">看我的籤詩</button>
       <div class="code"><small>泥研製所官網 95 折碼</small><b id="code">—</b><button type="button" id="copyBtn">複製</button></div>
       <p class="note" id="doneNote"></p>
       <div class="row2">
         <a class="btn" href="https://www.niyan-cement.com/" target="_blank" rel="noopener">去官網用 95 折</a>
         <button type="button" class="btn tea" id="redraw2">再求一支</button>
       </div>
+    </div>
+    </div>
+  </div>
+</div>
+<div class="omk" id="omk" hidden>
+  <div class="omk-paper" role="dialog" aria-modal="true" aria-label="新年籤">
+    <div class="omk-frame">
+      <div class="omk-head"><div class="g" id="omkG">大吉</div><div class="t">運勢<small id="omkNo">喵神廟　2027 新年籤</small></div></div>
+      <div class="omk-body" id="omkBody"></div>
+    </div>
+    <div class="omk-foot">
+      <button type="button" class="btn" id="omkTake">收下這支籤</button>
+      <button type="button" class="btn line" id="omkAgain">重新抽籤</button>
+      <button type="button" class="btn" id="omkClose">關閉</button>
     </div>
   </div>
 </div>
@@ -230,7 +283,7 @@
   var esc = NY.esc;
   var token = null, card = null;
 
-  function go(id){ document.querySelectorAll('.step').forEach(function(s){ s.classList.toggle('on', s.id === id); }); typeIn(document.querySelector('#' + id + ' .sub')); }
+  function go(id){ var pb = document.querySelector('.pbody'); if (pb) pb.scrollTop = 0; document.querySelectorAll('.step').forEach(function(s){ s.classList.toggle('on', s.id === id); }); typeIn(document.querySelector('#' + id + ' .sub')); }
   /* 文字冒險遊戲的打字效果：喵神的話一個字一個字出來，點對話框直接顯示全部 */
   var typing = null;
   function typeIn(el){
@@ -259,6 +312,30 @@
       '<div class="yj"><div class="y"><b>宜</b>' + c.yi.map(esc).join('<br>') + '</div><div class="j"><b>忌</b>' + c.ji.map(esc).join('<br>') + '</div></div>' +
       '<div class="say"><b>喵神曰</b>　' + esc(c.say) + '</div>';
   }
+
+  /* 彈出視窗的直書籤：每一段是一直行，由右往左 */
+  var omkCard = null, omkNo = null;
+  function openOmk(c, no, mode){
+    omkCard = c; omkNo = no;
+    $('#omkG').textContent = c.gradeName;
+    $('#omkNo').textContent = '喵神廟　' + (no ? '第 ' + no + ' 號籤' : '2027 新年籤');
+    $('#omkBody').innerHTML =
+      c.lines.map(function(l){ return '<div class="c"><b>' + esc(l.name) + '</b><i>' + NY.stars(l.stars) + '</i>' + esc(l.text) + '</div>'; }).join('') +
+      '<div class="c"><b class="y">宜</b>　' + c.yi.map(esc).join('、') + '</div>' +
+      '<div class="c"><b>忌</b>　' + c.ji.map(esc).join('、') + '</div>' +
+      '<div class="c"><b>喵神曰</b>　' + esc(c.say) + '</div>';
+    $('#omkTake').hidden = $('#omkAgain').hidden = mode !== 'new';
+    $('#omkClose').hidden = mode === 'new';
+    var o = $('#omk'); o.hidden = false;
+    var p = o.querySelector('.omk-paper'); p.style.animation = 'none'; void p.offsetWidth; p.style.animation = '';
+  }
+  function closeOmk(){ $('#omk').hidden = true; }
+  $('#omkTake').addEventListener('click', function(){ closeOmk(); go('s4'); setTimeout(function(){ $('#form').email.focus(); }, 300); });
+  $('#omkAgain').addEventListener('click', function(){ closeOmk(); redraw(); });
+  $('#omkClose').addEventListener('click', closeOmk);
+  $('#omk').addEventListener('click', function(e){ if (e.target === this && !$('#omkClose').hidden) closeOmk(); });
+  $('#seeSlip').addEventListener('click', function(){ openOmk(card, null, 'view'); });
+  $('#seeSlip2').addEventListener('click', function(){ if (saved) openOmk(saved.card, saved.no, 'view'); });
 
   /* ---------- 上次收下的籤 ---------- */
   var saved = null;
@@ -314,8 +391,7 @@
         $('#slip').classList.remove('reveal'); void $('#slip').offsetWidth; $('#slip').classList.add('reveal');
         var em = NY.getEmail(); if (em) $('#form').email.value = em;
         $('#err').textContent = '';
-        go('s4');
-        scrollTo({ top: 0, behavior: 'smooth' });
+        openOmk(card, null, 'new');
       }, 600);
     });
   });

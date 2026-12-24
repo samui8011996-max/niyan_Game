@@ -92,7 +92,7 @@
     .spot.prod .lb{padding:1px 8px; font-size:12px; border-radius:5px;}
   }
   /* 商品去背圖：點了開官網賣場 */
-  .prod{cursor:pointer;}
+  .prod{cursor:pointer; z-index:6;}   /* 商品圖永遠在最上層（蓋過羊貓、招財貓、花瓣） */
   .prod img{display:block; width:var(--w,80px); transition:transform .15s;}
   .prod:hover img,.prod:focus-visible img{transform:translateY(-4px) scale(1.04);}
   #psheep img{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 4px 3px rgba(140,60,30,.22));}
