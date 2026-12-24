@@ -196,7 +196,7 @@
       <svg x="0" y="34" width="110" height="78.2" viewBox="0 0 495 352">
         <g fill="#FBE7B7"><rect x="125" y="246" width="23" height="27"/><rect x="156" y="246" width="23" height="27"/><rect x="314" y="246" width="23" height="27"/><rect x="344" y="246" width="24" height="27"/><rect x="156" y="280" width="23" height="27"/><rect x="345" y="280" width="23" height="28"/><rect x="125" y="281" width="24" height="26"/><rect x="314" y="281" width="24" height="26"/></g>
         <filter id="house-deep"><feColorMatrix type="matrix" values="0.8 0 0 0 0  0 0.74 0 0 0  0 0 0.68 0 0  0 0 0 1 0"/></filter>
-        <image href="/assets/houses.svg" width="1371.47" height="1066.8" filter="url(#house-deep)"/>
+        <image href="/assets/houses-spring.svg" width="1371.47" height="1066.8" filter="url(#house-deep)"/>
         <!-- 綠門蓋成木門 -->
         <rect x="216.5" y="257.5" width="61" height="94" fill="#7A4A22"/>
         <path d="M231.7 259 V351 M247 259 V351 M262.3 259 V351" stroke="#542916" stroke-width="3"/>
@@ -230,12 +230,14 @@
       <!-- 房子沿用聖誕遊戲 houses.svg 右下那棟（圓拱木門＋樹叢），加深顏色、窗戶點燈 -->
       <svg x="8" y="31" width="134" height="88" viewBox="0 0 495 325">
         <g fill="#FBE7B7"><rect x="218" y="116" width="24" height="27"/><rect x="251" y="116" width="24" height="27"/><rect x="217" y="151" width="25" height="24"/><rect x="251" y="151" width="25" height="24"/><rect x="123" y="214" width="23" height="22"/><rect x="153" y="214" width="23" height="22"/><rect x="317" y="214" width="23" height="22"/><rect x="347" y="214" width="23" height="22"/><rect x="123" y="244" width="23" height="23"/><rect x="153" y="244" width="23" height="23"/><rect x="317" y="244" width="23" height="23"/><rect x="347" y="244" width="23" height="23"/></g>
-        <image href="/assets/houses.svg" x="-798" y="-710" width="1371.47" height="1066.8" filter="url(#house-deep)"/>
+        <image href="/assets/houses-spring.svg" x="-798" y="-710" width="1371.47" height="1066.8" filter="url(#house-deep)"/>
       </svg>
       <!-- 招牌：深咖底＋金色 NIYAN LOGO，掛在大門正上方 -->
       <rect x="51" y="72" width="50" height="11" rx="2" fill="#542916" stroke="#B79858" stroke-width="1"/>
       <image href="" x="55" y="75.6" width="42" height="4" id="shop-logo"/>
       </g>
+      <!-- 門口的招財貓（不套雜點，保持乾淨） -->
+      <image href="" x="100" y="86" width="32" height="34" id="shop-cat"/>
     </svg>
     <span class="lb">泥研雜貨店<small>逛官網</small></span>
   </a>
@@ -263,7 +265,7 @@
       </ul>
       <h3>羊圈牧場數羊</h3>
       <ul>
-        <li>羊貓要跳過柵欄：白 +1、灰 +2、金 +5；泥研製所的商品不能跳，跳錯扣 1 條命。</li>
+        <li>羊貓從樹林冒出來就點，牠會跳進羊圈：白 +1、灰 +2、金 +5。點到招財貓馬上結束；羊貓跑掉 3 隻也結束。</li>
         <li>不限遊玩次數，每個信箱每天只算最高分；同分時先達到的排前面。</li>
         <li>每日排行榜前 3 名得羊貓公仔（第 1 名金、第 2 名灰、第 3 名白）。</li>
         <li>當天任一局達 60 分得 1 張抽獎券，每人每天最多 1 張。</li>
@@ -289,6 +291,7 @@
   $('#temple-cat').setAttribute('href', NY.assetURL('luckycat-fu-yellow.svg'));
   document.querySelectorAll('.tlogo').forEach(function(im){ im.setAttribute('href', NY.assetURL('logo-mizunoni.svg')); });
   $('#shop-logo').setAttribute('href', NY.assetURL('logo-niyan.svg'));
+  $('#shop-cat').setAttribute('href', NY.assetURL('luckycat-jin-yellow.svg'));
   $('#pbag img').src = NY.assetURL('fubag.webp'); $('#psheep img').src = NY.assetURL('sheepcat-product.webp');
   /* 櫻花瓣 */
   (function(){
@@ -376,7 +379,7 @@
     '喵神廟擲到聖筊就能求籤喔！',
     '求完籤留信箱，送你官網 95 折！',
     '不滿意的籤可以回來重抽喔～',
-    '數羊的時候，商品千萬不能跳！',
+    '樹林裡的招財貓千萬不能點！',
     '金羊貓跑超快，一隻 5 分！',
     '每天排行榜前 3 名有羊貓公仔！',
     '當天一局 60 分就有抽獎券～',
