@@ -1,5 +1,5 @@
 /* 泥研新年村共用：羊貓圖、商品圖、API、信箱記憶、擋右鍵
-   地圖 /newyear/、喵神廟 /newyear/temple/、羊圈牧場 /newyear/sheep/ 都會載入這支 */
+   地圖 /newyear/、喵神籤 /newyear/temple/、羊圈牧場 /newyear/sheep/ 都會載入這支 */
 (function () {
   var NY = (window.NY = {});
 

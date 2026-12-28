@@ -11,7 +11,7 @@
   <path d="M30 104 q-14 -4 -18 -20 q12 4 22 12z M370 104 q14 -4 18 -20 q-12 4 -22 12z" fill="#E9B949"/>
   <circle cx="200" cy="36" r="9" fill="#F6D57A" stroke="#C98F2A" stroke-width="2"/>
   <rect x="164" y="52" width="72" height="24" rx="4" fill="#B8221E" stroke="#F6D57A" stroke-width="2.5"/>
-  <text x="200" y="69.5" text-anchor="middle" font-size="14" font-weight="700" fill="#F6D57A" letter-spacing="3" font-family="Microsoft JhengHei,PingFang TC,sans-serif">喵神廟</text>
+  <text x="200" y="69.5" text-anchor="middle" font-size="14" font-weight="700" fill="#F6D57A" letter-spacing="3" font-family="Microsoft JhengHei,PingFang TC,sans-serif">喵神籤</text>
   <g><path d="M118 104 v10" stroke="#C98F2A" stroke-width="2"/><ellipse cx="118" cy="126" rx="11" ry="13" fill="#D9261C"/><rect x="112" y="111" width="12" height="4" rx="1" fill="#E9B949"/><rect x="112" y="137" width="12" height="4" rx="1" fill="#E9B949"/><path d="M118 141 v8" stroke="#E9B949" stroke-width="2"/></g>
   <g><path d="M282 104 v10" stroke="#C98F2A" stroke-width="2"/><ellipse cx="282" cy="126" rx="11" ry="13" fill="#D9261C"/><rect x="276" y="111" width="12" height="4" rx="1" fill="#E9B949"/><rect x="276" y="137" width="12" height="4" rx="1" fill="#E9B949"/><path d="M282 141 v8" stroke="#E9B949" stroke-width="2"/></g>
   <defs><linearGradient id="tcGold" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".45" stop-color="#F4C952"/><stop offset="1" stop-color="#D99A26"/></linearGradient></defs>

@@ -1,4 +1,4 @@
-// 喵神廟詩籤
+// 喵神籤
 // GET  /api/fortune                                → 抽一支籤：{ card, token }（token 是簽過名的籤，送信箱時帶回來）
 // POST /api/fortune { email, consent, token, src } → 存下這支籤（同一個信箱只留最後一支，印卡後鎖住），回傳 95 折碼
 //
@@ -58,7 +58,7 @@ export async function onRequestPost({ request, env }) {
   const code = couponCode(env);
 
   await brevoAddContact(env, email, { SOURCE: 'temple' });
-  const mailed = locked ? false : await brevoSend(env, email, `喵神廟第 ${row.id} 號籤：${saved.gradeName}｜泥研製所`, mailHtml(row.id, saved, code));
+  const mailed = locked ? false : await brevoSend(env, email, `喵神籤第 ${row.id} 號：${saved.gradeName}｜泥研製所`, mailHtml(row.id, saved, code));
 
   return json({ ok: true, no: row.id, card: saved, locked, code, isNew, mailed });
 }
@@ -68,14 +68,14 @@ const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
 function mailHtml(no, c, code) {
   const line = (l) => `<tr><td style="padding:6px 0;color:#8B603A;white-space:nowrap;vertical-align:top">${esc(l.name)} <span style="color:#C9A15B">${stars(l.stars)}</span></td><td style="padding:6px 0 6px 12px">${esc(l.text)}</td></tr>`;
   return `<div style="max-width:520px;margin:0 auto;padding:24px;background:#FFFDF8;color:#4A3F35;font-family:'PingFang TC','Microsoft JhengHei',sans-serif;line-height:1.7">
-<p style="margin:0;color:#757575;font-size:13px">喵神廟　第 ${no} 號籤</p>
+<p style="margin:0;color:#757575;font-size:13px">喵神籤　第 ${no} 號</p>
 <h1 style="margin:4px 0 12px;font-size:28px;color:#B3302E;letter-spacing:4px">${esc(c.gradeName)} <span style="font-size:18px;color:#C9A15B">${stars(c.grade)}</span></h1>
 <table style="width:100%;border-collapse:collapse;font-size:15px">${c.lines.map(line).join('')}</table>
 <p style="margin:12px 0 0"><b style="color:#4F7A5A">宜</b>　${c.yi.map(esc).join('、')}<br><b style="color:#B3302E">忌</b>　${c.ji.map(esc).join('、')}</p>
 <p style="margin:12px 0;padding:10px 14px;background:#EFEDE9;border-radius:10px">喵神曰：${esc(c.say)}</p>
 <p style="margin:18px 0 6px">你的泥研製所官網 95 折碼</p>
 <p style="margin:0;font-size:26px;letter-spacing:4px;font-weight:700;color:#8B603A">${esc(code)}</p>
-<p style="margin:6px 0 18px;font-size:13px;color:#757575">每位會員限用一次。想換一支籤，隨時可以回喵神廟重抽。</p>
+<p style="margin:6px 0 18px;font-size:13px;color:#757575">每位會員限用一次。想換一支籤，隨時可以回喵神籤重抽。</p>
 <p style="margin:0"><a href="https://www.niyan-cement.com/" style="color:#8B603A">前往泥研製所官網</a></p>
 </div>`;
 }
