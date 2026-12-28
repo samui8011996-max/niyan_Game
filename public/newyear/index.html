@@ -37,7 +37,7 @@
   #cl1{left:-2%; top:9%; --w:min(34vw,240px);} #cl2{left:66%; top:6%; --w:min(30vw,220px); animation-delay:-5s;} #cl3{left:34%; top:15%; --w:min(22vw,150px); animation-delay:-9s;} #cl4{left:84%; top:13%; --w:min(26vw,200px); animation-delay:-3s;}
   .hills{position:absolute; left:0; right:0; top:9%; height:16%; z-index:0; pointer-events:none; background:url(../assets/newyear/mountain.svg) repeat-x left bottom/auto 100%;}
   .tree{position:absolute; z-index:1; width:var(--w,min(12vw,56px)); transform:translate(-50%,-100%); pointer-events:none;
-    filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 3px 2px rgba(140,60,30,.18));}
+    filter:drop-shadow(0 3px 2px rgba(140,60,30,.18));}   /* 樹不加白邊，只留落影 */
   .map .paper{position:absolute; z-index:1;}
   .map .lanterns{filter:url(#speck);}  /* 燈籠也要雜點 */
   /* 山腳櫻花樹：一叢一叢，有疏有密 */
@@ -286,7 +286,7 @@
       </ul>
       <h3>羊圈牧場數羊</h3>
       <ul>
-        <li>羊貓從樹林冒出來就點，牠會跳進羊圈：白 +1、灰 +2、金 +5。點到招財貓馬上結束；羊貓跑掉 3 隻也結束。</li>
+        <li>羊貓從樹林冒出來就點，牠會跳進羊圈：白 +1、灰 +2、金 +5。點到招財貓馬上結束；讓羊貓跑掉一隻也結束。</li>
         <li>不限遊玩次數，每個信箱每天只算最高分；同分時先達到的排前面。</li>
         <li>每日排行榜前 3 名得羊貓公仔（第 1 名金、第 2 名灰、第 3 名白）。</li>
         <li>當天任一局達 60 分得 1 張抽獎券，每人每天最多 1 張。</li>

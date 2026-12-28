@@ -71,6 +71,7 @@
   .pill img{width:22px; height:20px; object-fit:contain;}
   .lives{color:var(--red); letter-spacing:2px; font-size:16px;}
   .lives .off{color:#D9D3CA;}
+  .lives[hidden]{display:none;}
   .sp{flex:1;}
   .mute{pointer-events:auto; cursor:pointer; width:32px; height:32px; padding:0!important; justify-content:center; color:var(--brown);}
   .mute.off{color:#B5ADA2; text-decoration:line-through;}
@@ -167,7 +168,7 @@
   <span class="pill">分數 <b id="hScore">0</b></span>
   <span class="pill"><img data-sheep="w" alt=""><span id="hW">0</span><img data-sheep="g" alt=""><span id="hG">0</span><img data-sheep="k" alt=""><span id="hK">0</span><img data-asset="yuanbao-gold.svg" alt="元寶"><span id="hY">0</span></span>
   <span class="sp"></span>
-  <span class="pill lives" id="hLives" title="跑掉 3 隻羊就結束"></span>
+  <span class="pill lives" id="hLives" hidden></span>
   <button type="button" class="pill mute" id="mute" aria-label="音效">♪</button>
 </div>
 <div class="tip hide" id="tip">羊貓冒出來就點牠！招財貓不能點</div>
@@ -187,7 +188,7 @@
     <div class="prize" id="prize"></div>
     <div class="board" id="boardStart"><div class="t">今日排行榜</div><div class="none">載入中…</div></div>
     <button type="button" class="btn" id="startBtn">開始數羊</button>
-    <p class="note">抱著元寶的羊貓再多 +3 分！越玩越快，後面會一次冒好幾隻。點到招財貓（胖胖貓、雙手貓）馬上結束；羊貓沒點到讓牠跑掉 3 隻也會結束。</p>
+    <p class="note">抱著元寶的羊貓再多 +3 分！越玩越快，後面會一次冒好幾隻。點到招財貓（胖胖貓、雙手貓）馬上結束；羊貓沒點到、讓牠跑掉一隻也會結束。</p>
   </div>
 </div>
 
@@ -230,7 +231,7 @@
   var PTS = { w:1, g:2, k:5 };                 // 白／灰／金 分數（後端 functions/api/sheep.js 也要一起改）
   var YB = { p:0.15, pts:3 };                  // 白／灰羊貓抱元寶的機率、元寶加幾分（後端也要一起改）
   var RATE = { w:70, g:22, k:3 };              // 羊貓出場比例（金羊貓約 3%，後端會檢查不能太多）
-  var LIVES = 3;                               // 跑掉幾隻羊就結束
+  var LIVES = 1;                               // 跑掉幾隻羊就結束（只有一次機會，不顯示愛心）
   var TICKET = 60;                             // 當天任一局過這個分數 = 1 張抽獎券
   var PRIZE_HTML = '<b>每日排行榜前 3 名</b>：第 1 名金羊貓公仔（約 8 公分，<small>擺飾公仔，非擴香石</small>）、第 2 名灰羊貓、第 3 名白羊貓公仔<br>' +
     '<b>當天任一局 ' + TICKET + ' 分以上</b>：得 1 張抽獎券（每人每天 1 張）<br>' +
