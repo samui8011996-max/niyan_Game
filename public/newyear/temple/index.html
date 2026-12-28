@@ -104,8 +104,7 @@
   .slip .no{font-size:12px; color:var(--grey); text-align:center; letter-spacing:2px;}
   .slip .grade{margin:2px 0 8px; text-align:center; font-size:34px; font-weight:700; letter-spacing:6px; color:var(--red);}
   .gsvg{display:inline-block; height:1em; background:currentColor; -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; vertical-align:middle;}
-  .slip .grade .gsvg{height:64px;}
-  .omk-head .g .gsvg{height:.95em; max-width:100%;}
+  .slip .grade .gsvg{height:52px;}
   .slip .grade small{display:block; margin-top:-2px; font-size:16px; letter-spacing:3px; color:var(--tea);}
   .slip .ln{display:grid; grid-template-columns:auto 1fr; gap:2px 10px; padding:7px 0; border-top:1px dashed #E2D3B8; font-size:14px; line-height:1.65;}
   .slip .ln b{color:var(--brown); white-space:nowrap;}
@@ -128,15 +127,32 @@
     box-shadow:0 18px 40px rgba(0,0,0,.35); animation:omk-in .5s cubic-bezier(.2,1.3,.5,1);
     font-family:"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif; color:#3B2A26;}
   @keyframes omk-in{0%{transform:translateY(40px) scale(.85); opacity:0;}100%{transform:none; opacity:1;}}
-  .omk-frame{display:flex; flex-direction:column; min-height:0; border:2px solid #CF4B45; box-shadow:0 0 0 3px #F8E7E5, 0 0 0 4.5px #CF4B45;}
-  .omk-head{display:grid; grid-template-columns:1fr 1.25fr; border-bottom:2px solid #CF4B45;}
-  .omk-head > div{display:flex; align-items:center; justify-content:center; padding:10px 6px 8px; font-size:clamp(34px, 9vw, 50px); letter-spacing:.18em; line-height:1;}
-  .omk-head .g{border-right:2px solid #CF4B45; color:#B8302A; font-weight:700;}
-  .omk-head .t small{display:block; margin-top:6px; font-size:11px; letter-spacing:.2em; color:#9A6A60;}
-  .omk-head .t{flex-direction:column;}
-  .omk-body{writing-mode:vertical-rl; height:min(48dvh, 400px); overflow:hidden; padding:12px 6px; font-size:15px; line-height:1.75; letter-spacing:.08em;}   /* 高度、字級由 fitOmk() 調到整張一頁放得下，不用滑 */
-  .omk-body .c{padding:0 7px; border-left:1px solid rgba(207,75,69,.55);}
-  .omk-body .c:last-child{border-left:0;}
+  .omk-frame{position:relative; display:flex; flex-direction:column; min-height:0; border:2px solid #CF4B45; box-shadow:0 0 0 3px #F8E7E5, 0 0 0 4.5px #CF4B45;}
+  /* 標籤式裝飾：四角角飾、籤文兩側菱形直線、底部喵神曰雙線框 */
+  .omk-frame .cn{position:absolute; width:22px; height:22px; fill:none; stroke:#C8312B; stroke-width:1.6; z-index:2; pointer-events:none;}
+  .omk-frame .cn.tl{left:5px; top:5px;} .omk-frame .cn.tr{right:5px; top:5px; transform:scaleX(-1);}
+  .omk-frame .cn.bl{left:5px; bottom:5px; transform:scaleY(-1);} .omk-frame .cn.br{right:5px; bottom:5px; transform:scale(-1,-1);}
+  .omk-say{margin:12px 38px 20px; padding:10px 14px; border:1.5px solid #C8312B; outline:1px solid rgba(200,49,43,.55); outline-offset:3px; text-align:center;}
+  .omk-say span{color:#3B2A26; font-size:14px; letter-spacing:.12em; line-height:1.5;}
+  .omk-say span b{color:#B8302A; font-weight:700; margin-right:.5em;}
+  /* 標題列只放籤等（描好的字，含英文那行），下面一行小字籤號 */
+  /* 標題列：金運招財貓，硬幣上寫籤等；兩側散幾個貓掌 */
+  .omk-head{position:relative; display:flex; flex-direction:column; align-items:center; padding:10px 6px 8px; border-bottom:2px solid #CF4B45; line-height:1; overflow:hidden;}
+  .omk-head .g{position:relative; z-index:1; display:flex; justify-content:center;}
+  .omk-head .g img{height:clamp(120px, 30vw, 150px); width:auto; display:block; opacity:.92; animation:omk-stamp .55s cubic-bezier(.3,.7,.4,1) .35s both;}   /* 印章感：墨色略透；視窗打開時「蓋章」落下 */
+  .omk-head .g.go::after{content:""; z-index:-1; position:absolute; left:50%; top:52%; width:70%; aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%) scale(.4); background:radial-gradient(circle, rgba(200,49,43,.28), rgba(200,49,43,0) 68%); opacity:0; pointer-events:none; animation:omk-ink .6s ease-out .62s both;}
+  @keyframes omk-stamp{0%{transform:translateY(-34px) scale(1.9) rotate(-10deg); opacity:0;} 60%{transform:scale(.9) rotate(1deg); opacity:.95;} 78%{transform:scale(1.04) rotate(0);} 100%{transform:none; opacity:.92;}}
+  @keyframes omk-ink{0%{opacity:.9; transform:translate(-50%,-50%) scale(.5);} 100%{opacity:0; transform:translate(-50%,-50%) scale(1.35);}}
+  @media (prefers-reduced-motion: reduce){ .omk-head .g img, .omk-head .g.go::after{animation:none;} }
+  .omk-head .paw{position:absolute; width:var(--s,22px); height:auto; fill:#D9796F; opacity:.55; transform:rotate(var(--r,0deg));}   /* 貓掌：設計檔/_素材庫/貓掌與裝飾/貓掌.svg */
+  .omk-head small{display:none;}   /* 籤號小字不顯示（元素留著，程式還會寫入） */
+  .omk-body{display:flex; flex-direction:row-reverse; justify-content:space-evenly; align-items:stretch; height:min(48dvh, 400px); overflow:hidden; padding:14px 8px 8px; font-size:15px; line-height:1.75; letter-spacing:.08em;}   /* 高度、字級由 fitOmk() 調到整張一頁放得下，不用滑；五行平均撐滿寬度 */
+  .omk-body .c{flex:none; writing-mode:vertical-rl; padding:0 6px;}
+  .omk-body .sep{flex:none; width:1px; background:rgba(207,75,69,.45);}
+  .omk-body .bar{flex:none; position:relative; width:9px; margin:6px 0;}
+  .omk-body .bar{background:linear-gradient(#C8312B,#C8312B) 4px 6px/1px calc(100% - 12px) no-repeat;}
+  .omk-body .bar::before,.omk-body .bar::after{content:""; position:absolute; left:1px; width:7px; height:7px; background:#C8312B; transform:rotate(45deg);}
+  .omk-body .bar::before{top:0;} .omk-body .bar::after{bottom:0;}
   .omk-body .c b{color:#B8302A; margin-bottom:.4em; display:inline-block;}
   .omk-body .c i{font-style:normal; color:#C8903A; font-size:12px; margin:0 0 .4em; display:inline-block; letter-spacing:0;}
   .omk-body .c.no{font-size:12px; color:#9A6A60;}
@@ -332,9 +348,10 @@
 </div>
 <div class="omk" id="omk" hidden>
   <div class="omk-paper" role="dialog" aria-modal="true" aria-label="新年籤">
-    <div class="omk-frame">
-      <div class="omk-head"><div class="g" id="omkG">大吉</div><div class="t">運勢<small id="omkNo">喵神廟　2027 新年籤</small></div></div>
+    <div class="omk-frame"><svg class="cn tl" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 20V2h18M6 16V6h10"/><circle cx="2" cy="2" r="1.6" fill="#C8312B" stroke="none"/></svg><svg class="cn tr" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 20V2h18M6 16V6h10"/><circle cx="2" cy="2" r="1.6" fill="#C8312B" stroke="none"/></svg><svg class="cn bl" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 20V2h18M6 16V6h10"/><circle cx="2" cy="2" r="1.6" fill="#C8312B" stroke="none"/></svg><svg class="cn br" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 20V2h18M6 16V6h10"/><circle cx="2" cy="2" r="1.6" fill="#C8312B" stroke="none"/></svg>
+      <div class="omk-head"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="pawI"><path d="M37.03,42.08c-3.44-2.06-6.84-1.41-10.24.48-1.46.81-3,1.6-4.61,1.99-7,1.72-12.33-3.35-11.06-10.41,1.41-7.87,9.52-15.09,18.22-16.24,8.43-1.11,17.24,3.74,20.55,11.42.65,1.51,1.19,3.18,1.29,4.8.47,7.77-3.24,10.78-10.83,8.94-1.09-.26-2.15-.64-3.34-.99Z"/><path d="M58.93,13.12c3.87,1.17,6.15,6.22,4.69,10.39-1.09,3.1-4.39,4.8-7.21,3.72-3.57-1.37-6.08-6.9-4.83-10.65.99-2.95,4.12-4.43,7.34-3.46Z"/><path d="M4.57,26.55C1.54,25.88-.58,21.57.14,17.57c.75-4.15,4.05-6.85,7.58-6.19,3.44.64,5.46,4.55,4.5,8.69-.9,3.9-4.72,7.14-7.65,6.49Z"/><path d="M42.21.48c3.99,1.09,6.36,5.79,5.18,10.35-.78,3.02-2.63,4.92-5.93,4.39-3.88-.63-6.87-6.81-5.58-11.19.94-3.21,3.13-4.29,6.33-3.55Z"/><path d="M28.13,9.31c-.98,3.57-4.75,6.07-7.52,4.98-2.56-1.01-4.4-5.51-3.55-8.68C17.93,2.38,21.77-.47,24.55.06c2.99.57,4.73,5.06,3.58,9.25Z"/></g></defs></svg><svg class="paw" viewBox="0 0 64.07 44.89" style="left:7%;bottom:30%;--s:34px;--r:-18deg"><use href="#pawI"/></svg><svg class="paw" viewBox="0 0 64.07 44.89" style="left:17%;bottom:12%;--s:26px;--r:8deg"><use href="#pawI"/></svg><div class="g" id="omkG"></div><small id="omkNo">喵神廟　2027 新年籤</small></div>
       <div class="omk-body" id="omkBody"></div>
+      <div class="omk-say"><span id="omkSay"></span></div>
     </div>
     <div class="omk-foot">
       <button type="button" class="btn" id="omkTake">收下這支籤</button>
@@ -406,7 +423,7 @@
   /* ---------- 籤詩 ---------- */
   function slipHtml(c, no){
     return '<div class="no">喵神廟　' + (no ? '第 ' + no + ' 號籤' : '2027 新年籤') + '</div>' +
-      '<div class="grade">' + NY.gradeHTML(c.gradeName) + '<small>' + NY.stars(c.grade) + '</small></div>' +
+      '<div class="grade">' + NY.gradeHTML(c.gradeName, true) + '<small>' + NY.stars(c.grade) + '</small></div>' +
       c.lines.map(function(l){ return '<div class="ln"><b>' + esc(l.name) + '<i>' + NY.stars(l.stars) + '</i></b><span>' + esc(l.text) + '</span></div>'; }).join('') +
       '<div class="yj"><div class="y"><b>宜</b>' + c.yi.map(esc).join('<br>') + '</div><div class="j"><b>忌</b>' + c.ji.map(esc).join('<br>') + '</div></div>' +
       '<div class="say"><b>喵神曰</b>　' + esc(c.say) + '</div>';
@@ -416,13 +433,13 @@
   var omkCard = null, omkNo = null;
   function openOmk(c, no, mode){
     omkCard = c; omkNo = no;
-    $('#omkG').innerHTML = NY.gradeHTML(c.gradeName, true);
+    var og = $('#omkG'); og.innerHTML = NY.gradeCatHTML(c.gradeName); og.classList.remove('go'); void og.offsetWidth; og.classList.add('go');   // 每次打開都重播蓋章＋墨暈
     $('#omkNo').textContent = '喵神廟　' + (no ? '第 ' + no + ' 號籤' : '2027 新年籤');
     $('#omkBody').innerHTML =
-      c.lines.map(function(l){ return '<div class="c"><b>' + esc(l.name) + '</b><i>' + NY.stars(l.stars) + '</i>' + esc(l.text) + '</div>'; }).join('') +
-      '<div class="c"><b class="y">宜</b>　' + c.yi.map(esc).join('、') + '</div>' +
-      '<div class="c"><b>忌</b>　' + c.ji.map(esc).join('、') + '</div>' +
-      '<div class="c"><b>喵神曰</b>　' + esc(c.say) + '</div>';
+      '<i class="bar"></i>' + c.lines.map(function(l){ return '<div class="c"><b>' + esc(l.name) + '</b><i>' + NY.stars(l.stars) + '</i>' + esc(l.text) + '</div><i class="sep"></i>'; }).join('') +
+      '<div class="c"><b class="y">宜</b>　' + c.yi.map(esc).join('、') + '</div><i class="sep"></i>' +
+      '<div class="c"><b>忌</b>　' + c.ji.map(esc).join('、') + '</div><i class="bar"></i>';
+    $('#omkSay').innerHTML = '<b>喵神曰</b>' + esc(c.say);
     $('#omkTake').hidden = $('#omkAgain').hidden = mode !== 'new';
     $('#omkClose').hidden = mode === 'new';
     var o = $('#omk'); o.hidden = false;

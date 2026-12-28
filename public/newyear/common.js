@@ -160,6 +160,11 @@
   // [檔名, 寬, 含英文的高, 只有中文的高]（= 各 SVG 的 viewBox）
   var GRADE_SVG = { '小吉': ['xiaoji', 346, 227, 176], '吉': ['ji', 163, 228, 177], '中吉': ['zhongji', 338, 226, 178],
     '大吉': ['daji', 338, 227, 176], '超吉': ['chaoji', 355, 227, 177] };
+  /* 金運招財貓，硬幣上寫籤等（grade-cat-*.svg） */
+  NY.gradeCatHTML = function (name) {
+    var g = GRADE_SVG[name]; if (!g) return String(name || '');
+    return '<img src="' + ASSET + 'grade-cat-' + g[0] + '.svg" alt="' + name + '">';
+  };
   NY.gradeHTML = function (name, zh) {
     var g = GRADE_SVG[name]; if (!g) return String(name || '');
     var url = ASSET + 'grade-' + g[0] + (zh ? '-zh' : '') + '.svg', h = zh ? g[3] : g[2];
