@@ -41,8 +41,7 @@
   .map .paper{position:absolute; z-index:1;}
   .map .lanterns{filter:url(#speck);}  /* 燈籠也要雜點 */
   /* 山腳櫻花樹：一叢一叢，有疏有密 */
-  .sakura{position:absolute; z-index:1; width:calc(var(--sw,min(8vw,36px)) * var(--f,1)); transform:translate(-50%,-100%); pointer-events:none;
-    filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff);}
+  .sakura{position:absolute; z-index:1; width:calc(var(--sw,min(8vw,36px)) * var(--f,1)); transform:translate(-50%,-100%); pointer-events:none;}   /* 櫻花不加白邊 */
   .stage{position:absolute; inset:0;}
   @media (min-aspect-ratio:1/1){
     /* 電腦版：畫布固定 1280×760，用 --k 等比例放大到蓋滿畫面（比例不同時裁掉一點邊） */
