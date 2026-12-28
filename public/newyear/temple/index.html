@@ -106,9 +106,7 @@
   body.bare .pbody{overflow:visible; padding:0;}
   body.bare .tube{width:110px; height:180px; margin:0 auto 6px; cursor:pointer; filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);}
   body.bare #shakeBtn{min-width:180px;}
-  body.bare .mine{display:inline-block; margin:10px 0 0; background:rgba(255,248,238,.92);}
-  body.bare .mine[hidden]{display:none;}
-  body.bare .shake-note{display:inline-block; margin:8px 0 0; padding:4px 12px; border-radius:999px; background:rgba(255,248,238,.9); font-size:12px;}
+  body.bare .mine, body.bare .shake-note{display:none !important;}   /* 搖籤畫面只留籤筒和按鈕：不顯示「你目前的籤」和 95 折提示(新籤直接蓋掉舊籤) */
   .shake-note{display:none;}
   .step{display:none;} .step.on{display:block; animation:fade .3s ease;}
 
