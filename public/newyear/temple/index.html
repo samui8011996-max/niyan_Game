@@ -19,11 +19,30 @@
   .cloud svg{display:block; width:100%; height:auto;}
   @keyframes drift{from{transform:translateX(-8px);}to{transform:translateX(8px);}}
   #cl1{left:-2%; top:7%; --w:min(30vw,220px);} #cl2{left:72%; top:4%; --w:min(26vw,190px); animation-delay:-6s;}
+  :root{--petal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 19.2C6.2 16.4 3.6 12 4.2 7 4.6 3.8 6.6 1.6 8.6 1.4L10 4.4 11.4 1.4C13.4 1.6 15.4 3.8 15.8 7 16.4 12 13.8 16.4 10 19.2Z' fill='%23FBDCE4' stroke='%23F4BFCD' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M10 16.5V8' stroke='%23F7CBD7' stroke-width='.6' stroke-linecap='round'/%3E%3C/svg%3E");}
+  /* 抽籤時天色變傍晚→夜晚(藍紫天＋粉紅地平線)：兩層蓋在場景上，一層色彩相乘壓暗、一層一般疊色推色相；石燈、喵神浮在夜色上面 */
+  .nt{position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity 1s ease;}
+  .nt-m{mix-blend-mode:multiply;}
+  .stage .nt{z-index:2;}
+  .stage .nt-m,.stage .nt-c{background:linear-gradient(180deg,#3D63B8 0px,#5F78CC 180px,#9C7CC8 360px,#E77A9E 500px,#FF6E84 560px,#A15FAE 600px,#6C4BA2 1000px,#3E2F7C 2600px);}
+  .stars{z-index:2;} .stars i{position:absolute; width:5px; height:5px; border-radius:50%; background:#FFF6D8; box-shadow:0 0 8px #FFF6D8; animation:twinkle 1.8s ease-in-out infinite alternate;}
+  @keyframes twinkle{from{opacity:.35;} to{opacity:1;}}
+  body.dusk .nt-m{opacity:.55;} body.dusk .nt-c{opacity:.15;}
+  body.night .nt-m{opacity:1;} body.night .nt-c{opacity:.38;} body.night .stars{opacity:1;}
+  body.dusk .stage .lamp, body.dusk #tcat{z-index:3;}
+  body.night .lanterns{filter:brightness(1.15) drop-shadow(0 0 5px #FFC46B) drop-shadow(0 0 14px rgba(255,140,60,.85)); transition:filter .8s;}
+  .lanterns{transition:filter .8s;}
+  /* 櫻吹雪：搖籤筒時一陣花瓣從左邊吹過整個畫面 */
+  .gust{position:fixed; left:-6vw; top:var(--y); z-index:41; pointer-events:none; opacity:0; animation:gust var(--d) cubic-bezier(.35,.1,.65,1) var(--dl) forwards;}
+  .gust i{display:block; width:var(--s); height:var(--s); background:var(--petal) center/contain no-repeat; animation:gspin var(--r) linear infinite;}
+  @keyframes gust{0%{transform:translate(0,0); opacity:0;} 8%{opacity:1;} 85%{opacity:1;} 100%{transform:translate(116vw,var(--dy)); opacity:0;}}
+  @keyframes gspin{to{transform:rotate(360deg) rotateY(180deg);}}
+  @media (prefers-reduced-motion:reduce){ .gust{display:none;} }
   /* 飄櫻花：花瓣從上面飄下來，左右搖、邊轉；不擋點擊，籤紙彈窗（z 50）蓋在花瓣上面 */
   .petals{position:fixed; inset:0; z-index:40; pointer-events:none; overflow:hidden;}
   .petal{position:absolute; top:-6vh; left:var(--x); animation:pfall var(--d) linear var(--dl) infinite;}
   .petal i{display:block; width:var(--s); height:var(--s); animation:psway calc(var(--d) / 3) ease-in-out var(--dl) infinite alternate;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 19.2C6.2 16.4 3.6 12 4.2 7 4.6 3.8 6.6 1.6 8.6 1.4L10 4.4 11.4 1.4C13.4 1.6 15.4 3.8 15.8 7 16.4 12 13.8 16.4 10 19.2Z' fill='%23FBDCE4' stroke='%23F4BFCD' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M10 16.5V8' stroke='%23F7CBD7' stroke-width='.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;}
+    background:var(--petal) center/contain no-repeat;}
   @keyframes pfall{0%{transform:translateY(0);} 100%{transform:translateY(112vh);}}
   @keyframes psway{0%{transform:translateX(-26px) rotate(-30deg) rotateY(0);} 100%{transform:translateX(26px) rotate(160deg) rotateY(60deg);}}
   @media (prefers-reduced-motion:reduce){ .petals{display:none;} }
@@ -56,8 +75,8 @@
   /* 石燈:喵神亮(#tcat.lit)的時候燈也一起亮 */
   .halo{opacity:0; transition:opacity .35s;}
   .lampbox{transition:fill .35s;}
-  body:has(#tcat.lit) .halo{opacity:1; animation:lampflick 1.2s ease-in-out infinite;}
-  body:has(#tcat.lit) .lampbox{fill:#FFF0A8;}
+  body.dusk .halo, body:has(#tcat.lit) .halo{opacity:1; animation:lampflick 1.2s ease-in-out infinite;}
+  body.dusk .lampbox, body:has(#tcat.lit) .lampbox{fill:#FFF0A8;}
   @keyframes lampflick{0%,100%{opacity:.75;} 50%{opacity:1;}}
   #tcat.lit{animation:catglow 1.2s ease-in-out infinite, catfloat 1.6s ease-in-out infinite;}
   @keyframes catfloat{0%,100%{transform:translate(-50%,-100%);} 50%{transform:translate(-50%,calc(-100% - 34px));}}
@@ -203,6 +222,7 @@
     <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tx2"/></feMerge>
   </filter></svg>
   <!-- 場景：同「圖串\神社明信片_新年村」（1800×1260 的明信片構圖，參道往下延伸），JS 依螢幕縮放 -->
+  <div class="nt nt-m" id="ntSideM"></div><div class="nt nt-c" id="ntSideC"></div>
   <div class="stage" id="stage">
 <img data-a="mountain.svg" style="position:absolute;left:-60px;top:262px;width:1920px;height:310px"><div style="position:absolute;left:70px;top:60px;width:185px;opacity:1"><svg viewBox="0 0 565 177"><path fill="#fff" d="M557.0 172.8 C562.9 166.5 564.5 161.6 564.5 150.4 C564.5 140.7 564.4 140.0 560.6 132.7 C557.2 125.9 544.9 111.3 541.5 109.9 C541.0 109.7 537.4 107.4 533.5 104.9 C518.3 95.1 502.3 90.1 482.0 89.2 C468.6 88.5 468.6 88.5 467.9 85.5 C465.6 75.0 450.3 54.0 440.0 47.0 C438.8 46.2 437.2 45.0 436.6 44.5 C433.6 41.7 421.8 34.4 414.6 30.8 C395.2 21.0 358.3 17.2 338.7 22.8 C329.1 25.5 318.7 30.8 310.3 37.2 C304.0 41.9 304.0 41.9 302.3 39.4 C299.5 35.4 292.9 28.8 288.0 24.9 C283.4 21.2 266.5 11.0 265.2 11.0 C264.8 11.0 262.7 10.1 260.5 9.0 C258.3 7.9 255.9 7.0 255.0 7.0 C254.1 7.0 253.0 6.6 252.4 6.1 C251.1 4.8 240.1 2.2 228.8 0.5 C207.2 -2.8 184.2 -0.6 163.8 6.5 C158.2 8.5 135.1 20.1 130.6 23.2 C121.5 29.5 100.2 54.6 95.8 64.3 C94.2 67.8 92.9 69.2 91.1 69.6 C83.7 71.1 63.7 76.5 58.5 78.3 C42.1 84.0 23.8 99.3 12.9 116.5 C8.0 124.2 7.3 125.6 3.6 134.7 C0.1 143.6 0.0 144.5 0.0 156.5 C0.0 166.1 0.4 169.7 1.7 172.5 C3.4 176.0 3.4 176.0 278.6 176.0 C553.9 176.0 553.9 176.0 557.0 172.8Z"/></svg></div><div style="position:absolute;left:330px;top:170px;width:120px;opacity:0.55"><svg viewBox="0 0 565 177"><path fill="#fff" d="M557.0 172.8 C562.9 166.5 564.5 161.6 564.5 150.4 C564.5 140.7 564.4 140.0 560.6 132.7 C557.2 125.9 544.9 111.3 541.5 109.9 C541.0 109.7 537.4 107.4 533.5 104.9 C518.3 95.1 502.3 90.1 482.0 89.2 C468.6 88.5 468.6 88.5 467.9 85.5 C465.6 75.0 450.3 54.0 440.0 47.0 C438.8 46.2 437.2 45.0 436.6 44.5 C433.6 41.7 421.8 34.4 414.6 30.8 C395.2 21.0 358.3 17.2 338.7 22.8 C329.1 25.5 318.7 30.8 310.3 37.2 C304.0 41.9 304.0 41.9 302.3 39.4 C299.5 35.4 292.9 28.8 288.0 24.9 C283.4 21.2 266.5 11.0 265.2 11.0 C264.8 11.0 262.7 10.1 260.5 9.0 C258.3 7.9 255.9 7.0 255.0 7.0 C254.1 7.0 253.0 6.6 252.4 6.1 C251.1 4.8 240.1 2.2 228.8 0.5 C207.2 -2.8 184.2 -0.6 163.8 6.5 C158.2 8.5 135.1 20.1 130.6 23.2 C121.5 29.5 100.2 54.6 95.8 64.3 C94.2 67.8 92.9 69.2 91.1 69.6 C83.7 71.1 63.7 76.5 58.5 78.3 C42.1 84.0 23.8 99.3 12.9 116.5 C8.0 124.2 7.3 125.6 3.6 134.7 C0.1 143.6 0.0 144.5 0.0 156.5 C0.0 166.1 0.4 169.7 1.7 172.5 C3.4 176.0 3.4 176.0 278.6 176.0 C553.9 176.0 553.9 176.0 557.0 172.8Z"/></svg></div><div style="position:absolute;left:560px;top:55px;width:140px;opacity:0.8"><svg viewBox="0 0 565 177"><path fill="#fff" d="M557.0 172.8 C562.9 166.5 564.5 161.6 564.5 150.4 C564.5 140.7 564.4 140.0 560.6 132.7 C557.2 125.9 544.9 111.3 541.5 109.9 C541.0 109.7 537.4 107.4 533.5 104.9 C518.3 95.1 502.3 90.1 482.0 89.2 C468.6 88.5 468.6 88.5 467.9 85.5 C465.6 75.0 450.3 54.0 440.0 47.0 C438.8 46.2 437.2 45.0 436.6 44.5 C433.6 41.7 421.8 34.4 414.6 30.8 C395.2 21.0 358.3 17.2 338.7 22.8 C329.1 25.5 318.7 30.8 310.3 37.2 C304.0 41.9 304.0 41.9 302.3 39.4 C299.5 35.4 292.9 28.8 288.0 24.9 C283.4 21.2 266.5 11.0 265.2 11.0 C264.8 11.0 262.7 10.1 260.5 9.0 C258.3 7.9 255.9 7.0 255.0 7.0 C254.1 7.0 253.0 6.6 252.4 6.1 C251.1 4.8 240.1 2.2 228.8 0.5 C207.2 -2.8 184.2 -0.6 163.8 6.5 C158.2 8.5 135.1 20.1 130.6 23.2 C121.5 29.5 100.2 54.6 95.8 64.3 C94.2 67.8 92.9 69.2 91.1 69.6 C83.7 71.1 63.7 76.5 58.5 78.3 C42.1 84.0 23.8 99.3 12.9 116.5 C8.0 124.2 7.3 125.6 3.6 134.7 C0.1 143.6 0.0 144.5 0.0 156.5 C0.0 166.1 0.4 169.7 1.7 172.5 C3.4 176.0 3.4 176.0 278.6 176.0 C553.9 176.0 553.9 176.0 557.0 172.8Z"/></svg></div><div style="position:absolute;left:1250px;top:140px;width:130px;opacity:0.6"><svg viewBox="0 0 565 177"><path fill="#fff" d="M557.0 172.8 C562.9 166.5 564.5 161.6 564.5 150.4 C564.5 140.7 564.4 140.0 560.6 132.7 C557.2 125.9 544.9 111.3 541.5 109.9 C541.0 109.7 537.4 107.4 533.5 104.9 C518.3 95.1 502.3 90.1 482.0 89.2 C468.6 88.5 468.6 88.5 467.9 85.5 C465.6 75.0 450.3 54.0 440.0 47.0 C438.8 46.2 437.2 45.0 436.6 44.5 C433.6 41.7 421.8 34.4 414.6 30.8 C395.2 21.0 358.3 17.2 338.7 22.8 C329.1 25.5 318.7 30.8 310.3 37.2 C304.0 41.9 304.0 41.9 302.3 39.4 C299.5 35.4 292.9 28.8 288.0 24.9 C283.4 21.2 266.5 11.0 265.2 11.0 C264.8 11.0 262.7 10.1 260.5 9.0 C258.3 7.9 255.9 7.0 255.0 7.0 C254.1 7.0 253.0 6.6 252.4 6.1 C251.1 4.8 240.1 2.2 228.8 0.5 C207.2 -2.8 184.2 -0.6 163.8 6.5 C158.2 8.5 135.1 20.1 130.6 23.2 C121.5 29.5 100.2 54.6 95.8 64.3 C94.2 67.8 92.9 69.2 91.1 69.6 C83.7 71.1 63.7 76.5 58.5 78.3 C42.1 84.0 23.8 99.3 12.9 116.5 C8.0 124.2 7.3 125.6 3.6 134.7 C0.1 143.6 0.0 144.5 0.0 156.5 C0.0 166.1 0.4 169.7 1.7 172.5 C3.4 176.0 3.4 176.0 278.6 176.0 C553.9 176.0 553.9 176.0 557.0 172.8Z"/></svg></div><div style="position:absolute;left:1410px;top:50px;width:190px;opacity:1"><svg viewBox="0 0 565 177"><path fill="#fff" d="M557.0 172.8 C562.9 166.5 564.5 161.6 564.5 150.4 C564.5 140.7 564.4 140.0 560.6 132.7 C557.2 125.9 544.9 111.3 541.5 109.9 C541.0 109.7 537.4 107.4 533.5 104.9 C518.3 95.1 502.3 90.1 482.0 89.2 C468.6 88.5 468.6 88.5 467.9 85.5 C465.6 75.0 450.3 54.0 440.0 47.0 C438.8 46.2 437.2 45.0 436.6 44.5 C433.6 41.7 421.8 34.4 414.6 30.8 C395.2 21.0 358.3 17.2 338.7 22.8 C329.1 25.5 318.7 30.8 310.3 37.2 C304.0 41.9 304.0 41.9 302.3 39.4 C299.5 35.4 292.9 28.8 288.0 24.9 C283.4 21.2 266.5 11.0 265.2 11.0 C264.8 11.0 262.7 10.1 260.5 9.0 C258.3 7.9 255.9 7.0 255.0 7.0 C254.1 7.0 253.0 6.6 252.4 6.1 C251.1 4.8 240.1 2.2 228.8 0.5 C207.2 -2.8 184.2 -0.6 163.8 6.5 C158.2 8.5 135.1 20.1 130.6 23.2 C121.5 29.5 100.2 54.6 95.8 64.3 C94.2 67.8 92.9 69.2 91.1 69.6 C83.7 71.1 63.7 76.5 58.5 78.3 C42.1 84.0 23.8 99.3 12.9 116.5 C8.0 124.2 7.3 125.6 3.6 134.7 C0.1 143.6 0.0 144.5 0.0 156.5 C0.0 166.1 0.4 169.7 1.7 172.5 C3.4 176.0 3.4 176.0 278.6 176.0 C553.9 176.0 553.9 176.0 557.0 172.8Z"/></svg></div><div style="position:absolute;left:1640px;top:170px;width:115px;opacity:0.5"><svg viewBox="0 0 565 177"><path fill="#fff" d="M557.0 172.8 C562.9 166.5 564.5 161.6 564.5 150.4 C564.5 140.7 564.4 140.0 560.6 132.7 C557.2 125.9 544.9 111.3 541.5 109.9 C541.0 109.7 537.4 107.4 533.5 104.9 C518.3 95.1 502.3 90.1 482.0 89.2 C468.6 88.5 468.6 88.5 467.9 85.5 C465.6 75.0 450.3 54.0 440.0 47.0 C438.8 46.2 437.2 45.0 436.6 44.5 C433.6 41.7 421.8 34.4 414.6 30.8 C395.2 21.0 358.3 17.2 338.7 22.8 C329.1 25.5 318.7 30.8 310.3 37.2 C304.0 41.9 304.0 41.9 302.3 39.4 C299.5 35.4 292.9 28.8 288.0 24.9 C283.4 21.2 266.5 11.0 265.2 11.0 C264.8 11.0 262.7 10.1 260.5 9.0 C258.3 7.9 255.9 7.0 255.0 7.0 C254.1 7.0 253.0 6.6 252.4 6.1 C251.1 4.8 240.1 2.2 228.8 0.5 C207.2 -2.8 184.2 -0.6 163.8 6.5 C158.2 8.5 135.1 20.1 130.6 23.2 C121.5 29.5 100.2 54.6 95.8 64.3 C94.2 67.8 92.9 69.2 91.1 69.6 C83.7 71.1 63.7 76.5 58.5 78.3 C42.1 84.0 23.8 99.3 12.9 116.5 C8.0 124.2 7.3 125.6 3.6 134.7 C0.1 143.6 0.0 144.5 0.0 156.5 C0.0 166.1 0.4 169.7 1.7 172.5 C3.4 176.0 3.4 176.0 278.6 176.0 C553.9 176.0 553.9 176.0 557.0 172.8Z"/></svg></div><img class="sk" data-a="mtree-sakura.webp" style="left:-5px;top:588.0px;width:182px;"><img class="sk" data-a="mtree-sakura.webp" style="left:59px;top:580.2px;width:195px;"><img class="sk" data-a="mtree-sakura.webp" style="left:131px;top:589.1px;width:223px;"><img class="sk" data-a="mtree-sakura.webp" style="left:214px;top:587.0px;width:208px;"><img class="sk" data-a="mtree-sakura.webp" style="left:286px;top:575.0px;width:173px;"><img class="sk" data-a="mtree-sakura.webp" style="left:352px;top:571.7px;width:135px;"><img class="sk" data-a="mtree-sakura.webp" style="left:434px;top:569.7px;width:110px;"><img class="sk" data-a="mtree-sakura.webp" style="left:490px;top:592.2px;width:123px;"><img class="sk" data-a="mtree-sakura.webp" style="left:565px;top:569.2px;width:130px;"><img class="sk" data-a="mtree-sakura.webp" style="left:657px;top:583.5px;width:119px;"><img class="sk" data-a="mtree-sakura.webp" style="left:724px;top:575.5px;width:92px;"><img class="sk" data-a="mtree-sakura.webp" style="left:779px;top:581.3px;width:88px;"><img class="sk" data-a="mtree-sakura.webp" style="left:869px;top:566.9px;width:116px;"><img class="sk" data-a="mtree-sakura.webp" style="left:939px;top:571.3px;width:115px;"><img class="sk" data-a="mtree-sakura.webp" style="left:1017px;top:585.2px;width:104px;"><img class="sk" data-a="mtree-sakura.webp" style="left:1082px;top:572.8px;width:130px;"><img class="sk" data-a="mtree-sakura.webp" style="left:1159px;top:588.2px;width:93px;"><img class="sk" data-a="mtree-sakura.webp" style="left:1213px;top:578.3px;width:128px;"><img class="sk" data-a="mtree-sakura.webp" style="left:1286px;top:593.2px;width:124px;"><img class="sk" data-a="mtree-sakura.webp" style="left:1373px;top:586.9px;width:183px;"><img class="sk" data-a="mtree-sakura.webp" style="left:1451px;top:593.9px;width:159px;"><img class="sk" data-a="mtree-sakura.webp" style="left:1515px;top:597.3px;width:206px;"><img class="sk" data-a="mtree-sakura.webp" style="left:1594px;top:576.4px;width:184px;"><img class="sk" data-a="mtree-sakura.webp" style="left:1661px;top:605.3px;width:264px;"><img class="sk" data-a="mtree-sakura.webp" style="left:1732px;top:593.3px;width:224px;"><img class="sk" data-a="mtree-sakura.webp" style="left:1794px;top:583.6px;width:198px;"><svg class="tufts" width="1800" height="2600"><g stroke="#93A443" stroke-width="3" fill="none" stroke-linecap="round"><path d="M24 634 l-4 -8 M30 633 v-11 M36 634 l4 -8 M212 631 l-4 -8 M218 630 v-11 M224 631 l4 -8 M376 644 l-4 -8 M382 643 v-11 M388 644 l4 -8 M519 650 l-4 -8 M525 649 v-11 M531 650 l4 -8 M1202 637 l-4 -8 M1208 636 v-11 M1214 637 l4 -8 M1401 669 l-4 -8 M1407 668 v-11 M1413 669 l4 -8 M1568 645 l-4 -8 M1574 644 v-11 M1580 645 l4 -8 M1760 630 l-4 -8 M1766 629 v-11 M1772 630 l4 -8 M139 770 l-4 -8 M145 769 v-11 M151 770 l4 -8 M269 763 l-4 -8 M275 762 v-11 M281 763 l4 -8 M448 793 l-4 -8 M454 792 v-11 M460 793 l4 -8 M611 783 l-4 -8 M617 782 v-11 M623 783 l4 -8 M1319 776 l-4 -8 M1325 775 v-11 M1331 776 l4 -8 M1468 783 l-4 -8 M1474 782 v-11 M1480 783 l4 -8 M1646 771 l-4 -8 M1652 770 v-11 M1658 771 l4 -8 M50 918 l-4 -8 M56 917 v-11 M62 918 l4 -8 M189 913 l-4 -8 M195 912 v-11 M201 913 l4 -8 M375 926 l-4 -8 M381 925 v-11 M387 926 l4 -8 M556 900 l-4 -8 M562 899 v-11 M568 900 l4 -8 M1408 913 l-4 -8 M1414 912 v-11 M1420 913 l4 -8 M1585 901 l-4 -8 M1591 900 v-11 M1597 901 l4 -8 M1744 914 l-4 -8 M1750 913 v-11 M1756 914 l4 -8 M123 1038 l-4 -8 M129 1037 v-11 M135 1038 l4 -8 M308 1059 l-4 -8 M314 1058 v-11 M320 1059 l4 -8 M457 1047 l-4 -8 M463 1046 v-11 M469 1047 l4 -8 M1282 1038 l-4 -8 M1288 1037 v-11 M1294 1038 l4 -8 M1460 1023 l-4 -8 M1466 1022 v-11 M1472 1023 l4 -8 M1624 1051 l-4 -8 M1630 1050 v-11 M1636 1051 l4 -8 M13 1158 l-4 -8 M19 1157 v-11 M25 1158 l4 -8 M197 1186 l-4 -8 M203 1185 v-11 M209 1186 l4 -8 M350 1167 l-4 -8 M356 1166 v-11 M362 1167 l4 -8 M1375 1158 l-4 -8 M1381 1157 v-11 M1387 1158 l4 -8 M1549 1169 l-4 -8 M1555 1168 v-11 M1561 1169 l4 -8 M1738 1159 l-4 -8 M1744 1158 v-11 M1750 1159 l4 -8 M91 1296 l-4 -8 M97 1295 v-11 M103 1296 l4 -8 M281 1302 l-4 -8 M287 1301 v-11 M293 1302 l4 -8 M1456 1305 l-4 -8 M1462 1304 v-11 M1468 1305 l4 -8 M1624 1280 l-4 -8 M1630 1279 v-11 M1636 1280 l4 -8 M17 1415 l-4 -8 M23 1414 v-11 M29 1415 l4 -8 M195 1410 l-4 -8 M201 1409 v-11 M207 1410 l4 -8 M346 1414 l-4 -8 M352 1413 v-11 M358 1414 l4 -8 M1562 1429 l-4 -8 M1568 1428 v-11 M1574 1429 l4 -8 M1710 1412 l-4 -8 M1716 1411 v-11 M1722 1412 l4 -8 M110 1549 l-4 -8 M116 1548 v-11 M122 1549 l4 -8 M307 1545 l-4 -8 M313 1544 v-11 M319 1545 l4 -8 M1650 1572 l-4 -8 M1656 1571 v-11 M1662 1572 l4 -8 M24 1677 l-4 -8 M30 1676 v-11 M36 1677 l4 -8 M221 1711 l-4 -8 M227 1710 v-11 M233 1711 l4 -8 M1588 1711 l-4 -8 M1594 1710 v-11 M1600 1711 l4 -8 M1759 1684 l-4 -8 M1765 1683 v-11 M1771 1684 l4 -8 M103 1807 l-4 -8 M109 1806 v-11 M115 1807 l4 -8 M1639 1833 l-4 -8 M1645 1832 v-11 M1651 1833 l4 -8 M60 1945 l-4 -8 M66 1944 v-11 M72 1945 l4 -8 M1735 1969 l-4 -8 M1741 1968 v-11 M1747 1969 l4 -8 M35 2188 l-4 -8 M41 2187 v-11 M47 2188 l4 -8" stroke="#93A443" stroke-width="3.4" fill="none" stroke-linecap="round"/></g></svg><svg class="o road" width="1800" height="2600"><clipPath id="roadc"><path d="M762 575 L1038 575 L1877 2600 L-77 2600 Z"/></clipPath><path d="M762 575 L1038 575 L1877 2600 L-77 2600 Z" fill="#FDEBD5"/><g clip-path="url(#roadc)" stroke="#E6C493" stroke-width="5.5" fill="none" stroke-linecap="round"><path d="M0 665 H1800"/><path d="M0 730 H1800"/><path d="M0 804 H1800"/><path d="M0 885 H1800"/><path d="M0 971 H1800"/><path d="M0 1063 H1800"/><path d="M0 1159 H1800"/><path d="M0 1260 H1800"/><path d="M0 1365 H1800"/><path d="M0 1473 H1800"/><path d="M0 1585 H1800"/><path d="M0 1700 H1800"/><path d="M0 1819 H1800"/><path d="M0 1940 H1800"/><path d="M0 2064 H1800"/><path d="M0 2191 H1800"/><path d="M0 2321 H1800"/><path d="M0 2453 H1800"/><path d="M0 2588 H1800"/><path d="M900 596 L900 665"/><path d="M812 665 L799 730"/><path d="M988 665 L1001 730"/><path d="M900 730 L900 804"/><path d="M784 804 L767 885"/><path d="M1016 804 L1033 885"/><path d="M900 885 L900 971"/><path d="M749 971 L730 1063"/><path d="M1051 971 L1070 1063"/><path d="M900 1063 L900 1159"/><path d="M710 1159 L689 1260"/><path d="M1090 1159 L1111 1260"/><path d="M900 1260 L900 1365"/><path d="M667 1365 L645 1473"/><path d="M1133 1365 L1155 1473"/><path d="M900 1473 L900 1585"/><path d="M622 1585 L598 1700"/><path d="M1178 1585 L1202 1700"/><path d="M900 1700 L900 1819"/><path d="M573 1819 L548 1940"/><path d="M1227 1819 L1252 1940"/><path d="M900 1940 L900 2064"/><path d="M523 2064 L496 2191"/><path d="M1277 2064 L1304 2191"/><path d="M900 2191 L900 2321"/><path d="M469 2321 L442 2453"/><path d="M1331 2321 L1358 2453"/><path d="M900 2453 L900 2588"/></g></svg><img class="sk" data-a="mtree-sakura.webp" style="left:120px;top:742px;width:420px;"><img class="sk" data-a="mtree-sakura.webp" style="left:1770px;top:742px;width:330px;"><svg class="o" style="position:absolute;left:150px;top:395px" width="330" height="330" viewBox="0 0 160 160"><g filter="url(#speck)">
 <rect x="14" y="40" width="9" height="118" rx="4.5" fill="#8B603A"/><rect x="137" y="40" width="9" height="118" rx="4.5" fill="#8B603A"/>
@@ -247,13 +267,13 @@
       </g>
       
     
-      </svg></div><svg class="o" style="position:absolute;left:498px;top:504px" width="64" height="208" viewBox="0 0 40 130" overflow="visible"><defs><radialGradient id="lampHalo"><stop offset="0" stop-color="#FFE27A" stop-opacity=".95"/><stop offset=".45" stop-color="#FFD54A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD54A" stop-opacity="0"/></radialGradient></defs><circle class="halo" cx="20" cy="26" r="34" fill="url(#lampHalo)"/><g filter="url(#speck)" stroke-linejoin="round" stroke-linecap="round">
+      </svg></div><svg class="o lamp" style="position:absolute;left:498px;top:504px" width="64" height="208" viewBox="0 0 40 130" overflow="visible"><defs><radialGradient id="lampHalo"><stop offset="0" stop-color="#FFE27A" stop-opacity=".95"/><stop offset=".45" stop-color="#FFD54A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD54A" stop-opacity="0"/></radialGradient></defs><circle class="halo" cx="20" cy="26" r="34" fill="url(#lampHalo)"/><g filter="url(#speck)" stroke-linejoin="round" stroke-linecap="round">
 <rect x="17" y="40" width="6" height="84" rx="1.5" fill="#B8402E"/><rect x="10" y="122" width="20" height="7" rx="2.5" fill="#3E342C"/>
 <rect x="6" y="35" width="28" height="6" rx="3" fill="#B8402E"/>
 <rect class="lampbox" x="8.5" y="16" width="23" height="20" rx="3.5" fill="#F2C14E" stroke="#B8402E" stroke-width="3.4"/>
 <path d="M14.5 17.5 V34.5 M20 17.5 V34.5 M25.5 17.5 V34.5" stroke="#B8402E" stroke-width="2.2"/>
 <path d="M5 15.5 Q12 12 17 6.5 Q20 4 23 6.5 Q28 12 35 15.5 Q37 17.5 34.5 17.5 H5.5 Q3 17.5 5 15.5 Z" fill="#3E342C"/>
-<circle cx="20" cy="3.2" r="2.2" fill="#F2C14E"/></g></svg><svg class="o" style="position:absolute;left:1238px;top:504px" width="64" height="208" viewBox="0 0 40 130" overflow="visible"><circle class="halo" cx="20" cy="26" r="34" fill="url(#lampHalo)"/><g filter="url(#speck)" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="20" cy="3.2" r="2.2" fill="#F2C14E"/></g></svg><svg class="o lamp" style="position:absolute;left:1238px;top:504px" width="64" height="208" viewBox="0 0 40 130" overflow="visible"><circle class="halo" cx="20" cy="26" r="34" fill="url(#lampHalo)"/><g filter="url(#speck)" stroke-linejoin="round" stroke-linecap="round">
 <rect x="17" y="40" width="6" height="84" rx="1.5" fill="#B8402E"/><rect x="10" y="122" width="20" height="7" rx="2.5" fill="#3E342C"/>
 <rect x="6" y="35" width="28" height="6" rx="3" fill="#B8402E"/>
 <rect class="lampbox" x="8.5" y="16" width="23" height="20" rx="3.5" fill="#F2C14E" stroke="#B8402E" stroke-width="3.4"/>
@@ -264,6 +284,7 @@
 <image filter="url(#stone)" data-ah="luckycat-fu-grey-flip.svg" x="39" y="149" width="46" height="52"/></svg><svg class="o" style="position:absolute;left:1056.5px;top:481px" width="187" height="238" viewBox="31 140 62 82"><g filter="url(#speck)" stroke="#7E766B" stroke-width="1.5" stroke-linejoin="round">
 <path d="M46 221 L78 221 Q82.5 221 81.3 216.8 L78.5 204 L45.5 204 L42.7 216.8 Q41.5 221 46 221 Z" fill="#BDB6AA"/><rect x="42" y="199" width="40" height="6" rx="2.5" fill="#D8D2C7"/></g>
 <image filter="url(#stone)" data-ah="luckycat-jin-grey-flip.svg" x="39" y="149" width="46" height="52"/></svg>
+<div class="nt nt-m st"></div><div class="nt nt-c st"></div><div class="nt stars" id="stars"></div>
   </div>
   <div class="paper"></div>
 </div>
@@ -386,6 +407,9 @@
     var st = [['#56B4E6',0],['#7CC5EC',140],['#B6DAEA',250],['#E4D6CA',330],['#EFD8C2',560],['#D3D56E',560],['#B8C65E',1100],['#9DB550',2600]];
     document.querySelector('.bg').style.background = 'linear-gradient(180deg,' +
       st.map(function(x){ return x[0] + ' ' + (top + x[1] * k).toFixed(1) + 'px'; }).join(',') + ')';
+    var nt = [['#3D63B8',0],['#5F78CC',180],['#9C7CC8',360],['#E77A9E',500],['#FF6E84',560],['#A15FAE',600],['#6C4BA2',1000],['#3E2F7C',2600]];
+    var ng = 'linear-gradient(180deg,' + nt.map(function(x){ return x[0] + ' ' + (top + x[1] * k).toFixed(1) + 'px'; }).join(',') + ')';
+    document.getElementById('ntSideM').style.background = ng; document.getElementById('ntSideC').style.background = ng;
   }
   layoutStage(); window.addEventListener('resize', layoutStage);
   // 飄櫻花：手機 12 片、電腦 20 片，位置、大小、速度都隨機
@@ -400,6 +424,28 @@
     }
     document.body.appendChild(box);
   })();
+  // 夜空星星(只在天空那段，舞台座標)
+  (function(){
+    var box = document.getElementById('stars');
+    for (var i = 0; i < 26; i++) {
+      var st = document.createElement('i');
+      st.style.cssText = 'left:' + (Math.random() * 1800).toFixed(0) + 'px;top:' + (20 + Math.random() * 360).toFixed(0) + 'px;animation-delay:' + (-Math.random() * 1.8).toFixed(2) + 's;transform:scale(' + (.6 + Math.random() * .9).toFixed(2) + ')';
+      box.appendChild(st);
+    }
+  })();
+  // 抽籤：天色變傍晚→夜晚＋櫻吹雪；NY.nightOn() / NY.nightOff()
+  NY.nightOn = function(){
+    var b = document.body; b.classList.add('dusk');
+    clearTimeout(NY._nt); NY._nt = setTimeout(function(){ b.classList.add('night'); }, 650);
+    var box = document.createElement('div'), n = innerWidth > 800 ? 70 : 42;
+    for (var i = 0; i < n; i++) {
+      var g = document.createElement('div'); g.className = 'gust';
+      g.style.cssText = '--y:' + (-10 + Math.random() * 95).toFixed(1) + 'vh;--dy:' + (8 + Math.random() * 30).toFixed(1) + 'vh;--d:' + (1.6 + Math.random() * 1.3).toFixed(2) + 's;--dl:' + (Math.random() * 1.1).toFixed(2) + 's;--s:' + (11 + Math.random() * 12).toFixed(1) + 'px;--r:' + (.5 + Math.random() * .7).toFixed(2) + 's';
+      g.appendChild(document.createElement('i')); box.appendChild(g);
+    }
+    document.body.appendChild(box); setTimeout(function(){ box.remove(); }, 4200);
+  };
+  NY.nightOff = function(){ clearTimeout(NY._nt); document.body.classList.remove('dusk', 'night'); };
   document.querySelectorAll('.guard').forEach(function(im){ im.setAttribute('href', NY.assetURL('luckycat-' + im.getAttribute('data-cat') + '-grey-flip.svg')); });
 </script>
 <script>
@@ -465,7 +511,7 @@
     if (k < 1) p.style.zoom = k.toFixed(3);
   }
   window.addEventListener('resize', fitOmk);
-  function closeOmk(){ $('#omk').hidden = true; }
+  function closeOmk(){ $('#omk').hidden = true; NY.nightOff(); }   // 關掉籤紙天就亮回來
   $('#omkTake').addEventListener('click', function(){ closeOmk(); go('s4b'); setTimeout(function(){ $('#form').email.focus(); }, 300); });   // 籤詩視窗已經問過要不要重抽，直接留信箱
   $('#keep1').addEventListener('click', function(){ go('s4b'); setTimeout(function(){ $('#form').email.focus(); }, 300); });
   $('#back4').addEventListener('click', function(){ openOmk(card, null, 'new'); });   // 上一步＝回到籤詩視窗再選一次
@@ -529,13 +575,13 @@
   /* ---------- 搖籤筒：同時跟伺服器抽籤 ---------- */
   $('#shakeBtn').addEventListener('click', function(){
     var btn = this; btn.disabled = true; $('#drawErr').textContent = '';
-    var tube = $('#tube'); tube.classList.remove('out'); tube.classList.add('shake'); $('#tcat').classList.add('lit');
+    var tube = $('#tube'); tube.classList.remove('out'); tube.classList.add('shake'); $('#tcat').classList.add('lit'); NY.nightOn();
     var wait = new Promise(function(r){ setTimeout(r, 1400); });
     Promise.all([NY.api('/api/fortune'), wait]).then(function(res){
       var d = res[0];
       tube.classList.remove('shake');
       btn.disabled = false;
-      if (!d.ok) { $('#tcat').classList.remove('lit'); $('#drawErr').textContent = d.error || '籤筒卡住了，請再搖一次'; return; }
+      if (!d.ok) { $('#tcat').classList.remove('lit'); NY.nightOff(); $('#drawErr').textContent = d.error || '籤筒卡住了，請再搖一次'; return; }
       tube.classList.add('out');
       token = d.token; card = d.card;
       setTimeout(function(){
