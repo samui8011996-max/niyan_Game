@@ -581,7 +581,7 @@
   $('#shakeBtn').addEventListener('click', function(){
     var btn = this; btn.disabled = true; $('#drawErr').textContent = '';
     var tube = $('#tube'); tube.classList.remove('out'); tube.classList.add('shake'); $('#tcat').classList.add('lit'); NY.nightOn();
-    var wait = new Promise(function(r){ setTimeout(r, 1400); });
+    var wait = new Promise(function(r){ setTimeout(r, 2800); });   // 多搖一下，讓天色變暗、櫻吹雪吹一陣
     Promise.all([NY.api('/api/fortune'), wait]).then(function(res){
       var d = res[0];
       tube.classList.remove('shake');
@@ -596,7 +596,7 @@
         var em = NY.getEmail(); if (em) $('#form').email.value = em;
         $('#err').textContent = '';
         openOmk(card, null, 'new');
-      }, 600);
+      }, 1200);   // 籤掉出來後停一下再打開籤紙
     });
   });
 
