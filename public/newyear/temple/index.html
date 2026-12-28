@@ -164,6 +164,16 @@
     <feComposite in="dk" in2="SourceAlpha" operator="in" result="dk2"/>
     <feComposite in="wt" in2="SourceAlpha" operator="in" result="wt2"/>
     <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="dk2"/><feMergeNode in="wt2"/></feMerge>
+  </filter><filter id="speckT" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <!-- 籤筒專用：顆粒放大一點，再加一層淡淡的深淺斑駁 -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="3" result="m"/>
+    <feColorMatrix in="m" values="0 0 0 0 .25  0 0 0 0 .12  0 0 0 0 .08  0 0 0 .6 -0.28" result="md"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="1" seed="5" result="n"/>
+    <feColorMatrix in="n" values="0 0 0 0 .22  0 0 0 0 .13  0 0 0 0 .08  20 0 0 0 -14.2" result="dk"/>
+    <feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 20 0 0 -14.4" result="wt"/>
+    <feMerge result="tx"><feMergeNode in="md"/><feMergeNode in="dk"/><feMergeNode in="wt"/></feMerge>
+    <feComposite in="tx" in2="SourceAlpha" operator="in" result="tx2"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tx2"/></feMerge>
   </filter></svg>
   <!-- 場景：同「圖串\神社明信片_新年村」（1800×1260 的明信片構圖，參道往下延伸），JS 依螢幕縮放 -->
   <div class="stage" id="stage">
@@ -260,7 +270,7 @@
       <h1>搖籤筒</h1>
       <p class="sub" style="margin-bottom:0">心裡默念「喵神喵神，請賜我一支新年籤」，<br>然後搖一搖籤筒～</p>
       <svg class="tube" id="tube" viewBox="0 -14 110 180">
-        <g filter="url(#speck)">   <!-- 跟鳥居、石台同款的斑點材質 -->
+        <g filter="url(#speckT)">   <!-- 跟鳥居、石台同款的斑點材質 -->
         <!-- 籤筒：圓筒＋扇開的籤＋八角牌（中間是肉球貓掌） -->
         <ellipse cx="55" cy="70" rx="37" ry="9" fill="#5E1A14" stroke="#3A2A22" stroke-width="3"/>
         <g stroke="#3A2A22" stroke-width="2.6"><rect x="27.5" y="20" width="7" height="70" rx="3.5" fill="#E8A15C" transform="rotate(-15 31 80)"/><rect x="35.5" y="10" width="7" height="80" rx="3.5" fill="#B8322A" transform="rotate(-9 39 80)"/><rect x="43.5" y="16" width="7" height="74" rx="3.5" fill="#E8A15C" transform="rotate(-4 47 80)"/><rect x="59.5" y="12" width="7" height="78" rx="3.5" fill="#B8322A" transform="rotate(4 63 80)"/><rect x="67.5" y="18" width="7" height="72" rx="3.5" fill="#E8A15C" transform="rotate(9 71 80)"/><rect x="75.5" y="24" width="7" height="66" rx="3.5" fill="#B8322A" transform="rotate(15 79 80)"/></g>
