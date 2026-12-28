@@ -356,6 +356,11 @@
     var k = Math.max(.3, Math.min(innerWidth / 860, (innerHeight - 260) / 757));
     document.getElementById('stage').style.setProperty('--k', k);
     document.querySelector('.temple').style.height = Math.max(0, 757 * k - 48 - 34) + 'px';   // 籤筒站在鳥居前的參道上
+    // 寬螢幕時舞台兩側露出的背景：用跟舞台同一條漸層、同一個縮放比例，天空和草地的交界才接得起來
+    var top = document.getElementById('stage').getBoundingClientRect().top;
+    var st = [['#56B4E6',0],['#7CC5EC',140],['#B6DAEA',250],['#E4D6CA',330],['#EFD8C2',560],['#D3D56E',560],['#B8C65E',1100],['#9DB550',2600]];
+    document.querySelector('.bg').style.background = 'linear-gradient(180deg,' +
+      st.map(function(x){ return x[0] + ' ' + (top + x[1] * k).toFixed(1) + 'px'; }).join(',') + ')';
   }
   layoutStage(); window.addEventListener('resize', layoutStage);
   // 飄櫻花：手機 12 片、電腦 20 片，位置、大小、速度都隨機
