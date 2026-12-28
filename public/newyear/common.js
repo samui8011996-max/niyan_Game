@@ -156,6 +156,16 @@
     try { return new URL('../assets/newyear/', me || location.href).href; } catch (e) { return '/assets/newyear/'; }
   })();
   NY.assetURL = function (name) { return ASSET + name; };
+  /* 籤等字（描好的 SVG，用 mask 上色 → 跟著 CSS color 變色）。zh=true 只有中文、沒有英文那行 */
+  // [檔名, 寬, 含英文的高, 只有中文的高]（= 各 SVG 的 viewBox）
+  var GRADE_SVG = { '小吉': ['xiaoji', 346, 227, 176], '吉': ['ji', 163, 228, 177], '中吉': ['zhongji', 338, 226, 178],
+    '大吉': ['daji', 338, 227, 176], '超吉': ['chaoji', 355, 227, 177] };
+  NY.gradeHTML = function (name, zh) {
+    var g = GRADE_SVG[name]; if (!g) return String(name || '');
+    var url = ASSET + 'grade-' + g[0] + (zh ? '-zh' : '') + '.svg', h = zh ? g[3] : g[2];
+    return '<span class="gsvg" role="img" aria-label="' + name + '" style="aspect-ratio:' + g[1] + '/' + h +
+      ';-webkit-mask-image:url(' + url + ');mask-image:url(' + url + ')"></span>';
+  };
   NY.productURL = function (id) { return ASSET + 'luckycat-' + id + '.svg'; };
   NY.sheepURL = function (kind) {
     return ASSET + 'sheepcat-' + ({ w: 'w', g: 'grey', k: 'gold' }[kind] || 'w') + '.svg';

@@ -103,6 +103,9 @@
     background-image:linear-gradient(#FBF6EC,#FBF6EC), radial-gradient(circle at 0 0, transparent 0); }
   .slip .no{font-size:12px; color:var(--grey); text-align:center; letter-spacing:2px;}
   .slip .grade{margin:2px 0 8px; text-align:center; font-size:34px; font-weight:700; letter-spacing:6px; color:var(--red);}
+  .gsvg{display:inline-block; height:1em; background:currentColor; -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; vertical-align:middle;}
+  .slip .grade .gsvg{height:64px;}
+  .omk-head .g .gsvg{height:.95em; max-width:100%;}
   .slip .grade small{display:block; margin-top:-2px; font-size:16px; letter-spacing:3px; color:var(--tea);}
   .slip .ln{display:grid; grid-template-columns:auto 1fr; gap:2px 10px; padding:7px 0; border-top:1px dashed #E2D3B8; font-size:14px; line-height:1.65;}
   .slip .ln b{color:var(--brown); white-space:nowrap;}
@@ -398,7 +401,7 @@
   /* ---------- 籤詩 ---------- */
   function slipHtml(c, no){
     return '<div class="no">喵神廟　' + (no ? '第 ' + no + ' 號籤' : '2027 新年籤') + '</div>' +
-      '<div class="grade">' + esc(c.gradeName) + '<small>' + NY.stars(c.grade) + '</small></div>' +
+      '<div class="grade">' + NY.gradeHTML(c.gradeName) + '<small>' + NY.stars(c.grade) + '</small></div>' +
       c.lines.map(function(l){ return '<div class="ln"><b>' + esc(l.name) + '<i>' + NY.stars(l.stars) + '</i></b><span>' + esc(l.text) + '</span></div>'; }).join('') +
       '<div class="yj"><div class="y"><b>宜</b>' + c.yi.map(esc).join('<br>') + '</div><div class="j"><b>忌</b>' + c.ji.map(esc).join('<br>') + '</div></div>' +
       '<div class="say"><b>喵神曰</b>　' + esc(c.say) + '</div>';
@@ -408,7 +411,7 @@
   var omkCard = null, omkNo = null;
   function openOmk(c, no, mode){
     omkCard = c; omkNo = no;
-    $('#omkG').textContent = c.gradeName;
+    $('#omkG').innerHTML = NY.gradeHTML(c.gradeName, true);
     $('#omkNo').textContent = '喵神廟　' + (no ? '第 ' + no + ' 號籤' : '2027 新年籤');
     $('#omkBody').innerHTML =
       c.lines.map(function(l){ return '<div class="c"><b>' + esc(l.name) + '</b><i>' + NY.stars(l.stars) + '</i>' + esc(l.text) + '</div>'; }).join('') +
