@@ -122,7 +122,7 @@
   /* ---------- 抽到籤：彈出視窗蓋住畫面，日本神社籤紙風（淡粉紅紙、紅色雙框、上方「大吉｜運勢」、內文直書由右往左） ---------- */
   .omk{position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:14px; background:rgba(45,28,18,.58);}
   .omk[hidden]{display:none;}
-  .omk-paper{position:relative; width:min(92vw, 520px); max-height:calc(100dvh - 28px); display:flex; flex-direction:column; padding:14px 14px 12px;
+  .omk-paper{position:relative; width:min(92vw, 480px); display:flex; flex-direction:column; padding:14px 14px 12px;
     background:radial-gradient(circle, rgba(196,70,70,.22) .7px, transparent 1.1px) 0 0/7px 9px, radial-gradient(circle, rgba(196,70,70,.14) .6px, transparent 1px) 3px 4px/11px 13px, #F8E7E5;
     box-shadow:0 18px 40px rgba(0,0,0,.35); animation:omk-in .5s cubic-bezier(.2,1.3,.5,1);
     font-family:"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif; color:#3B2A26;}
@@ -132,22 +132,22 @@
   .omk-frame .cn{position:absolute; width:22px; height:22px; fill:none; stroke:#C8312B; stroke-width:1.6; z-index:2; pointer-events:none;}
   .omk-frame .cn.tl{left:5px; top:5px;} .omk-frame .cn.tr{right:5px; top:5px; transform:scaleX(-1);}
   .omk-frame .cn.bl{left:5px; bottom:5px; transform:scaleY(-1);} .omk-frame .cn.br{right:5px; bottom:5px; transform:scale(-1,-1);}
-  .omk-say{position:relative; margin:16px 30px 42px; padding:30px 16px 14px; border:1.5px solid #C8312B; outline:1px solid rgba(200,49,43,.55); outline-offset:3px; text-align:center;}
+  .omk-say{flex:none; position:relative; margin:16px 30px 42px; padding:30px 16px 14px; border:1.5px solid #C8312B; outline:1px solid rgba(200,49,43,.55); outline-offset:3px; text-align:center;}
   .omk-say span{display:block; color:#3B2A26; font-size:16px; letter-spacing:.12em; line-height:1.5; text-align:center;}
   .omk-say span b{position:absolute; left:50%; top:0; transform:translate(-50%,-50%); display:flex; gap:4px;}   /* 喵神曰：復古圓字，一字一圓橫排，壓在紅框上緣 */
   .omk-say span b i{font-style:normal; display:flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:50%; background:#C8312B; color:#FFF3DC; font-size:20px; font-weight:900; letter-spacing:0; line-height:1; box-shadow:inset 0 0 0 2px #C8312B, inset 0 0 0 3.2px #FFF3DC, 0 0 0 2px #F8E7E5;}
   /* 標題列只放籤等（描好的字，含英文那行），下面一行小字籤號 */
   /* 標題列：金運招財貓，硬幣上寫籤等；兩側散幾個貓掌 */
-  .omk-head{position:relative; display:flex; flex-direction:column; align-items:center; padding:10px 6px 8px; border-bottom:2px solid #CF4B45; line-height:1; overflow:hidden;}
+  .omk-head{flex:none; position:relative; display:flex; flex-direction:column; align-items:center; padding:10px 6px 8px; border-bottom:2px solid #CF4B45; line-height:1; overflow:hidden;}
   .omk-head .g{position:relative; z-index:1; display:flex; justify-content:center;}
-  .omk-head .g img{height:clamp(120px, 30vw, 150px); width:auto; display:block; opacity:.92; animation:omk-stamp .55s cubic-bezier(.3,.7,.4,1) .35s both;}   /* 印章感：墨色略透；視窗打開時「蓋章」落下 */
+  .omk-head .g img{height:136px; width:auto; display:block; opacity:.92; animation:omk-stamp .55s cubic-bezier(.3,.7,.4,1) .35s both;}   /* 印章感：墨色略透；視窗打開時「蓋章」落下 */
   .omk-head .g.go::after{content:""; z-index:-1; position:absolute; left:50%; top:52%; width:70%; aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%) scale(.4); background:radial-gradient(circle, rgba(200,49,43,.28), rgba(200,49,43,0) 68%); opacity:0; pointer-events:none; animation:omk-ink .6s ease-out .62s both;}
   @keyframes omk-stamp{0%{transform:translateY(-34px) scale(1.9) rotate(-10deg); opacity:0;} 60%{transform:scale(.9) rotate(1deg); opacity:.95;} 78%{transform:scale(1.04) rotate(0);} 100%{transform:none; opacity:.92;}}
   @keyframes omk-ink{0%{opacity:.9; transform:translate(-50%,-50%) scale(.5);} 100%{opacity:0; transform:translate(-50%,-50%) scale(1.35);}}
   @media (prefers-reduced-motion: reduce){ .omk-head .g img, .omk-head .g.go::after{animation:none;} }
   .omk-head .paw{position:absolute; width:var(--s,22px); height:auto; fill:#D9796F; opacity:.55; transform:rotate(var(--r,0deg));}   /* 貓掌：設計檔/_素材庫/貓掌與裝飾/貓掌.svg */
   .omk-head small{display:none;}   /* 籤號小字不顯示（元素留著，程式還會寫入） */
-  .omk-body{display:flex; flex-direction:row-reverse; justify-content:space-evenly; align-items:stretch; height:min(48dvh, 400px); overflow:hidden; padding:14px 8px 8px; font-size:15px; line-height:1.75; letter-spacing:.08em;}   /* 高度、字級由 fitOmk() 調到整張一頁放得下，不用滑；五行平均撐滿寬度 */
+  .omk-body{display:flex; flex-direction:row-reverse; justify-content:space-evenly; align-items:stretch; flex:none; height:420px; overflow:hidden; padding:14px 8px 8px; font-size:15px; line-height:1.75; letter-spacing:.08em;}   /* 高度、字級由 fitOmk() 調到整張一頁放得下，不用滑；五行平均撐滿寬度 */
   .omk-body .c{flex:none; writing-mode:vertical-rl; padding:0 6px;}
   .omk-body .sep{flex:none; width:1px; background:rgba(207,75,69,.45);}
   .omk-body .bar{flex:none; position:relative; width:9px; margin:6px 0;}
@@ -447,14 +447,14 @@
     var p = o.querySelector('.omk-paper'); p.style.animation = 'none'; void p.offsetWidth; p.style.animation = '';
     fitOmk();
   }
-  // 籤紙整張塞進一頁：籤文區先撐到螢幕剩下的高度，還放不下就把字縮小，不要左右滑
+  // 籤紙是固定版型（籤文區固定 420px 高）：字太多才縮字；畫面不夠高（電腦縮放、矮視窗）就整張等比例縮小，不會被擠變形
   function fitOmk(){
     var o = $('#omk'); if (o.hidden) return;
     var b = $('#omkBody'), p = o.querySelector('.omk-paper');
-    b.style.fontSize = ''; b.style.height = '';
-    var rest = p.offsetHeight - b.offsetHeight;
-    b.style.height = Math.max(220, Math.min(520, window.innerHeight - 28 - rest)) + 'px';
+    p.style.zoom = ''; b.style.fontSize = ''; b.style.height = '';
     for (var f = 15; f > 10 && b.scrollWidth > b.clientWidth + 1; f -= 0.5) b.style.fontSize = f - 0.5 + 'px';
+    var k = Math.min(1, (window.innerHeight - 28) / p.offsetHeight);
+    if (k < 1) p.style.zoom = k.toFixed(3);
   }
   window.addEventListener('resize', fitOmk);
   function closeOmk(){ $('#omk').hidden = true; }
