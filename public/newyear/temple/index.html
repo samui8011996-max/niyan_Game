@@ -442,13 +442,13 @@
   NY.nightOn = function(){
     var b = document.body; b.classList.add('dusk');
     clearTimeout(NY._nt); NY._nt = setTimeout(function(){ b.classList.add('night'); }, 650);
-    var box = document.createElement('div'), n = innerWidth > 800 ? 110 : 65;   // 櫻吹雪大約吹 4 秒
+    var box = document.createElement('div'), n = innerWidth > 800 ? 150 : 90;   // 櫻吹雪大約吹 6 秒
     for (var i = 0; i < n; i++) {
       var g = document.createElement('div'); g.className = 'gust';
-      g.style.cssText = '--y:' + (-10 + Math.random() * 95).toFixed(1) + 'vh;--dy:' + (8 + Math.random() * 30).toFixed(1) + 'vh;--d:' + (1.9 + Math.random() * 0.8).toFixed(2) + 's;--dl:' + (Math.random() * 1.5).toFixed(2) + 's;--s:' + (11 + Math.random() * 12).toFixed(1) + 'px;--r:' + (.5 + Math.random() * .7).toFixed(2) + 's';
+      g.style.cssText = '--y:' + (-10 + Math.random() * 95).toFixed(1) + 'vh;--dy:' + (8 + Math.random() * 30).toFixed(1) + 'vh;--d:' + (2.2 + Math.random() * 1.0).toFixed(2) + 's;--dl:' + (Math.random() * 2.8).toFixed(2) + 's;--s:' + (11 + Math.random() * 12).toFixed(1) + 'px;--r:' + (.5 + Math.random() * .7).toFixed(2) + 's';
       g.appendChild(document.createElement('i')); box.appendChild(g);
     }
-    document.body.appendChild(box); setTimeout(function(){ box.remove(); }, 5000);
+    document.body.appendChild(box); setTimeout(function(){ box.remove(); }, 7000);
   };
   NY.nightOff = function(){ clearTimeout(NY._nt); document.body.classList.remove('dusk', 'night'); };
   document.querySelectorAll('.guard').forEach(function(im){ im.setAttribute('href', NY.assetURL('luckycat-' + im.getAttribute('data-cat') + '-grey-flip.svg')); });
