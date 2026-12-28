@@ -53,7 +53,8 @@
   /* 看籤（第 4、5 步）：手機神社縮小讓位給籤；電腦改左右並排，左神社、右籤 */
   body.result .panel{margin-top:20px;}
   /* 拜殿前的雙手貓：搖籤時發金光 */
-  #tcat.lit{animation:catglow 1.2s ease-in-out infinite;}
+  #tcat.lit{animation:catglow 1.2s ease-in-out infinite, catfloat 1.6s ease-in-out infinite;}
+  @keyframes catfloat{0%,100%{transform:translate(-50%,-100%);} 50%{transform:translate(-50%,calc(-100% - 34px));}}
   @keyframes catglow{0%,100%{filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 0 14px #FFD54A);}
     50%{filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 0 34px #FFD54A) drop-shadow(0 0 60px #FFF1B0);}}
   /* 完成：神社區塊讓位，對話框照內容長高，不要捲動 */
@@ -421,9 +422,9 @@
   }
   window.addEventListener('resize', fitOmk);
   function closeOmk(){ $('#omk').hidden = true; }
-  $('#omkTake').addEventListener('click', function(){ closeOmk(); go('s4'); });
+  $('#omkTake').addEventListener('click', function(){ closeOmk(); go('s4b'); setTimeout(function(){ $('#form').email.focus(); }, 300); });   // 籤詩視窗已經問過要不要重抽，直接留信箱
   $('#keep1').addEventListener('click', function(){ go('s4b'); setTimeout(function(){ $('#form').email.focus(); }, 300); });
-  $('#back4').addEventListener('click', function(){ go('s4'); });
+  $('#back4').addEventListener('click', function(){ openOmk(card, null, 'new'); });   // 上一步＝回到籤詩視窗再選一次
   $('#omkAgain').addEventListener('click', function(){ closeOmk(); redraw(); });
   $('#omkClose').addEventListener('click', closeOmk);
   $('#omk').addEventListener('click', function(e){ if (e.target === this && !$('#omkClose').hidden) closeOmk(); });
