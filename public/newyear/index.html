@@ -37,7 +37,8 @@
   #cl1{left:2%; top:6%; --w:min(26vw,160px);} #cl2{left:68%; top:4%; --w:min(28vw,170px); animation-delay:-5s;}
   #cl3{left:38%; top:11%; --w:min(16vw,100px); animation-delay:-9s; opacity:.75;} #cl4{left:86%; top:13%; --w:min(17vw,105px); animation-delay:-3s; opacity:.55;}
   #cl5{left:22%; top:15%; --w:min(14vw,90px); animation-delay:-7s; opacity:.5;} #cl6{left:55%; top:16%; --w:min(13vw,80px); animation-delay:-11s; opacity:.45;}
-  .hills{position:absolute; left:0; right:0; top:9%; height:16%; z-index:0; pointer-events:none; background:url(../assets/newyear/mountain.svg) repeat-x left bottom/auto 100%;}
+  .hills{position:absolute; left:0; right:0; top:9%; height:16%; z-index:0; pointer-events:none; background:url(../assets/newyear/mountain.svg) repeat-x left bottom/auto 100%;
+    -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%); mask-image:linear-gradient(180deg,#000 72%,transparent 100%);}   /* 山腳跟草地的交界淡出，不要一條硬線 */
   .tree{position:absolute; z-index:1; width:var(--w,min(12vw,56px)); transform:translate(-50%,-100%); pointer-events:none;
     filter:drop-shadow(0 3px 2px rgba(140,60,30,.18));}   /* 樹不加白邊，只留落影 */
   .map .paper{position:absolute; z-index:1;}
