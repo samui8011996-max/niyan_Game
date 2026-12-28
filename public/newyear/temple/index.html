@@ -532,7 +532,7 @@
     $('#mine').hidden = false;
     $('#viewMine').addEventListener('click', function(){ showDone(saved, false); });
   }
-  if (!NY.started()) { var pv = document.createElement('div'); pv.className = 'preview'; pv.textContent = '搶先試玩中・2027/1/1 正式開跑'; document.body.appendChild(pv); }
+  // 搶先試玩標籤：求籤頁先不放(會擋到上面的燈籠)
   if (NY.closed()) { $('#s1 .sub').innerHTML = '新年活動已經在 2/20 元宵結束，<br>謝謝大家來求籤！'; $('#goThrow').hidden = true; }
   go(NY.closed() ? 's1' : 's3');   // 活動期間一進來就是籤筒，直接搖
 
