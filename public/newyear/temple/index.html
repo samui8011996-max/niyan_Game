@@ -132,9 +132,10 @@
   .omk-frame .cn{position:absolute; width:22px; height:22px; fill:none; stroke:#C8312B; stroke-width:1.6; z-index:2; pointer-events:none;}
   .omk-frame .cn.tl{left:5px; top:5px;} .omk-frame .cn.tr{right:5px; top:5px; transform:scaleX(-1);}
   .omk-frame .cn.bl{left:5px; bottom:5px; transform:scaleY(-1);} .omk-frame .cn.br{right:5px; bottom:5px; transform:scale(-1,-1);}
-  .omk-say{margin:12px 38px 20px; padding:10px 14px; border:1.5px solid #C8312B; outline:1px solid rgba(200,49,43,.55); outline-offset:3px; text-align:center; background:#C8312B;}
-  .omk-say span{color:#FFF; font-size:14px; letter-spacing:.12em; line-height:1.5;}
-  .omk-say span b{color:#FFE9C7; font-weight:700; margin-right:.5em;}
+  .omk-say{position:relative; margin:16px 30px 42px; padding:30px 16px 14px; border:1.5px solid #C8312B; outline:1px solid rgba(200,49,43,.55); outline-offset:3px; text-align:center;}
+  .omk-say span{display:block; color:#3B2A26; font-size:16px; letter-spacing:.12em; line-height:1.5; text-align:center;}
+  .omk-say span b{position:absolute; left:50%; top:0; transform:translate(-50%,-50%); display:flex; gap:4px;}   /* 喵神曰：復古圓字，一字一圓橫排，壓在紅框上緣 */
+  .omk-say span b i{font-style:normal; display:flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:50%; background:#C8312B; color:#FFF3DC; font-size:20px; font-weight:900; letter-spacing:0; line-height:1; box-shadow:inset 0 0 0 2px #C8312B, inset 0 0 0 3.2px #FFF3DC, 0 0 0 2px #F8E7E5;}
   /* 標題列只放籤等（描好的字，含英文那行），下面一行小字籤號 */
   /* 標題列：金運招財貓，硬幣上寫籤等；兩側散幾個貓掌 */
   .omk-head{position:relative; display:flex; flex-direction:column; align-items:center; padding:10px 6px 8px; border-bottom:2px solid #CF4B45; line-height:1; overflow:hidden;}
@@ -439,7 +440,7 @@
       '<i class="bar"></i>' + c.lines.map(function(l){ return '<div class="c"><b>' + esc(l.name) + '</b><i>' + NY.stars(l.stars) + '</i>' + esc(l.text) + '</div><i class="sep"></i>'; }).join('') +
       '<div class="c"><b class="y">宜</b>　' + c.yi.map(esc).join('、') + '</div><i class="sep"></i>' +
       '<div class="c"><b>忌</b>　' + c.ji.map(esc).join('、') + '</div><i class="bar"></i>';
-    $('#omkSay').innerHTML = '<b>喵神曰</b>' + esc(c.say);
+    $('#omkSay').innerHTML = '<b aria-label="喵神曰"><i>喵</i><i>神</i><i>曰</i></b>' + esc(c.say);
     $('#omkTake').hidden = $('#omkAgain').hidden = mode !== 'new';
     $('#omkClose').hidden = mode === 'new';
     var o = $('#omk'); o.hidden = false;
