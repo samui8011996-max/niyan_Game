@@ -13,7 +13,7 @@
   html,body{background:#B4C35E;}
   /* 背景：跟新年村地圖同一套（藍天、雲、山、黃綠草地、紙紋），固定不捲動 */
   .bg{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;
-    background:linear-gradient(180deg,#56B4E6 0%,#8ED0F0 12%,#C9EAF8 21%,#BCC965 21%,#B4C35E 100%);}
+    background:linear-gradient(180deg,#3FB6C8 0%,#7CCED4 12%,#C3EAE3 21%,#BCC965 21%,#B4C35E 100%);}
   .bg .paper{position:absolute;}
   .cloud{position:absolute; width:var(--w,160px); animation:drift 14s ease-in-out infinite alternate;}
   .cloud svg{display:block; width:100%; height:auto;}
@@ -57,9 +57,9 @@
   /* 文字冒險遊戲風：上半是大大的神社，下半是喵神的對話框 */
   /* 場景（明信片構圖）：寬 1800、高 2600 的舞台，水平置中、從頂端縮放 */
   .stage{position:absolute; left:50%; top:0; width:1800px; height:2600px; transform:translateX(-50%) scale(var(--k,.45)); transform-origin:50% 0;
-    background:linear-gradient(180deg,#56B4E6 0px,#7CC5EC 140px,#B6DAEA 250px,#E4D6CA 330px,#EFD8C2 560px,#D3D56E 560px,#B8C65E 1100px,#9DB550 2600px);}
+    background:linear-gradient(180deg,#3FB6C8 0px,#6FCAD3 140px,#B3E0DA 250px,#E4D6CA 330px,#EFD8C2 560px,#D3D56E 560px,#B8C65E 1100px,#9DB550 2600px);}
   /* 舞台底色往左右下延伸：舞台是獨立圖層，夜色(相乘)在舞台外面要有底色可以乘，不然寬螢幕兩側會有接縫 */
-  .stage-ext{position:absolute; z-index:-1; top:0; left:-3000px; right:-3000px; bottom:-3000px; background:linear-gradient(180deg,#56B4E6 0px,#7CC5EC 140px,#B6DAEA 250px,#E4D6CA 330px,#EFD8C2 560px,#D3D56E 560px,#B8C65E 1100px,#9DB550 2600px);}
+  .stage-ext{position:absolute; z-index:-1; top:0; left:-3000px; right:-3000px; bottom:-3000px; background:linear-gradient(180deg,#3FB6C8 0px,#6FCAD3 140px,#B3E0DA 250px,#E4D6CA 330px,#EFD8C2 560px,#D3D56E 560px,#B8C65E 1100px,#9DB550 2600px);}
   .stage img{position:absolute;} .stage img.o{transform:translate(-50%,-100%);} .stage img.sk{transform:translate(-50%,-100%);}   /* 櫻花不加白邊 */
   .stage > svg{position:absolute; left:0; top:0;} .stage > div > svg{display:block; width:100%; height:auto;}
   .stage .o{filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff);}
@@ -407,7 +407,7 @@
     document.querySelector('.temple').style.height = Math.max(0, 757 * k - 48 - 34) + 'px';   // 籤筒站在鳥居前的參道上
     // 寬螢幕時舞台兩側露出的背景：用跟舞台同一條漸層、同一個縮放比例，天空和草地的交界才接得起來
     var top = document.getElementById('stage').getBoundingClientRect().top;
-    var st = [['#56B4E6',0],['#7CC5EC',140],['#B6DAEA',250],['#E4D6CA',330],['#EFD8C2',560],['#D3D56E',560],['#B8C65E',1100],['#9DB550',2600]];
+    var st = [['#3FB6C8',0],['#6FCAD3',140],['#B3E0DA',250],['#E4D6CA',330],['#EFD8C2',560],['#D3D56E',560],['#B8C65E',1100],['#9DB550',2600]];
     document.querySelector('.bg').style.background = 'linear-gradient(180deg,' +
       st.map(function(x){ return x[0] + ' ' + (top + x[1] * k).toFixed(1) + 'px'; }).join(',') + ')';
     var nt = [['#3D63B8',0],['#5F78CC',180],['#9C7CC8',360],['#E77A9E',500],['#FF6E84',560],['#A15FAE',600],['#6C4BA2',1000],['#3E2F7C',2600]];

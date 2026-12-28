@@ -39,7 +39,14 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   };
-  NY.stars = function (n) { return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); };
+  // 手繪胖星星：實心=有、空心=沒有(跟雷雕印的詩籤同一顆)
+  var STAR_D = 'M51.1 2.0 49.1 2.0 45.5 3.5 44.2 4.8 38.5 14.2 31.5 30.7 16.0 32.5 5.5 35.0 2.5 36.7 1.1 38.0 -0.0 40.3 -0.0 42.9 3.2 48.2 12.8 57.5 21.3 63.9 18.1 75.9 16.0 89.3 16.8 94.4 17.5 95.8 19.8 97.6 23.0 97.6 27.5 96.5 40.2 89.5 49.8 82.7 50.6 82.7 60.6 89.5 74.0 96.3 76.2 96.9 80.6 96.5 82.6 94.8 83.6 92.5 83.8 90.5 83.0 81.8 78.3 63.1 79.6 61.6 87.4 55.6 95.7 47.1 99.2 42.0 99.8 39.0 99.6 36.9 98.1 35.0 95.8 33.5 90.8 32.2 77.5 30.5 67.7 30.3 64.0 20.8 57.2 7.5 54.7 4.4Z';
+  NY.stars = function (n) {
+    var h = '';
+    for (var i = 0; i < 5; i++) h += '<svg class="nstar" viewBox="-6 -6 112 112" aria-hidden="true"><path d="' + STAR_D + '" ' +
+      (i < n ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"') + '/></svg>';
+    return '<span class="nstars" role="img" aria-label="' + n + ' 顆星">' + h + '</span>';
+  };
 
   NY.copy = function (text, btn) {
     var done = function () { if (btn) { var t = btn.textContent; btn.textContent = '已複製'; setTimeout(function () { btn.textContent = t; }, 1500); } };

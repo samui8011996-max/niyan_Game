@@ -32,6 +32,9 @@ a{color:var(--brown);}
   pointer-events:none; z-index:3;
   background:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='56'%3E%3Cpath d='M0 6 Q60 22 120 6' stroke='%238B603A' stroke-width='1.5' fill='none'/%3E%3Cline x1='60' y1='14' x2='60' y2='20' stroke='%238B603A' stroke-width='1.5'/%3E%3Crect x='54' y='19' width='12' height='4' rx='1' fill='%23C9A15B'/%3E%3Cellipse cx='60' cy='33' rx='12' ry='11' fill='%23B8402E'/%3E%3Cpath d='M60 22 V44 M53 24 Q49 33 53 42 M67 24 Q71 33 67 42' stroke='%238C2B20' stroke-width='1' fill='none'/%3E%3Crect x='54' y='43' width='12' height='4' rx='1' fill='%23C9A15B'/%3E%3Cpath d='M58 47 v7 M60 47 v8 M62 47 v7' stroke='%23C9A15B' stroke-width='1'/%3E%3C/svg%3E") repeat-x top center;}
 
+/* 手繪星星(NY.stars) */
+.nstar{display:inline-block; width:1em; height:1em; margin:.04em; vertical-align:-.12em;}
+
 /* 卡片／彈窗 */
 .ov{position:fixed; inset:0; z-index:20; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(74,63,53,.45);}
 .ov.on{display:flex; animation:fade .25s ease;}
