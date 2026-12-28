@@ -53,6 +53,12 @@
   /* 看籤（第 4、5 步）：手機神社縮小讓位給籤；電腦改左右並排，左神社、右籤 */
   body.result .panel{margin-top:20px;}
   /* 拜殿前的雙手貓：搖籤時發金光 */
+  /* 石燈:喵神亮(#tcat.lit)的時候燈也一起亮 */
+  .halo{opacity:0; transition:opacity .35s;}
+  .lampbox{transition:fill .35s;}
+  body:has(#tcat.lit) .halo{opacity:1; animation:lampflick 1.2s ease-in-out infinite;}
+  body:has(#tcat.lit) .lampbox{fill:#FFF0A8;}
+  @keyframes lampflick{0%,100%{opacity:.75;} 50%{opacity:1;}}
   #tcat.lit{animation:catglow 1.2s ease-in-out infinite, catfloat 1.6s ease-in-out infinite;}
   @keyframes catfloat{0%,100%{transform:translate(-50%,-100%);} 50%{transform:translate(-50%,calc(-100% - 34px));}}
   @keyframes catglow{0%,100%{filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 0 14px #FFD54A);}
@@ -241,17 +247,17 @@
       </g>
       
     
-      </svg></div><svg class="o" style="position:absolute;left:498px;top:504px" width="64" height="208" viewBox="0 0 40 130"><g filter="url(#speck)" stroke-linejoin="round" stroke-linecap="round">
+      </svg></div><svg class="o" style="position:absolute;left:498px;top:504px" width="64" height="208" viewBox="0 0 40 130" overflow="visible"><defs><radialGradient id="lampHalo"><stop offset="0" stop-color="#FFE27A" stop-opacity=".95"/><stop offset=".45" stop-color="#FFD54A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD54A" stop-opacity="0"/></radialGradient></defs><circle class="halo" cx="20" cy="26" r="34" fill="url(#lampHalo)"/><g filter="url(#speck)" stroke-linejoin="round" stroke-linecap="round">
 <rect x="17" y="40" width="6" height="84" rx="1.5" fill="#B8402E"/><rect x="10" y="122" width="20" height="7" rx="2.5" fill="#3E342C"/>
 <rect x="6" y="35" width="28" height="6" rx="3" fill="#B8402E"/>
-<rect x="8.5" y="16" width="23" height="20" rx="3.5" fill="#F2C14E" stroke="#B8402E" stroke-width="2.2"/>
-<path d="M14.5 17.5 V34.5 M20 17.5 V34.5 M25.5 17.5 V34.5" stroke="#B8402E" stroke-width="1.4"/>
+<rect class="lampbox" x="8.5" y="16" width="23" height="20" rx="3.5" fill="#F2C14E" stroke="#B8402E" stroke-width="3.4"/>
+<path d="M14.5 17.5 V34.5 M20 17.5 V34.5 M25.5 17.5 V34.5" stroke="#B8402E" stroke-width="2.2"/>
 <path d="M5 15.5 Q12 12 17 6.5 Q20 4 23 6.5 Q28 12 35 15.5 Q37 17.5 34.5 17.5 H5.5 Q3 17.5 5 15.5 Z" fill="#3E342C"/>
-<circle cx="20" cy="3.2" r="2.2" fill="#F2C14E"/></g></svg><svg class="o" style="position:absolute;left:1238px;top:504px" width="64" height="208" viewBox="0 0 40 130"><g filter="url(#speck)" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="20" cy="3.2" r="2.2" fill="#F2C14E"/></g></svg><svg class="o" style="position:absolute;left:1238px;top:504px" width="64" height="208" viewBox="0 0 40 130" overflow="visible"><circle class="halo" cx="20" cy="26" r="34" fill="url(#lampHalo)"/><g filter="url(#speck)" stroke-linejoin="round" stroke-linecap="round">
 <rect x="17" y="40" width="6" height="84" rx="1.5" fill="#B8402E"/><rect x="10" y="122" width="20" height="7" rx="2.5" fill="#3E342C"/>
 <rect x="6" y="35" width="28" height="6" rx="3" fill="#B8402E"/>
-<rect x="8.5" y="16" width="23" height="20" rx="3.5" fill="#F2C14E" stroke="#B8402E" stroke-width="2.2"/>
-<path d="M14.5 17.5 V34.5 M20 17.5 V34.5 M25.5 17.5 V34.5" stroke="#B8402E" stroke-width="1.4"/>
+<rect class="lampbox" x="8.5" y="16" width="23" height="20" rx="3.5" fill="#F2C14E" stroke="#B8402E" stroke-width="3.4"/>
+<path d="M14.5 17.5 V34.5 M20 17.5 V34.5 M25.5 17.5 V34.5" stroke="#B8402E" stroke-width="2.2"/>
 <path d="M5 15.5 Q12 12 17 6.5 Q20 4 23 6.5 Q28 12 35 15.5 Q37 17.5 34.5 17.5 H5.5 Q3 17.5 5 15.5 Z" fill="#3E342C"/>
 <circle cx="20" cy="3.2" r="2.2" fill="#F2C14E"/></g></svg><svg class="o" style="position:absolute;left:556.5px;top:481px" width="187" height="238" viewBox="31 140 62 82"><g filter="url(#speck)" stroke="#7E766B" stroke-width="1.5" stroke-linejoin="round">
 <path d="M46 221 L78 221 Q82.5 221 81.3 216.8 L78.5 204 L45.5 204 L42.7 216.8 Q41.5 221 46 221 Z" fill="#BDB6AA"/><rect x="42" y="199" width="40" height="6" rx="2.5" fill="#D8D2C7"/></g>

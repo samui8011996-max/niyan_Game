@@ -71,12 +71,11 @@ a{color:var(--brown);}
 .note{margin:8px 0 0; font-size:12px; line-height:1.7; color:var(--grey);}
 .note b{color:var(--brown);}
 
-/* 回地圖：木頭路標(箭頭板朝左＋木樁) */
-.home{position:fixed; z-index:15; left:22px; bottom:calc(30px + env(safe-area-inset-bottom)); padding:7px 14px 7px 8px; border:2px solid #8B603A; border-radius:3px 7px 7px 3px;
-  background:repeating-linear-gradient(0deg, rgba(139,96,58,.13) 0 2px, transparent 2px 7px), #C79B6D; box-shadow:0 3px 0 rgba(90,60,35,.35);
-  font-size:13px; font-weight:700; letter-spacing:.08em; color:#FFFDF8; text-shadow:0 1px 0 #8B603A; text-decoration:none;}
-.home::before{content:""; position:absolute; z-index:-1; left:-12px; top:50%; width:22px; height:22px; transform:translateY(-50%) rotate(45deg);
-  background:#C79B6D; border:2px solid #8B603A; border-width:0 0 2px 2px; border-radius:0 0 0 3px;}
-.home::after{content:""; position:absolute; z-index:-2; left:22px; top:100%; width:9px; height:30px; background:linear-gradient(90deg, #8B603A, #A47A50 45%, #8B603A); border-radius:1px 1px 2px 2px;}
+/* 回地圖：木頭路標(箭頭板朝左＋木樁在長方形板子正中間,不算箭頭尖)。板子用 border-image 九宮格:左邊 16px 是箭頭尖、中間橫向拉長,怎麼縮放都不會歪 */
+.home{position:fixed; z-index:15; left:14px; bottom:calc(30px + env(safe-area-inset-bottom)); box-sizing:border-box; height:36px; padding:0 6px 0 2px;
+  border-style:solid; border-width:3px 8px 3px 16px; border-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='36'><path d='M15 1H55Q59 1 59 5V31Q59 35 55 35H15L1 18Z' fill='%23C79B6D' stroke='%238B603A' stroke-width='2' stroke-linejoin='round'/><path d='M12 9.5H58M8 16.5H58M8 22.5H58M12 28.5H58' stroke='%238B603A' stroke-opacity='.14' stroke-width='1.6'/></svg>") 3 8 3 16 fill / 3px 8px 3px 16px stretch;
+  filter:drop-shadow(0 2px 0 rgba(90,60,35,.3));
+  font-size:13px; line-height:30px; font-weight:700; letter-spacing:.08em; color:#FFFDF8; text-shadow:0 1px 0 #8B603A; text-decoration:none;}
+.home::after{content:""; position:absolute; z-index:-1; left:calc(50% - 1px); top:calc(100% + 3px); width:9px; height:28px; background:linear-gradient(90deg, #8B603A, #A47A50 45%, #8B603A); border-radius:0 0 2px 2px;}
 .home:active{transform:translateY(1px);}
 .preview{position:fixed; z-index:15; left:50%; top:60px; transform:translateX(-50%); padding:4px 14px; border-radius:999px; background:rgba(139,96,58,.85); color:#fff; font-size:12px; white-space:nowrap; pointer-events:none;}
