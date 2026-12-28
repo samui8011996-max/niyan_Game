@@ -161,6 +161,13 @@
   .omk-foot{display:flex; gap:8px; justify-content:center; margin-top:12px; font-family:inherit;}
   .omk-foot [hidden]{display:none;}
   .omk-foot .btn{min-width:0; flex:1; max-width:220px; padding:11px 10px; font-size:15px;}
+  /* 電腦橫向寬螢幕：按鈕移到籤紙左右兩側（左＝收下、右＝重抽／關閉），籤紙不用留底部按鈕的高度 */
+  @media (orientation:landscape) and (min-width:820px){
+    .omk-foot{position:absolute; top:50%; left:-196px; right:-196px; margin:0; transform:translateY(-50%); justify-content:space-between; pointer-events:none;}
+    .omk-foot .btn{flex:none; width:172px; max-width:none; padding:14px 10px; font-size:17px; pointer-events:auto;}
+    #omkClose{margin-left:auto;}
+    .omk-foot .btn.line{background:#FBEFE3; box-shadow:0 4px 0 rgba(0,0,0,.18);}   /* 暗背景上要看得到 */
+  }
   #s4 .slip, #s5 .slip{display:none;}
   .linkbtn{border:0; background:none; padding:0; color:var(--brown); text-decoration:underline; cursor:pointer; font-size:13px;}   /* 籤改在彈出視窗看 */
 </style>
@@ -453,7 +460,8 @@
     var b = $('#omkBody'), p = o.querySelector('.omk-paper');
     p.style.zoom = ''; b.style.fontSize = ''; b.style.height = '';
     for (var f = 15; f > 10 && b.scrollWidth > b.clientWidth + 1; f -= 0.5) b.style.fontSize = f - 0.5 + 'px';
-    var k = Math.min(1, (window.innerHeight - 28) / p.offsetHeight);
+    var side = getComputedStyle(p.querySelector('.omk-foot')).position === 'absolute' ? 2 * 196 : 0;   // 按鈕在兩側時寬度也要算進去
+    var k = Math.min(1, (window.innerHeight - 28) / p.offsetHeight, (window.innerWidth - 28) / (p.offsetWidth + side));
     if (k < 1) p.style.zoom = k.toFixed(3);
   }
   window.addEventListener('resize', fitOmk);
