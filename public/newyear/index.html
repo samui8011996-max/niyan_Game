@@ -97,7 +97,7 @@
   .prod{cursor:pointer; z-index:6;}   /* 商品圖永遠在最上層（蓋過羊貓、招財貓、花瓣） */
   .prod img{display:block; width:var(--w,80px); transition:transform .15s;}
   .prod:hover img,.prod:focus-visible img{transform:translateY(-4px) scale(1.04);}
-  #psheep img{filter:drop-shadow(0 4px 3px rgba(140,60,30,.22));}
+  #psheep img{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 4px 3px rgba(140,60,30,.22));}
   #pbag img{filter:drop-shadow(0 4px 3px rgba(140,60,30,.22));}
   #pbag{left:28%; top:61%; --w:min(18vw,78px);} #psheep{left:78%; top:98%; --w:min(23vw,96px);}   /* 福袋放左邊路旁空地、羊貓公仔放大 */
   /* 橫式（電腦） */
