@@ -104,9 +104,8 @@
   @media (min-aspect-ratio:1/1){
     #temple{left:22%; top:54%; --w:250px;}
     #sheep{left:76%; top:58%; --w:275px;}
-    /* 標籤靠近建築又不蓋到圖（用 transform 移，原位空間保留、建築不會跟著動）：羊圈牧場在柵欄正上方、雜貨店在店左邊；喵神籤維持在鳥居下 */
+    /* 標籤靠近建築又不蓋到圖（用 transform 移，原位空間保留、建築不會跟著動）：羊圈牧場在柵欄正上方；喵神籤、雜貨店維持在建築下 */
     #sheep .lb{transform:translate(calc(var(--w) * 0.31), calc(var(--w) * -0.6));}
-    #shop .lb{transform:translate(calc(-50% - var(--w) * 0.47), calc(var(--w) * -0.42));}
     #board{left:50%; top:54%; --w:130px;}
     #shop{left:35%; top:84%; --w:200px;}
     #pbag{left:10%; top:90%; --w:78px;} #psheep{left:87%; top:74%; --w:88px;}
