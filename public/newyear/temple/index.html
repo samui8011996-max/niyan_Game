@@ -195,16 +195,14 @@
   .omk-body .y{color:#3F7A3A !important;}
   .omk-foot{display:flex; gap:10px; justify-content:center; width:min(92vw, 480px); margin-top:18px; font-family:inherit;}   /* 按鈕在籤紙外面下方，隔一段距離 */
   .omk-foot [hidden]{display:none;}
-  /* 收下籤 → 留信箱頁的宣傳：金羊貓講話，用 95 折碼下單送印著這支籤的明信片 */
-  .keep-ad{display:flex; align-items:flex-end; gap:8px; margin:0 0 12px;}
-  .keep-ad .sc{width:62px; flex:none; filter:drop-shadow(0 3px 4px rgba(0,0,0,.25)); animation:omk-bob 1.6s ease-in-out infinite;}
-  @keyframes omk-bob{0%,100%{translate:0 0;} 50%{translate:0 -5px;}}
-  .keep-ad .bub{position:relative; flex:1; display:flex; align-items:center; gap:10px; padding:9px 11px; border-radius:14px; background:#FFFDF8; border:2px solid var(--tea,#C8903A); color:#5A3A28; font-size:13px; line-height:1.5; text-align:left;}
-  .keep-ad .bub::before{content:""; position:absolute; right:100%; bottom:12px; border:8px solid transparent; border-right-color:var(--tea,#C8903A);}
-  .keep-ad .bub b{display:block; font-size:14px; color:#B8302A;}
-  .keep-ad em{font-style:normal; font-weight:700; color:#B8302A; background:linear-gradient(transparent 60%,#FBE3A0 60%);}
-  .keep-ad .bub img{width:78px; flex:none; border-radius:3px; box-shadow:0 2px 5px rgba(0,0,0,.25); transform:rotate(-4deg);}
-  @media (max-width:420px){ .keep-ad .sc{width:52px;} .keep-ad .bub{font-size:12px; gap:8px; padding:8px 9px;} .keep-ad .bub img{width:60px;} }
+  /* 收下籤 → 留信箱頁的宣傳：金色橫條，左邊明信片、右邊文字 */
+  .keep-ad{display:flex; align-items:center; gap:14px; margin:0 0 14px; padding:10px 14px 10px 10px; border-radius:12px; background:linear-gradient(100deg,#FBE7B5,#FFF6DD 70%); border:1.5px dashed var(--tea,#C8903A); text-align:left; color:#5A3A28;}
+  .keep-ad img{width:92px; flex:none; border-radius:3px; border:3px solid #fff; box-shadow:0 3px 8px rgba(90,50,20,.3); transform:rotate(-5deg);}
+  .keep-ad .t{font-size:13px; line-height:1.55;}
+  .keep-ad .tag{display:inline-block; margin:0 0 3px; padding:1px 9px; border-radius:999px; background:#B8302A; color:#FBE3A0; font-size:11.5px; font-weight:700; letter-spacing:1px;}
+  .keep-ad b{display:block; font-size:15px; color:#B8302A; letter-spacing:.5px;}
+  .keep-ad em{font-style:normal; font-weight:700; color:#B8302A;}
+  @media (max-width:420px){ .keep-ad{gap:10px; padding:8px 10px 8px 8px;} .keep-ad img{width:72px;} .keep-ad .t{font-size:12px;} .keep-ad b{font-size:14px;} }
   .omk-foot .btn{min-width:0; flex:1; max-width:220px; padding:11px 10px; font-size:15px;}
   .omk-foot .btn.line{background:#FBEFE3;}   /* 暗背景上要看得到 */
   #s4 .slip, #s5 .slip{display:none;}
@@ -370,7 +368,7 @@
     <!-- 4b. 留信箱 -->
     <div class="step" id="s4b">
       <form class="form" id="form" novalidate>
-        <div class="keep-ad"><img class="sc" src="/assets/newyear/sheepcat-gold.svg" alt=""><div class="bub"><div><b>用 95 折碼下單</b>隨貨送你<em>印著這支籤</em>的<br>神社立體明信片！</div><img src="/assets/newyear/postcard-front.webp" alt="神社立體明信片"></div></div>
+        <div class="keep-ad"><img src="/assets/newyear/postcard-front.webp" alt="神社立體明信片"><div class="t"><span class="tag">收下籤加碼</span><b>用 95 折碼下單</b>隨貨送你<em>印著這支籤</em>的<span style="white-space:nowrap">神社立體明信片</span></div></div>
         <p class="sub" style="margin:0 0 8px;text-align:center">留下信箱，籤詩寄給你<br>再送官網 <b>95 折</b>碼</p>
         <input type="email" name="email" placeholder="你的 Email" autocomplete="email" inputmode="email" required>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
