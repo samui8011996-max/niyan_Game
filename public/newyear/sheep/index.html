@@ -86,6 +86,15 @@
   .rules .no b{color:var(--red);}
   .prize{margin:0 0 12px; padding:10px 12px; border-radius:14px; background:#F6F1E8; font-size:12px; line-height:1.7; text-align:left; color:var(--ink);}
   .prize b{color:var(--brown);}
+  .extra{margin:-4px 0 12px; font-size:12px; color:#9A8A78; text-align:center;} .extra b{color:var(--red,#B8302A);}
+  .prize .pz-t{font-weight:700; color:var(--brown); font-size:13px; text-align:center; margin-bottom:6px;}
+  .prize .pz{list-style:none; margin:0; padding:0;}
+  .prize .pz li{display:flex; align-items:center; gap:8px; padding:4px 0; border-top:1px dashed #E3D6C2;}
+  .prize .pz li:first-child{border-top:0;}
+  .prize .pz i{flex:none; width:20px; height:20px; border-radius:50%; font-style:normal; font-weight:700; font-size:11px; line-height:20px; text-align:center; color:#fff;}
+  .prize .pz i.g{background:#D9A33A;} .prize .pz i.s{background:#9A958C;} .prize .pz i.w{background:#fff; color:#8B603A; box-shadow:inset 0 0 0 1.5px #D8C8B0;}
+  .prize .pz span{font-weight:700;} .prize .pz small{display:block; font-weight:400; font-size:11px; color:#9A8A78; line-height:1.4;}
+  .prize .pz-n{margin-top:6px; font-size:11px; color:#9A8A78; text-align:center;}
   .board{margin:0 0 12px; font-size:13px;}
   .board .t{font-size:12px; color:var(--grey); margin-bottom:4px;}
   .board ol{list-style:none; margin:0; padding:0; display:grid; gap:4px;}
@@ -178,17 +187,17 @@
 <div class="ov on" id="ovStart">
   <div class="card">
     <h1>羊圈牧場數羊</h1>
-    <p class="sub">羊貓躲在樹林裡，<b>冒出來就點牠</b>，牠會跳進羊圈幫你數。<br>小心！招財貓也混在樹林裡，<b>點到招財貓就結束</b>。</p>
+    <p class="sub">羊貓從樹林冒出來就<b>點牠</b>，牠會跳進羊圈。<br><b>點到招財貓</b>或<b>漏掉羊貓</b>就結束。</p>
     <div class="rules">
       <div><img data-sheep="w" alt=""><b>白羊貓</b>+1 分</div>
       <div><img data-sheep="g" alt=""><b>灰羊貓</b>+2 分</div>
       <div><img data-sheep="k" alt=""><b>金羊貓</b>超稀有 +5</div>
       <div class="no"><img data-product="fu-pink" alt=""><b>招財貓</b>不能點</div>
     </div>
+    <p class="extra">抱著元寶的羊貓再 <b>+3</b>・越玩越快，後面會一次冒好幾隻</p>
     <div class="prize" id="prize"></div>
     <div class="board" id="boardStart"><div class="t">活動排行榜</div><div class="none">載入中…</div></div>
     <button type="button" class="btn" id="startBtn">開始數羊</button>
-    <p class="note">抱著元寶的羊貓再多 +3 分！越玩越快，後面會一次冒好幾隻。點到招財貓（胖胖貓、雙手貓）馬上結束；羊貓沒點到、讓牠跑掉一隻也會結束。</p>
   </div>
 </div>
 
@@ -233,8 +242,10 @@
   var RATE = { w:70, g:22, k:3 };              // 羊貓出場比例（金羊貓約 3%，後端會檢查不能太多）
   var LIVES = 1;                               // 跑掉幾隻羊就結束（只有一次機會，不顯示愛心）
   var TICKET = 60;                             // 結束畫面「數得好！」的門檻分數
-  var PRIZE_HTML = '<b>活動結束時總排行前 3 名</b>：第 1 名金羊貓公仔（約 8 公分，<small>擺飾公仔，非擴香石</small>）、第 2 名灰羊貓、第 3 名白羊貓公仔<br>' +
-    '不限遊玩次數，只算你的最高分。活動到 2/20 元宵。';
+  var PRIZE_HTML = '<div class="pz-t">活動結束時，總排行前 3 名送羊貓公仔</div>' +
+    '<ol class="pz"><li><i class="g">1</i><span>金羊貓公仔<small>約 8 公分・擺飾公仔（非擴香石）</small></span></li>' +
+    '<li><i class="s">2</i><span>灰羊貓公仔</span></li><li><i class="w">3</i><span>白羊貓公仔</span></li></ol>' +
+    '<div class="pz-n">不限遊玩次數，只算最高分・活動到 2/20 元宵</div>';
   // 難度：一般人約 60～80 秒能到 60 分，之後越來越快
   var upT  = function(s){ return Math.max(0.75, 1.7 - s * 0.012); };          // 冒出來停留幾秒
   var gapT = function(s){ return Math.max(0.38, 1.0 - s * 0.008) + Math.random() * 0.2; };   // 隔多久冒下一批
@@ -533,7 +544,7 @@
   }
   NY.api('/api/sheep').then(function(d){
     if (!d.ok) { $('#boardStart').innerHTML = ''; return; }
-    $('#boardStart').innerHTML = boardHtml('活動排行榜（前 3 名送公仔）', (d.top || []).slice(0, 3));
+    $('#boardStart').innerHTML = boardHtml('目前排行', (d.top || []).slice(0, 3));
     if (d.closed) $('#prize').innerHTML = '新年活動已經在 2/20 結束，謝謝大家！遊戲還可以玩，但不再計分。';
   });
   if (!NY.started()) { var pv = document.createElement('div'); pv.className = 'preview'; pv.textContent = '搶先試玩中・2027/1/1 正式開跑'; document.body.appendChild(pv); }
