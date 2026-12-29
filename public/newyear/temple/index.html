@@ -19,7 +19,7 @@
   .cloud svg{display:block; width:100%; height:auto;}
   @keyframes drift{from{transform:translateX(-8px);}to{transform:translateX(8px);}}
   #cl1{left:-2%; top:7%; --w:min(30vw,220px);} #cl2{left:72%; top:4%; --w:min(26vw,190px); animation-delay:-6s;}
-  :root{--petal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 19.2C6.2 16.4 3.6 12 4.2 7 4.6 3.8 6.6 1.6 8.6 1.4L10 4.4 11.4 1.4C13.4 1.6 15.4 3.8 15.8 7 16.4 12 13.8 16.4 10 19.2Z' fill='%23FBDCE4' stroke='%23F4BFCD' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M10 16.5V8' stroke='%23F7CBD7' stroke-width='.6' stroke-linecap='round'/%3E%3C/svg%3E");}
+  :root{--petal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 19.2C6.2 16.4 3.6 12 4.2 7 4.6 3.8 6.6 1.6 8.6 1.4L10 4.4 11.4 1.4C13.4 1.6 15.4 3.8 15.8 7 16.4 12 13.8 16.4 10 19.2Z' fill='%23FBDCE4' stroke='%23F4BFCD' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M10 16.5V8' stroke='%23F7CBD7' stroke-width='.6' stroke-linecap='round'/%3E%3Cfilter id='t' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .3 0 0 0 0 .38 0 0 0 -2.4 1.3'/%3E%3CfeComposite in2='SourceAlpha' operator='in'/%3E%3C/filter%3E%3Cfilter id='w' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.7' numOctaves='2' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -2.6 1.45'/%3E%3CfeComposite in2='SourceAlpha' operator='in'/%3E%3C/filter%3E%3Cpath d='M10 19.2C6.2 16.4 3.6 12 4.2 7 4.6 3.8 6.6 1.6 8.6 1.4L10 4.4 11.4 1.4C13.4 1.6 15.4 3.8 15.8 7 16.4 12 13.8 16.4 10 19.2Z' filter='url(%23t)' opacity='.4'/%3E%3Cpath d='M10 19.2C6.2 16.4 3.6 12 4.2 7 4.6 3.8 6.6 1.6 8.6 1.4L10 4.4 11.4 1.4C13.4 1.6 15.4 3.8 15.8 7 16.4 12 13.8 16.4 10 19.2Z' filter='url(%23w)' opacity='.55'/%3E%3C/svg%3E");}
   /* 抽籤時天色變傍晚→夜晚(藍紫天＋粉紅地平線)：兩層蓋在場景上，一層色彩相乘壓暗、一層一般疊色推色相；石燈、喵神浮在夜色上面 */
   .nt{position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity 1s ease;}
   .nt-m{mix-blend-mode:multiply;}
@@ -62,7 +62,10 @@
   .stage-ext{position:absolute; z-index:-1; top:0; left:-3000px; right:-3000px; bottom:-3000px; background:linear-gradient(180deg,#3FB6C8 0px,#6FCAD3 140px,#B3E0DA 250px,#E4D6CA 330px,#EFD8C2 560px,#D3D56E 560px,#B8C65E 1100px,#9DB550 2600px);}
   .stage img{position:absolute;} .stage img.o{transform:translate(-50%,-100%);} .stage img.sk{transform:translate(-50%,-100%);}   /* 櫻花不加白邊 */
   .stage > svg{position:absolute; left:0; top:0;} .stage > div > svg{display:block; width:100%; height:auto;}
-  .stage .o{filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff);}
+  .stage .o,.stage-top .o{filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff);}
+  .bg-top{position:fixed; inset:0; z-index:1; overflow:hidden; pointer-events:none;}   /* 跟紙紋同層、排在紙紋後面 → 蓋在紙紋上；對話框(z 2)還是在最上面 */
+  .stage-top{position:absolute; left:50%; top:0; width:1800px; height:2600px; transform:translateX(-50%) scale(var(--k,.45)); transform-origin:50% 0;}
+  .stage-top img{position:absolute;} .stage-top img.o{transform:translate(-50%,-100%);}
   .temple{flex:0 0 auto; height:40dvh;}
   .temple > svg{display:block; width:100%; height:100%; overflow:visible; filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff);}
   .god{}   /* 不加動畫：外層白邊濾鏡跟不上會錯位 */
@@ -258,7 +261,7 @@
 <circle cx="80" cy="29" r="7" fill="#F2C14E" stroke="#B8402E" stroke-width="1.3"/>
 <path transform="translate(80 29) scale(.156) translate(-32 -22.4)" fill="#C8402E" d="M37.03,42.08c-3.44-2.06-6.84-1.41-10.24.48-1.46.81-3,1.6-4.61,1.99-7,1.72-12.33-3.35-11.06-10.41,1.41-7.87,9.52-15.09,18.22-16.24,8.43-1.11,17.24,3.74,20.55,11.42.65,1.51,1.19,3.18,1.29,4.8.47,7.77-3.24,10.78-10.83,8.94-1.09-.26-2.15-.64-3.34-.99Z M58.93,13.12c3.87,1.17,6.15,6.22,4.69,10.39-1.09,3.1-4.39,4.8-7.21,3.72-3.57-1.37-6.08-6.9-4.83-10.65.99-2.95,4.12-4.43,7.34-3.46Z M4.57,26.55C1.54,25.88-.58,21.57.14,17.57c.75-4.15,4.05-6.85,7.58-6.19,3.44.64,5.46,4.55,4.5,8.69-.9,3.9-4.72,7.14-7.65,6.49Z M42.21.48c3.99,1.09,6.36,5.79,5.18,10.35-.78,3.02-2.63,4.92-5.93,4.39-3.88-.63-6.87-6.81-5.58-11.19.94-3.21,3.13-4.29,6.33-3.55Z M28.13,9.31c-.98,3.57-4.75,6.07-7.52,4.98-2.56-1.01-4.4-5.51-3.55-8.68C17.93,2.38,21.77-.47,24.55.06c2.99.57,4.73,5.06,3.58,9.25Z"/>
 <clipPath id="ropeClip"><rect x="78.1" y="56.5" width="3.8" height="14" rx="1.9"/></clipPath><g clip-path="url(#ropeClip)"><rect x="78.1" y="56.5" width="3.8" height="14" fill="#FBF3E2"/><path d="M76.5 60.2 L83.5 56.4" stroke="#C8402E" stroke-width="1.6"/><path d="M76.5 61.6 L83.5 57.8" stroke="#FBF3E2" stroke-width="1.6"/><path d="M76.5 63.0 L83.5 59.2" stroke="#9DB26A" stroke-width="1.6"/><path d="M76.5 64.4 L83.5 60.6" stroke="#C8402E" stroke-width="1.6"/><path d="M76.5 65.8 L83.5 62.0" stroke="#FBF3E2" stroke-width="1.6"/><path d="M76.5 67.2 L83.5 63.4" stroke="#9DB26A" stroke-width="1.6"/><path d="M76.5 68.6 L83.5 64.8" stroke="#C8402E" stroke-width="1.6"/><path d="M76.5 70.0 L83.5 66.2" stroke="#FBF3E2" stroke-width="1.6"/><path d="M76.5 71.4 L83.5 67.6" stroke="#9DB26A" stroke-width="1.6"/><path d="M76.5 72.8 L83.5 69.0" stroke="#C8402E" stroke-width="1.6"/><path d="M76.5 74.2 L83.5 70.4" stroke="#FBF3E2" stroke-width="1.6"/></g><rect x="78.1" y="56.5" width="3.8" height="14" rx="1.9" fill="none" stroke="#8C6A4A" stroke-width=".7"/><path d="M78.4 47.4 Q78.4 45.6 80 45.6 Q81.6 45.6 81.6 47.4" fill="none" stroke="#B8902E" stroke-width="1.2" stroke-linecap="round"/><circle cx="80" cy="52" r="5" fill="#F2C14E" stroke="#B8902E" stroke-width="1.1"/><circle cx="78.3" cy="50.2" r="1.2" fill="#FBE7B7"/><ellipse cx="80" cy="51.4" rx="6" ry="1.6" fill="#F8D774" stroke="#B8902E" stroke-width=".8"/><path d="M80 54.6 V56.9" stroke="#6B4A1E" stroke-width=".8" stroke-linecap="round"/><circle cx="80" cy="54.4" r="1.15" fill="#6B4A1E"/><rect x="77.7" y="70" width="4.6" height="4" rx="1.4" fill="#D9A867" stroke="#6E4A2A" stroke-width=".9"/><path d="M78.4 74.6 H81.6 Q82.4 77.4 83.6 79.6 Q84.6 82.6 81.6 82.6 H78.4 Q75.4 82.6 76.4 79.6 Q77.6 77.4 78.4 74.6 Z" fill="url(#rgA)" stroke="#8C2B20" stroke-width=".7"/><path d="M79.3 75 H80.7 Q81.3 78.6 81.5 82.5 H78.5 Q78.7 78.6 79.3 75 Z" fill="#FBF3E2"/><rect x="77.9" y="73.6" width="4.2" height="1.8" rx=".9" fill="#FBF3E2" stroke="#B8902E" stroke-width=".5"/>
-</svg><img class="o" id="tcat" data-a="luckycat-round-yellow.svg" alt="" style="left:900px;top:608px;width:150px"><div class="o" style="position:absolute;left:600px;top:126px;width:600px;height:487.5px"><svg x="0" y="0" width="100%" height="100%" viewBox="0 0 160 130">
+</svg><div class="o" style="position:absolute;left:600px;top:126px;width:600px;height:487.5px"><svg x="0" y="0" width="100%" height="100%" viewBox="0 0 160 130">
       <g filter="url(#speck)">
       <rect x="33" y="30" width="10" height="90" fill="url(#rgB)"/><rect x="117" y="30" width="10" height="90" fill="url(#rgB)"/>
       <rect x="30" y="112" width="16" height="9" rx="1.5" fill="#3E342C"/><rect x="114" y="112" width="16" height="9" rx="1.5" fill="#3E342C"/>
@@ -394,16 +397,18 @@
 </div>
 <a class="home" href="../">回新年村地圖</a>
 <div class="paper"></div>
+<!-- 喵神：獨立一層蓋在紙紋上面（喵神不要有紙紋材質），位置、縮放跟舞台同步 -->
+<div class="bg-top" aria-hidden="true"><div class="stage-top" id="stageTop"><img class="o" id="tcat" data-a="luckycat-round-gold.svg" alt="" style="left:900px;top:608px;width:150px"></div></div>
 
 <script src="../common.js"></script>
 <script>
   document.querySelectorAll('.tlogo').forEach(function(im){ im.setAttribute('href', NY.assetURL('logo-mizunoni.svg')); });
   // 場景素材網址、縮放：明信片構圖寬 1800，手機以中間鳥居那片（約 860 寬）為準塞滿螢幕寬
-  document.querySelectorAll('#stage [data-a]').forEach(function(im){ im.src = NY.assetURL(im.getAttribute('data-a')); });
+  document.querySelectorAll('#stage [data-a], #stageTop [data-a]').forEach(function(im){ im.src = NY.assetURL(im.getAttribute('data-a')); });
   document.querySelectorAll('#stage [data-ah]').forEach(function(im){ im.setAttribute('href', NY.assetURL(im.getAttribute('data-ah'))); });
   function layoutStage(){
     var k = Math.max(.3, Math.min(innerWidth / 860, (innerHeight - 260) / 757));
-    document.getElementById('stage').style.setProperty('--k', k);
+    document.getElementById('stage').style.setProperty('--k', k); document.getElementById('stageTop').style.setProperty('--k', k);
     document.querySelector('.temple').style.height = Math.max(0, 757 * k - 48 - 34) + 'px';   // 籤筒站在鳥居前的參道上
     // 寬螢幕時舞台兩側露出的背景：用跟舞台同一條漸層、同一個縮放比例，天空和草地的交界才接得起來
     var top = document.getElementById('stage').getBoundingClientRect().top;

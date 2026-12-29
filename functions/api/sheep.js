@@ -1,8 +1,8 @@
 // 羊圈牧場數羊
-// GET  /api/sheep                       → 今天前 10 名（打碼信箱＋分數）、昨天前 3 名
+// GET  /api/sheep                       → 活動總排行前 10 名（打碼信箱＋分數；每個信箱取活動期間最高分）
 // POST /api/sheep { email, consent, w, g, k, y(元寶), wrong, secs, src }
 //      → 伺服器自己算分（白×1＋灰×2＋金×5），不合理的分數直接丟掉；同一個信箱每天只留最高分
-//        回傳今天排名、有沒有拿到今天的抽獎券、95 折碼
+//        回傳活動總排名、95 折碼（活動結束時總排行前 3 名得獎）
 //
 // 資料表：sheep_daily（見 schema_newyear.sql）
 
@@ -10,7 +10,6 @@ import { json, readLeadBody, saveLead, couponCode, nyClosed, nyStarted, twDay, m
 
 const SHEEP_POINTS = { w: 1, g: 2, k: 5 };
 const YUANBAO_POINTS = 3;   // 抱元寶的羊貓多加幾分（前端 YB.pts 一起改）
-const TICKET_SCORE = 60;   // 當天任一局過這個分數 = 1 張抽獎券（每人每天最多 1 張）
 const PER_SEC = 3;                // 每秒最多數幾隻羊（遊戲本身不可能更快）
 
 function sheepScore(b) {
@@ -25,23 +24,21 @@ function sheepScore(b) {
   return { w, g, k, wrong, secs, score: w * SHEEP_POINTS.w + g * SHEEP_POINTS.g + k * SHEEP_POINTS.k + y * YUANBAO_POINTS };
 }
 
-async function top(db, day, n) {
-  const { results } = await db
-    .prepare('SELECT nick, score FROM sheep_daily WHERE day = ?1 ORDER BY score DESC, updated_at ASC LIMIT ?2')
-    .bind(day, n)
-    .all();
+// 資料還是每天一筆（同信箱每天留最高分），總排行取每個信箱所有天數裡的最高分；
+// 同分時，比誰「最早」拿到這個最高分
+const BEST = `SELECT email, MAX(nick) AS nick, score, MIN(updated_at) AS at FROM sheep_daily d
+  WHERE score = (SELECT MAX(score) FROM sheep_daily x WHERE x.email = d.email) GROUP BY email`;
+
+async function top(db, n) {
+  const { results } = await db.prepare(`SELECT nick, score FROM (${BEST}) ORDER BY score DESC, at ASC LIMIT ?1`).bind(n).all();
   return results;
 }
 
 export async function onRequestGet({ env }) {
-  const today = twDay();
-  const yesterday = twDay(Date.now() - 86400000);
   return json({
     ok: true,
-    day: today,
-    top: await top(env.DB, today, 10),
-    yesterday: { day: yesterday, top: await top(env.DB, yesterday, 3) },
-    ticketScore: TICKET_SCORE,
+    day: twDay(),
+    top: await top(env.DB, 10),
     closed: nyClosed(),
     started: nyStarted(),
   });
@@ -79,12 +76,10 @@ export async function onRequestPost({ request, env }) {
     .bind(day, email, mask(email), s.score, s.w, s.g, s.k, s.wrong, s.secs, now)
     .run();
 
-  const mine = await env.DB.prepare('SELECT score, updated_at FROM sheep_daily WHERE day = ?1 AND email = ?2').bind(day, email).first();
-  // 排名：分數比我高的，或同分但比我早拿到的
-  const ahead = await env.DB.prepare(
-    'SELECT COUNT(*) AS n FROM sheep_daily WHERE day = ?1 AND (score > ?2 OR (score = ?2 AND updated_at < ?3))'
-  )
-    .bind(day, mine.score, mine.updated_at)
+  const mine = await env.DB.prepare(`SELECT score, at FROM (${BEST}) WHERE email = ?1`).bind(email).first();
+  // 總排名：最高分比我高的，或同分但比我早拿到的
+  const ahead = await env.DB.prepare(`SELECT COUNT(*) AS n FROM (${BEST}) WHERE score > ?1 OR (score = ?1 AND at < ?2)`)
+    .bind(mine.score, mine.at)
     .first();
 
   return json({
@@ -95,8 +90,6 @@ export async function onRequestPost({ request, env }) {
     score: s.score,
     best: mine.score,
     rank: ahead.n + 1,
-    ticket: mine.score >= TICKET_SCORE,
-    ticketScore: TICKET_SCORE,
-    top: await top(env.DB, day, 10),
+    top: await top(env.DB, 10),
   });
 }

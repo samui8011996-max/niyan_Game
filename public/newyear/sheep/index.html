@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>羊圈牧場數羊｜泥研新年村</title>
-<meta name="description" content="羊貓躲在樹林裡，冒出來就點牠，數進羊圈！點到招財貓就結束。每日排行榜前三名送羊貓公仔。">
+<meta name="description" content="羊貓躲在樹林裡，冒出來就點牠，數進羊圈！點到招財貓就結束。活動結束時總排行前三名送羊貓公仔。">
 <meta property="og:title" content="羊圈牧場數羊｜泥研新年村">
-<meta property="og:description" content="樹林裡冒出羊貓就點，點到招財貓就結束！每日排行榜前三名送羊貓公仔。">
+<meta property="og:description" content="樹林裡冒出羊貓就點，點到招財貓就結束！活動結束時總排行前三名送羊貓公仔。">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="../common.css">
 <style>
@@ -186,7 +186,7 @@
       <div class="no"><img data-product="fu-pink" alt=""><b>招財貓</b>不能點</div>
     </div>
     <div class="prize" id="prize"></div>
-    <div class="board" id="boardStart"><div class="t">今日排行榜</div><div class="none">載入中…</div></div>
+    <div class="board" id="boardStart"><div class="t">活動排行榜</div><div class="none">載入中…</div></div>
     <button type="button" class="btn" id="startBtn">開始數羊</button>
     <p class="note">抱著元寶的羊貓再多 +3 分！越玩越快，後面會一次冒好幾隻。點到招財貓（胖胖貓、雙手貓）馬上結束；羊貓沒點到、讓牠跑掉一隻也會結束。</p>
   </div>
@@ -201,7 +201,7 @@
 
     <!-- 還沒留過信箱 -->
     <form class="form" id="form" novalidate hidden>
-      <p class="sub" style="margin:0 0 8px;text-align:center">留下信箱，登上<b>今日排行榜</b>、抽羊貓公仔，<br>再送你官網 <b>95 折</b>碼</p>
+      <p class="sub" style="margin:0 0 8px;text-align:center">留下信箱，登上<b>活動排行榜</b>、拚羊貓公仔，<br>再送你官網 <b>95 折</b>碼</p>
       <input type="email" name="email" placeholder="你的 Email" autocomplete="email" inputmode="email" required>
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="ok"><input type="checkbox" name="consent" checked>我同意泥研製所寄送活動結果與優惠電子報（可隨時取消訂閱）</label>
@@ -232,10 +232,9 @@
   var YB = { p:0.15, pts:3 };                  // 白／灰羊貓抱元寶的機率、元寶加幾分（後端也要一起改）
   var RATE = { w:70, g:22, k:3 };              // 羊貓出場比例（金羊貓約 3%，後端會檢查不能太多）
   var LIVES = 1;                               // 跑掉幾隻羊就結束（只有一次機會，不顯示愛心）
-  var TICKET = 60;                             // 當天任一局過這個分數 = 1 張抽獎券
-  var PRIZE_HTML = '<b>每日排行榜前 3 名</b>：第 1 名金羊貓公仔（約 8 公分，<small>擺飾公仔，非擴香石</small>）、第 2 名灰羊貓、第 3 名白羊貓公仔<br>' +
-    '<b>當天任一局 ' + TICKET + ' 分以上</b>：得 1 張抽獎券（每人每天 1 張）<br>' +
-    '不限遊玩次數，每天只算你的最高分。活動到 2/20 元宵。';
+  var TICKET = 60;                             // 結束畫面「數得好！」的門檻分數
+  var PRIZE_HTML = '<b>活動結束時總排行前 3 名</b>：第 1 名金羊貓公仔（約 8 公分，<small>擺飾公仔，非擴香石</small>）、第 2 名灰羊貓、第 3 名白羊貓公仔<br>' +
+    '不限遊玩次數，只算你的最高分。活動到 2/20 元宵。';
   // 難度：一般人約 60～80 秒能到 60 分，之後越來越快
   var upT  = function(s){ return Math.max(0.75, 1.7 - s * 0.012); };          // 冒出來停留幾秒
   var gapT = function(s){ return Math.max(0.38, 1.0 - s * 0.008) + Math.random() * 0.2; };   // 隔多久冒下一批
@@ -530,11 +529,11 @@
   function boardHtml(title, rows){
     return '<div class="t">' + esc(title) + '</div>' + (rows && rows.length
       ? '<ol>' + rows.map(function(r, i){ return '<li><span>' + (i + 1) + '. ' + esc(r.nick) + '</span><b>' + r.score + ' 分</b></li>'; }).join('') + '</ol>'
-      : '<div class="none">今天還沒有人上榜，第一名就是你！</div>');
+      : '<div class="none">還沒有人上榜，第一名就是你！</div>');
   }
   NY.api('/api/sheep').then(function(d){
     if (!d.ok) { $('#boardStart').innerHTML = ''; return; }
-    $('#boardStart').innerHTML = boardHtml('今日排行榜（前 3 名送公仔）', (d.top || []).slice(0, 3));
+    $('#boardStart').innerHTML = boardHtml('活動排行榜（前 3 名送公仔）', (d.top || []).slice(0, 3));
     if (d.closed) $('#prize').innerHTML = '新年活動已經在 2/20 結束，謝謝大家！遊戲還可以玩，但不再計分。';
   });
   if (!NY.started()) { var pv = document.createElement('div'); pv.className = 'preview'; pv.textContent = '搶先試玩中・2027/1/1 正式開跑'; document.body.appendChild(pv); }
@@ -575,12 +574,11 @@
         if (d.closed) h = '活動已經結束，這局不列入排行榜。';
         else if (!d.counted) h = '這局的分數怪怪的，沒有列入排行榜，再玩一次看看！';
         else {
-          h = '今天第 <b>' + d.rank + '</b> 名　今日最高 <b>' + d.best + '</b> 分';
-          h += d.ticket ? '<br><span class="tk">已拿到今天的抽獎券</span>' : '<br>今天再拿到 ' + d.ticketScore + ' 分就有抽獎券（還差 ' + Math.max(0, d.ticketScore - d.best) + ' 分）';
+          h = '目前第 <b>' + d.rank + '</b> 名　你的最高 <b>' + d.best + '</b> 分';
         }
         $('#resBox').innerHTML = h;
         $('#code').textContent = d.code;
-        $('#boardEnd').innerHTML = d.top ? boardHtml('今日排行榜', d.top.slice(0, 5)) : '';
+        $('#boardEnd').innerHTML = d.top ? boardHtml('活動排行榜', d.top.slice(0, 5)) : '';
         $('#mail').textContent = email;
         $('#result').hidden = false;
       });

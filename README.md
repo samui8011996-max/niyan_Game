@@ -29,7 +29,7 @@
 |---|---|
 | `/newyear/` | 新年村地圖：喵神籤、羊圈牧場、泥研雜貨店（官網）、公告欄、施工中 |
 | `/newyear/temple/` | 喵神籤：擲筊 → 搖籤筒 → 籤詩 → 留信箱領 95 折，籤存進 D1 |
-| `/newyear/sheep/` | 羊圈牧場數羊：羊貓要跳、商品不能跳，每日排行榜 |
+| `/newyear/sheep/` | 羊圈牧場數羊：羊貓要跳、商品不能跳，活動總排行（結束時前 3 名得獎） |
 
 | 檔案 | 用途 |
 |---|---|
@@ -41,7 +41,7 @@
 | `schema_newyear.sql` | `fortune_fragments`、`fortune_draws`、`sheep_daily` |
 | `官網嵌入碼_新年.html` | 貼到 SHOPLINE「自訂 HTML」 |
 
-可調的地方：等級機率在 `lib/fortune.js` 的 `GRADES`；數羊分數、出場比例、速度、抽獎券門檻、獎品文字在 `public/newyear/sheep/index.html` 最上面（分數和門檻要跟 `functions/api/sheep.js` 一起改）；混進羊群的商品名單和連結在 `public/newyear/common.js` 的 `NY.PRODUCTS`。
+可調的地方：等級機率在 `lib/fortune.js` 的 `GRADES`；數羊分數、出場比例、速度、獎品文字在 `public/newyear/sheep/index.html` 最上面（分數和門檻要跟 `functions/api/sheep.js` 一起改）；混進羊群的商品名單和連結在 `public/newyear/common.js` 的 `NY.PRODUCTS`。
 
 上線前：
 
