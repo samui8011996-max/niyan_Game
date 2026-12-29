@@ -1,0 +1,57 @@
+<!-- 2027 新年首頁輪播（3 張，電腦寬版／手機方形自動切換）：整段貼到 SHOPLINE 的「自訂 HTML」區塊 -->
+<!-- 換連結：改每張 <a href="..."> 的網址就好；圖片放在 niyan-game.pages.dev/assets/banner/ -->
+<style>
+  .nyb{position:relative; max-width:1400px; margin:0 auto; overflow:hidden; border-radius:0; background:#8E1F1A; user-select:none; -webkit-user-select:none;}
+  .nyb-track{display:flex; transition:transform .6s cubic-bezier(.4,0,.2,1); will-change:transform;}
+  .nyb-slide{flex:0 0 100%; display:block; line-height:0;}
+  .nyb-slide img{display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; -webkit-user-drag:none;}
+  @media (min-width:768px){ .nyb-slide img{aspect-ratio:2400/1272;} }
+  .nyb-dots{position:absolute; left:0; right:0; bottom:12px; display:flex; justify-content:center; gap:8px; z-index:2;}
+  .nyb-dots button{width:9px; height:9px; padding:0; border:0; border-radius:999px; background:rgba(255,255,255,.55); cursor:pointer; transition:width .3s, background .3s;}
+  .nyb-dots button.on{width:26px; background:#F6D57A;}
+  .nyb-arw{position:absolute; top:50%; z-index:2; width:44px; height:44px; margin-top:-22px; border:0; border-radius:50%; background:rgba(0,0,0,.28); color:#fff; font-size:22px; line-height:44px; cursor:pointer; display:none;}
+  .nyb-arw:hover{background:rgba(0,0,0,.45);}
+  .nyb-prev{left:16px;} .nyb-next{right:16px;}
+  @media (min-width:768px){ .nyb-arw{display:block;} .nyb-dots{bottom:18px;} }
+</style>
+<div class="nyb" id="nyb">
+  <div class="nyb-track">
+    <!-- 1. 三羊開泰：羊年胖胖貓 -->
+    <a class="nyb-slide" href="https://www.niyan-cement.com/products/%E3%80%90%E4%B8%89%E7%BE%8A%E9%96%8B%E6%B3%B0%E3%80%91%E7%BE%8A%E5%B9%B4%E5%96%9C%E6%B0%A3%E6%B4%8B%E6%B4%8B%E8%83%96%E8%83%96%E8%B2%93" target="_top">
+      <picture><source media="(min-width:768px)" srcset="https://niyan-game.pages.dev/assets/banner/ny-sheep-pc.webp"><img src="https://niyan-game.pages.dev/assets/banner/ny-sheep-m.webp" alt="2027 羊年限定 三羊開泰 羊年喜氣洋洋胖胖貓"></picture>
+    </a>
+    <!-- 2. 好運成對：金運×招福 -->
+    <a class="nyb-slide" href="https://www.niyan-cement.com/products/%E3%80%90%E5%A5%BD%E9%81%8B%E6%88%90%E5%B0%8D%E3%80%91%E8%83%96%E8%83%96%E9%87%91%E9%81%8B%E6%8B%9B%E7%A6%8F%E8%B2%93%E4%B8%80%E5%B0%8D%E5%A4%A7-%E9%A1%8F%E8%89%B2%E8%87%AA%E9%81%B8" target="_top">
+      <picture><source media="(min-width:768px)" srcset="https://niyan-game.pages.dev/assets/banner/ny-pair-pc.webp"><img src="https://niyan-game.pages.dev/assets/banner/ny-pair-m.webp" alt="好運成對 金運×招福 大尺寸胖胖貓一對" loading="lazy"></picture>
+    </a>
+    <!-- 3. 貓來運轉：好運喵喵禮盒 -->
+    <a class="nyb-slide" href="https://www.niyan-cement.com/products/%E3%80%90%E5%A5%BD%E9%81%8B%E7%A6%AE%E7%9B%92%E3%80%91%E8%83%96%E8%83%96%E6%8B%9B%E8%B2%A1%E6%8B%9B%E7%A6%8F%E8%B2%93-%E5%B0%8F%E7%B2%BE%E6%B2%B9%E7%A6%AE%E7%9B%92%E6%94%B6%E7%A6%AE%E8%80%85%E5%8F%AF%E4%BB%BB%E9%81%B8" target="_top">
+      <picture><source media="(min-width:768px)" srcset="https://niyan-game.pages.dev/assets/banner/ny-box-pc.webp"><img src="https://niyan-game.pages.dev/assets/banner/ny-box-m.webp" alt="貓來運轉 好運喵喵禮盒" loading="lazy"></picture>
+    </a>
+  </div>
+  <button type="button" class="nyb-arw nyb-prev" aria-label="上一張">&#8249;</button>
+  <button type="button" class="nyb-arw nyb-next" aria-label="下一張">&#8250;</button>
+  <div class="nyb-dots"></div>
+</div>
+<script>
+(function(){
+  var root = document.getElementById('nyb'); if (!root || root.dataset.ok) return; root.dataset.ok = 1;
+  var track = root.querySelector('.nyb-track'), slides = track.children, n = slides.length;
+  var dots = root.querySelector('.nyb-dots'), i = 0, timer = null, WAIT = 5000;
+  for (var k = 0; k < n; k++) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', '第 ' + (k + 1) + ' 張'); b.onclick = (function(k){ return function(){ go(k); }; })(k); dots.appendChild(b); }
+  function go(k){ i = (k + n) % n; track.style.transform = 'translateX(' + (-100 * i) + '%)'; for (var j = 0; j < n; j++) dots.children[j].classList.toggle('on', j === i); restart(); }
+  function restart(){ clearInterval(timer); timer = setInterval(function(){ go(i + 1); }, WAIT); }
+  root.querySelector('.nyb-prev').onclick = function(){ go(i - 1); };
+  root.querySelector('.nyb-next').onclick = function(){ go(i + 1); };
+  root.addEventListener('mouseenter', function(){ clearInterval(timer); });
+  root.addEventListener('mouseleave', restart);
+  /* 手機左右滑 */
+  var x0 = null, moved = false;
+  root.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; moved = false; clearInterval(timer); }, {passive:true});
+  root.addEventListener('touchmove', function(e){ if (x0 !== null && Math.abs(e.touches[0].clientX - x0) > 10) moved = true; }, {passive:true});
+  root.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); else restart(); });
+  track.addEventListener('click', function(e){ if (moved) { e.preventDefault(); moved = false; } }, true);
+  document.addEventListener('visibilitychange', function(){ document.hidden ? clearInterval(timer) : restart(); });
+  go(0);
+})();
+</script>
