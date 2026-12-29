@@ -47,7 +47,7 @@
 
 1. 建表：`wrangler d1 execute game --remote --file=schema_newyear.sql`
 2. 匯入籤文：`node fortune/build.mjs`，再 `wrangler d1 execute game --remote --file=fortune/seed.sql`（之後改籤文也是這兩步，已抽的籤不受影響）
-3. 優惠碼沿用聖誕節的 `NIYAN95`（95 折），`wrangler.toml` 的 `NY_COUPON_CODE` 要跟 SHOPLINE 上的名稱一樣
+3. SHOPLINE 建優惠碼 `MIAO95`（95 折、每位會員限用一次），名稱要跟 `wrangler.toml` 的 `NY_COUPON_CODE` 一樣
 4. Cloudflare Pages 加 Secret `NY_SECRET`（隨便一串長亂碼，籤的簽章用；沒設會用 `ADMIN_KEY`）
 5. 想寄「籤詩＋折扣碼」確認信才要設：`BREVO_KEY`（Secret）、`BREVO_SENDER`（Brevo 驗證過的寄件信箱）、`BREVO_LIST_ID`（名單編號）。沒設就不寄，不影響領碼
 
