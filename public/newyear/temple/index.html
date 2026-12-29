@@ -63,7 +63,7 @@
   .stage-ext{position:absolute; z-index:-1; top:0; left:-3000px; right:-3000px; bottom:-3000px; background:linear-gradient(180deg,#3FB6C8 0px,#6FCAD3 140px,#B3E0DA 250px,#E4D6CA 330px,#EFD8C2 560px,#DDD268 560px,#C8C058 1100px,#B0AE4C 2600px);}
   .stage img{position:absolute;} .stage img.o{transform:translate(-50%,-100%);} .stage img.sk{transform:translate(-50%,-100%);}   /* 櫻花不加白邊 */
   .stage > svg{position:absolute; left:0; top:0;} .stage > div > svg{display:block; width:100%; height:auto;}
-  .stage .o,.stage-top .o{filter:none;}   /* 貓不要白邊 */
+  .stage .o,.stage-top .o{filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff);}
   /* 整體色調：同明信片 AI 最上層的「覆蓋」漸層（上方咖啡橘 → 下方藍綠），座標照 1800×1260 明信片換算 */
   .stage .tone{position:absolute; z-index:3; top:0; left:-3000px; right:-3000px; bottom:-3000px; pointer-events:none; mix-blend-mode:overlay;
     background:linear-gradient(180deg,#BC824A 0px,#BC824A 432px,#5F9794 977px,#22A5C4 1310px);}
@@ -92,8 +92,8 @@
   @keyframes lampbreath{from{transform:scale(.9);} to{transform:scale(1.08);}}
   #tcat.lit{animation:catglow 1.2s ease-in-out infinite, catfloat 1.6s ease-in-out infinite;}
   @keyframes catfloat{0%,100%{transform:translate(-50%,-100%);} 50%{transform:translate(-50%,calc(-100% - 34px));}}
-  @keyframes catglow{0%,100%{filter:drop-shadow(0 0 14px #FFD54A);}
-    50%{filter:drop-shadow(0 0 34px #FFD54A) drop-shadow(0 0 60px #FFF1B0);}}
+  @keyframes catglow{0%,100%{filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 0 14px #FFD54A);}
+    50%{filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 0 34px #FFD54A) drop-shadow(0 0 60px #FFF1B0);}}
   /* 完成：神社區塊讓位，對話框照內容長高，不要捲動 */
   body.fit .temple{flex:1 1 0; min-height:0; height:auto !important;}
   body.fit .panel{flex:0 0 auto;}
