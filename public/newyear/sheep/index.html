@@ -25,7 +25,10 @@
   .stick{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 3px 2px rgba(140,60,30,.18));}
 
   /* 嵌在官網時外框可能比螢幕高：場景和彈窗只排在看得到的高度內（--vh 由下面的程式量） */
-  .scene,.ov{bottom:auto; height:var(--vh,100%);}
+  .scene{bottom:auto; height:var(--vh,100%);}
+  .ov{padding-bottom:calc(16px + 100vh - var(--vh,100vh));}   /* 變暗鋪滿整個框，卡片置中在看得到的範圍 */
+  .under{position:fixed; z-index:0; left:0; right:0; top:var(--vh,100%); bottom:0; background:#B4C35E; pointer-events:none;}   /* 場景下面捲動才露出來的草地：同色同紙紋接到底 */
+  .under .paper{position:absolute; background-position:0 calc(-1 * var(--vh,0px));}
 
   /* 樹洞：羊貓／招財貓從樹後面冒出來 */
   .hole{position:absolute; z-index:2; width:var(--T); transform:translate(-50%,-100%); cursor:pointer; -webkit-tap-highlight-color:transparent;}
@@ -192,6 +195,7 @@
     <div class="cnt" id="penCnt"></div>
   </div>
 </div>
+<div class="under" aria-hidden="true"><div class="paper"></div></div>
 <div class="flash" id="flash"></div>
 <div class="hud">
   <span class="pill tal"><img data-sheep="w" alt=""><span id="hW">0</span><img data-sheep="g" alt=""><span id="hG">0</span><img data-sheep="k" alt=""><span id="hK">0</span><img data-asset="yuanbao-gold.svg" alt="元寶"><span id="hY">0</span></span>
