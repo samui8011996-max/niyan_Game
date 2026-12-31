@@ -563,7 +563,7 @@
   /* ---------- 排行榜 ---------- */
   function boardHtml(title, rows){
     return '<div class="t">' + esc(title) + '</div>' + (rows && rows.length
-      ? '<ol>' + rows.map(function(r, i){ return '<li><span>' + (i + 1) + '. ' + esc(r.nick) + '</span><b>' + r.score + ' 分</b></li>'; }).join('') + '</ol>'
+      ? '<ol>' + rows.map(function(r, i){ return '<li><span>第 ' + (i + 1) + ' 名</span><b>' + r.score + ' 分</b></li>'; }).join('') + '</ol>'
       : '<div class="none">還沒有人上榜，第一名就是你！</div>');
   }
   NY.api('/api/sheep').then(function(d){
