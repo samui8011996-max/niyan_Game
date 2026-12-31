@@ -94,6 +94,8 @@
   .prize .pz i{flex:none; width:20px; height:20px; border-radius:50%; font-style:normal; font-weight:700; font-size:11px; line-height:20px; text-align:center; color:#fff;}
   .prize .pz i.g{background:#D9A33A;} .prize .pz i.s{background:#9A958C;} .prize .pz i.w{background:#fff; color:#8B603A; box-shadow:inset 0 0 0 1.5px #D8C8B0;}
   .prize .pz span{font-weight:700;} .prize .pz small{display:block; font-weight:400; font-size:11px; color:#9A8A78; line-height:1.4;}
+  .backmap{display:block; width:max-content; margin:12px auto 0; padding:4px 10px; font-size:14px; font-weight:700; letter-spacing:1px; color:#8B603A; text-decoration:none;}
+  .backmap:hover{color:var(--red);}
   .prize .pz-n{margin-top:6px; font-size:11px; color:#9A8A78; text-align:center;}
   .board{margin:0 0 12px; font-size:13px;}
   .board .t{font-size:12px; color:var(--grey); margin-bottom:4px;}
@@ -199,6 +201,7 @@
     <div class="prize" id="prize"></div>
     <div class="board" id="boardStart"><div class="t">活動排行榜</div><div class="none">載入中…</div></div>
     <button type="button" class="btn" id="startBtn">開始數羊</button>
+    <a class="backmap" href="../">← 回新年村地圖</a>
   </div>
 </div>
 
@@ -232,6 +235,7 @@
       <button type="button" class="btn" id="againBtn">再玩一次</button>
       <a class="btn tea" id="shopBtn" href="https://www.niyan-cement.com/" target="_blank" rel="noopener">去官網逛逛</a>
     </div>
+    <a class="backmap" href="../">← 回新年村地圖</a>
   </div>
 </div>
 <script src="../common.js"></script>
@@ -245,8 +249,8 @@
   var TICKET = 60;                             // 結束畫面「數得好！」的門檻分數
   var PRIZE_HTML = '<div class="pz-t">活動結束時，總排行前 3 名送羊貓公仔</div>' +
     '<ol class="pz"><li><i class="g">1</i><span>金羊貓公仔<small>約 8 公分・擺飾公仔（非擴香石）</small></span></li>' +
-    '<li><i class="s">2</i><span>灰羊貓公仔</span></li><li><i class="w">3</i><span>白羊貓公仔</span></li></ol>' +
-    '<div class="pz-n">不限遊玩次數，只算最高分・活動到 2/20 元宵</div>';
+    '<li><i class="s">2</i><span>灰羊貓公仔<small>約 8 公分</small></span></li><li><i class="w">3</i><span>白羊貓公仔<small>約 8 公分</small></span></li></ol>' +
+    '<div class="pz-n">不限遊玩次數，只算最高分・活動到 2027/02/20 元宵</div>';
   // 難度：一般人約 60～80 秒能到 60 分，之後越來越快
   var upT  = function(s){ return Math.max(0.75, 1.7 - s * 0.012); };          // 冒出來停留幾秒
   var gapT = function(s){ return Math.max(0.38, 1.0 - s * 0.008) + Math.random() * 0.2; };   // 隔多久冒下一批
