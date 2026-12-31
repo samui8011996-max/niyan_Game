@@ -433,6 +433,10 @@
 
 <script src="../common.js"></script>
 <script>
+  // 從官網活動頁來的（?src=shopline）：返回連結改回官網活動頁；其他來源照舊回地圖
+  if (NY.src === 'shopline') document.querySelectorAll('a.home').forEach(function(el){
+    el.href = NY.SHOP + 'pages/game'; el.target = '_top'; el.textContent = '回活動頁';
+  });
   document.querySelectorAll('.tlogo').forEach(function(im){ im.setAttribute('href', NY.assetURL('logo-mizunoni.svg')); });
   // 場景素材網址、縮放：明信片構圖寬 1800，手機以中間鳥居那片（約 860 寬）為準塞滿螢幕寬
   document.querySelectorAll('#stage [data-a], #stageTop [data-a]').forEach(function(im){ im.src = NY.assetURL(im.getAttribute('data-a')); });
