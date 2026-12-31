@@ -25,12 +25,15 @@ function sheepScore(b) {
 }
 
 // 資料還是每天一筆（同信箱每天留最高分），總排行取每個信箱所有天數裡的最高分；
-// 同分時，比誰「最早」拿到這個最高分
-const BEST = `SELECT email, MAX(nick) AS nick, score, MIN(updated_at) AS at FROM sheep_daily d
-  WHERE score = (SELECT MAX(score) FROM sheep_daily x WHERE x.email = d.email) GROUP BY email`;
+// 同分時，比誰「最早」拿到這個最高分。
+// 台灣 2027/1/1 00:00 活動正式開始後，只算 1/1 以後的分數（之前試玩的分數留在資料庫，但不上榜＝積分重算）
+const OPEN_DAY = '2027-01-01';
+const BEST_SQL = (from) => `SELECT email, MAX(nick) AS nick, score, MIN(updated_at) AS at FROM sheep_daily d
+  WHERE d.day >= '${from}' AND score = (SELECT MAX(score) FROM sheep_daily x WHERE x.email = d.email AND x.day >= '${from}') GROUP BY email`;
+const best = () => BEST_SQL(nyStarted() ? OPEN_DAY : '');
 
 async function top(db, n) {
-  const { results } = await db.prepare(`SELECT nick, score FROM (${BEST}) ORDER BY score DESC, at ASC LIMIT ?1`).bind(n).all();
+  const { results } = await db.prepare(`SELECT nick, score FROM (${best()}) ORDER BY score DESC, at ASC LIMIT ?1`).bind(n).all();
   return results;
 }
 
@@ -76,9 +79,9 @@ export async function onRequestPost({ request, env }) {
     .bind(day, email, mask(email), s.score, s.w, s.g, s.k, s.wrong, s.secs, now)
     .run();
 
-  const mine = await env.DB.prepare(`SELECT score, at FROM (${BEST}) WHERE email = ?1`).bind(email).first();
+  const mine = await env.DB.prepare(`SELECT score, at FROM (${best()}) WHERE email = ?1`).bind(email).first();
   // 總排名：最高分比我高的，或同分但比我早拿到的
-  const ahead = await env.DB.prepare(`SELECT COUNT(*) AS n FROM (${BEST}) WHERE score > ?1 OR (score = ?1 AND at < ?2)`)
+  const ahead = await env.DB.prepare(`SELECT COUNT(*) AS n FROM (${best()}) WHERE score > ?1 OR (score = ?1 AND at < ?2)`)
     .bind(mine.score, mine.at)
     .first();
 

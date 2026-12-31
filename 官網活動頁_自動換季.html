@@ -1,0 +1,1237 @@
+<!-- 官網活動頁｜自動換季版：整段貼到 SHOPLINE 該頁的「自訂 HTML」區塊，貼一次就好。
+     台灣時間 2027/1/1 00:00 之前顯示聖誕版（聖誕胖胖貓送禮＋聖誕禮盒），之後自動顯示「2027 泥研新年村」。
+     開著頁面跨過 00:00 也會自己換。網址加 ?nyw=xmas 或 ?nyw=ny 可以預覽任一季。
+     聖誕段落 = 官網遊戲頁_聖誕.html ＋ 商品上架/首頁聖誕禮盒_米白版.html；新年段落 = 官網活動頁_新年.html
+     福袋連到「聖誕驚奇福袋」那頁（官網改名後網址若變要換）；FB 先連到粉專 -->
+<style>.nyw-ny{display:none;}</style>
+
+<div class="nyw-xmas">
+
+<!-- 聖誕胖胖貓送禮｜官網遊戲頁（電子報風格）：整段貼到 SHOPLINE 該頁的「自訂 HTML」區塊。
+     圖片和遊戲都放在 niyan-game.pages.dev，不用另外上傳。
+     遊戲不嵌在這頁：按「馬上開始玩」或點遊戲截圖，都會另開新視窗玩。 -->
+<style>
+  .nyp{width:100vw; position:relative; left:50%; margin-left:-50vw; background:#B32F2D; color:#5A4632; font-family:inherit; overflow:hidden; overflow:clip;}
+  .nyp *{box-sizing:border-box;}
+  .nyp img{display:block; max-width:100%; height:auto; border:0;}
+  .nyp-in{position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:40px 20px 48px;}
+  /* 紅色背景飄雪：兩層雪花圖慢慢往下捲（純 CSS，不用程式）；小雪快、大雪花慢
+     用 transform 移動整層（交給顯示卡），不要動 background-position：那樣每格都要重畫整頁背景，會拖慢裡面的遊戲 */
+  .nyp::before,.nyp::after{content:""; position:absolute; pointer-events:none; background-repeat:repeat; will-change:transform; z-index:0;}
+  .nyp::before{top:-800px; left:-400px; right:0; bottom:0; background-image:url(https://niyan-game.pages.dev/assets/page/snow1.svg); background-size:400px 400px; animation:nyp-snow1 14s linear infinite;}
+  .nyp::after{top:-1200px; left:0; right:-600px; bottom:0; background-image:url(https://niyan-game.pages.dev/assets/page/snow2.svg); background-size:600px 600px; animation:nyp-snow2 36s linear infinite;}
+  @keyframes nyp-snow1{from{transform:translate3d(0,0,0);}to{transform:translate3d(400px,800px,0);}}
+  @keyframes nyp-snow2{from{transform:translate3d(0,0,0);}to{transform:translate3d(-600px,1200px,0);}}
+  @media (prefers-reduced-motion:reduce){ .nyp::before,.nyp::after{animation:none;} }
+  /* 這頁不要 SHOPLINE 的「回到頂部」圓鈕（只影響這一頁） */
+  .sl-goto-top,.js-goto-top{display:none!important;}
+  /* 手機連點兩下不要放大畫面（只影響這一頁）；兩指縮放仍可用 */
+  html,body,.nyp,.nyp *{touch-action:manipulation;}
+  .nyp-card{background:#EBE9E5; border-radius:20px; overflow:hidden; box-shadow:0 14px 34px rgba(0,0,0,.18);}
+
+  /* 上：郵戳、雪橇貓、聖誕帽＋標題介紹 */
+  .nyp-intro{position:relative; max-width:760px; margin:0 auto; padding:34px 36px 8px; text-align:center;}
+  .nyp-deco{display:flex; align-items:flex-start; justify-content:space-between; gap:8px;}
+  .nyp-deco .stamp{width:100px; margin:22px 0 0 6px; transform:rotate(-8deg);}
+  .nyp-deco .sl{width:230px; margin-top:6px;}
+  .nyp-deco .hat{width:92px;}
+  /* 標題區：右下角放郵戳（照電子報排法） */
+  .nyp-title{position:relative; padding:0 17%;}
+  .nyp-title .pm{position:absolute; right:0; bottom:-4px; width:92px;}
+  .nyp-brand{margin:12px 0 0; font-size:14px; letter-spacing:3px; color:#9C8466;}
+  .nyp h2{margin:6px 0 0; font-size:32px; font-weight:700; letter-spacing:3px; color:#B32F2D;}
+  .nyp-sub{margin:6px 0 0; font-size:15px; color:#5A4632;}
+  .nyp-pill{display:inline-block; margin:16px 0 0; padding:11px 26px; border-radius:999px; background:#B32F2D; color:#fff; font-size:17px; font-weight:700; letter-spacing:1px;}
+  .nyp-intro p{margin:18px 0 0; font-size:16px; line-height:1.9;}
+  .nyp-top-score{display:block; width:100%; max-width:460px; height:68px; margin:20px auto 0; border:0;}
+  .nyp-go{display:inline-block; margin:16px 0 0; padding:13px 44px; border-radius:999px; background:#B32F2D; color:#fff!important; font-size:17px; font-weight:700; letter-spacing:2px; text-decoration:none!important; box-shadow:0 4px 0 rgba(0,0,0,.18); transition:transform .15s;}
+  .nyp-go:hover{transform:translateY(-2px);}
+  /* FB 留言分享抽獎告示 */
+  .nyp-fb{display:flex; align-items:center; gap:14px; max-width:520px; margin:22px auto 0; padding:14px 16px 14px 18px; border-radius:16px; background:#FFFDF8; border:2px solid #C9A24A; text-align:left; box-shadow:0 6px 14px rgba(154,116,50,.15);}
+  .nyp-fb .ic{flex:none; width:40px; height:40px; border-radius:50%; background:#1877F2; display:flex; align-items:center; justify-content:center;}
+  .nyp-fb .ic svg{width:22px; height:22px; fill:#fff;}
+  .nyp-fb .tx{flex:1; font-size:14px; line-height:1.6; color:#5A4632;}
+  .nyp-fb .tx b{display:block; font-size:16px; color:#9A7432; letter-spacing:1px;}
+  .nyp-fb a{flex:none; padding:9px 18px; border-radius:999px; background:#C9A24A; color:#3E2C1C!important; font-size:14px; font-weight:700; letter-spacing:1px; text-decoration:none!important; white-space:nowrap; transition:background .2s;}
+  .nyp-fb a:hover{background:#B8903A;}
+
+  /* 中：遊戲本體 */
+  .nyp-game{position:relative; padding:30px 28px 10px;}
+  .nyp-game h3,.nyp-info h3{margin:0 0 14px; font-size:20px; font-weight:700; letter-spacing:2px; color:#B32F2D; text-align:center;}
+  /* 遊戲截圖（電腦橫的、手機直的），整張可以點，點了開新視窗玩 */
+  .nyp-shot{position:relative; display:block; border-radius:20px; overflow:hidden; background:#34414B; box-shadow:0 10px 26px rgba(52,65,75,.28); text-decoration:none!important;}
+  .nyp-shot img{width:100%; transition:transform .4s;}
+  .nyp-shot::after{content:""; position:absolute; inset:0; background:rgba(30,38,45,.22); transition:background .25s;}
+  .nyp-shot:hover img{transform:scale(1.02);}
+  .nyp-shot:hover::after{background:rgba(30,38,45,.08);}
+  .nyp-play{position:absolute; z-index:1; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; align-items:center; gap:10px; padding:14px 34px 14px 26px; border-radius:999px; background:#B32F2D; color:#fff; font-size:19px; font-weight:700; letter-spacing:2px; white-space:nowrap; box-shadow:0 6px 18px rgba(0,0,0,.3);}
+  .nyp-play::before{content:""; border-style:solid; border-width:9px 0 9px 14px; border-color:transparent transparent transparent #fff;}
+
+  /* 下：玩法、獎品、活動時間 */
+  .nyp-info{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; padding:26px 28px 6px;}
+  .nyp-info section{padding:20px 22px; border-radius:14px; background:#F5F3EF; font-size:15px; line-height:1.9;}
+  .nyp-info section.prize{border:2px dashed #9C8466;}
+  .nyp-info h3{text-align:left; margin-bottom:8px; font-size:18px;}
+  .nyp-info ol,.nyp-info ul{margin:0; padding:0 0 0 1.3em;}
+  .nyp-info li{margin:0 0 4px;}
+  .nyp-info b{color:#B32F2D;}
+  /* 獎品清單：名次圓章＋商品名，會員方案另起一行 */
+  .nyp-info .prize ul{list-style:none; padding:0;}
+  .nyp-info .prize li{display:flex; align-items:flex-start; gap:10px; margin:0 0 10px; line-height:1.55;}
+  .nyp-info .prize li span{display:block;}
+  .nyp-info .prize li b{color:#5A4632; font-size:15px;}
+  .nyp-info .prize li em{display:block; font-style:normal; font-size:13px; color:#B32F2D; font-weight:700;}
+  .nyp-info .rk{flex:none; width:26px; height:26px; margin-top:-1px; border-radius:50%; color:#fff; font-style:normal; font-weight:700; font-size:14px; line-height:26px; text-align:center;}
+  .nyp-info .rk.r1{background:#C9A24A;} .nyp-info .rk.r2{background:#9AA3A8;} .nyp-info .rk.r3{background:#B07A4F;}
+  /* 參加就送：紅底白字一整塊，比獎品清單還醒目 */
+  .nyp-gift{position:relative; margin:14px 0 0; padding:12px 14px 12px; border-radius:12px; background:#B32F2D; color:#fff; font-size:15px; font-weight:700; line-height:1.6; text-align:center;}
+  .nyp-gift span{display:table; margin:0 auto 6px; padding:2px 14px; border-radius:999px; background:#FFFDF8; color:#B32F2D; font-size:14px; letter-spacing:2px;}
+  .nyp-gift br+b,.nyp-gift b{color:#F6D57A; font-size:20px;}
+  .nyp-info small{display:block; margin-top:6px; font-size:13px; line-height:1.7; color:#757575;}
+
+  /* 商品圖：六色金運貓，放在「祝你聖誕快樂」上面 */
+  .nyp-cats{padding:30px 28px 0;}
+  .nyp-cats img{width:100%; max-width:640px; margin:0 auto;}
+
+  /* 結尾 */
+  .nyp-end{display:flex; align-items:center; justify-content:center; gap:18px; padding:22px 32px 26px;}
+  .nyp-end .st{width:120px; flex:none;}
+  .nyp-end p{margin:0; font-size:16px; line-height:1.9; text-align:center;}
+  .nyp-end p b{color:#B32F2D;}
+  .nyp-end .paw{width:40px; flex:none; align-self:flex-end;}
+  .nyp-foot{padding:16px 32px; background:#DED9D1; font-size:12px; line-height:1.7; color:#757575; text-align:center;}
+
+  /* 手機：全部改成一欄，遊戲直式 */
+  @media (max-width:820px){
+    .nyp::before,.nyp::after{animation:none; will-change:auto;}   /* 手機顯示卡弱：背景雪不動，把效能留給遊戲 */
+    .nyp-in{padding:20px 12px 28px;}
+    .nyp-intro{padding:24px 18px 4px;}
+    .nyp-intro p{font-size:15px; text-align:left;}
+    .nyp-deco .stamp{width:70px; margin:14px 0 0 4px;} .nyp-title{padding:0;} .nyp-title .pm{width:50px; top:30px; bottom:auto; right:-6px;} .nyp-deco .sl{width:160px;} .nyp-deco .hat{width:62px;}
+    .nyp h2{font-size:26px;}
+    .nyp-pill{font-size:15px; padding:10px 18px;}
+    .nyp-fb{flex-wrap:wrap; gap:10px;} .nyp-fb .tx{flex:1 1 calc(100% - 54px);} .nyp-fb a{flex:1 1 100%; text-align:center;}
+    .nyp-game{padding:22px 12px 6px;}
+    .nyp-play{font-size:17px; padding:12px 28px 12px 22px;}
+    .nyp-info{grid-template-columns:1fr; gap:12px; padding:18px 12px 4px;}
+    .nyp-cats{padding:22px 12px 0;}
+    .nyp-end{padding:18px 16px 20px; gap:12px;}
+    .nyp-end .st{width:96px;}
+    .nyp-end p{font-size:15px;}
+    .nyp-foot{padding:14px 18px;}
+  }
+</style>
+
+<div class="nyp">
+  <div class="nyp-in">
+    <div class="nyp-card">
+
+      <div class="nyp-top">
+        <div class="nyp-intro">
+          <div class="nyp-deco">
+            <img class="stamp" src="https://niyan-game.pages.dev/assets/page/stamp.svg" alt="NIYAN CEMENT 泥研製所">
+            <img class="sl" src="https://niyan-game.pages.dev/assets/sleigh.svg" alt="雪橇胖胖貓">
+            <img class="hat" src="https://niyan-game.pages.dev/assets/page/hat.svg" alt="">
+          </div>
+          <div class="nyp-title">
+            <div class="nyp-brand">NIYAN CEMENT 泥研製所</div>
+            <h2>聖誕胖胖貓送禮</h2>
+            <div class="nyp-sub">官網小遊戲｜坐上雪橇，把禮物丟進煙囪</div>
+            <img class="pm" src="https://niyan-game.pages.dev/assets/page/postmark.svg" alt="">
+          </div>
+          <div class="nyp-pill">送禮物・衝排行・前三名抱走聖誕大獎</div>
+          <p>聖誕節快到了，泥研製所的胖胖貓們也戴上聖誕帽、換上麋鹿角，準備把禮物送到每一戶人家。</p>
+          <p style="margin-top:6px">送對越多禮物、分數越高，活動結束時排行榜前三名，就能把聖誕大禮抱回家。玩完留下 Email，還能領官網會員 95 折優惠碼。</p>
+          <iframe class="nyp-top-score" src="https://niyan-game.pages.dev/top.html" title="目前最高分" loading="lazy"></iframe>
+          <a class="nyp-go" href="https://niyan-game.pages.dev/?src=shopline" target="_blank" rel="noopener">馬上開始玩</a>
+          <!-- FB 留言分享抽獎：連到粉絲專頁活動貼文 -->
+          <div class="nyp-fb">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.4V2.2L14.1 2.2C10.6 2.2 9.8 4.8 9.8 6.5v2H7.6v3.8h2.2V22h4.2v-9.7h3l.4-3.8z"/></svg></span>
+            <span class="tx"><b>FB 留言＋分享，再抽好禮</b>到泥研製所粉絲專頁的活動貼文留言並分享，就有機會抽中聖誕好禮</span>
+            <a href="https://www.facebook.com/share/p/19nt4aGbhR/" target="_blank" rel="noopener">前往貼文</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nyp-game" id="nyp-game">
+        <h3>聖誕胖胖貓送禮</h3>
+        <a class="nyp-shot" href="https://niyan-game.pages.dev/?src=shopline" target="_blank" rel="noopener" aria-label="開新視窗玩聖誕胖胖貓送禮">
+          <picture>
+            <source media="(max-width:820px)" srcset="https://niyan-game.pages.dev/assets/page/shot-mobile.webp">
+            <img src="https://niyan-game.pages.dev/assets/page/shot-desktop.webp" alt="聖誕胖胖貓送禮遊戲畫面" loading="lazy">
+          </picture>
+          <span class="nyp-play">點我開始玩</span>
+        </a>
+      </div>
+
+      <div class="nyp-info">
+        <section>
+          <h3>怎麼玩</h3>
+          <ol>
+            <li>看煙囪上的泡泡，要<b>紅色</b>還是<b>綠色</b>禮物</li>
+            <li>電腦按滑鼠左鍵丟綠禮物、右鍵丟紅禮物；手機點下方按鈕</li>
+            <li>送錯或漏送扣一顆心，3 顆用完就結束，越送越快</li>
+            <li>胖胖貓偶爾會拿起元寶，丟進煙囪就<b>大發財</b></li>
+          </ol>
+        </section>
+        <section class="prize">
+          <h3>活動獎品</h3>
+          <ul>
+            <li><i class="rk r1">1</i><span><b>胖胖招財貓（巨）一對</b><em>＋一年白金會員・全館 85 折</em></span></li>
+            <li><i class="rk r2">2</i><span><b>胖胖招財貓（巨）一隻</b><em>＋一年黃金會員・全館 88 折</em></span></li>
+            <li><i class="rk r3">3</i><span><b>胖胖金運招福貓一對（大）</b></span></li>
+          </ul>
+          <div class="nyp-gift"><span>參加就送</span>玩完留下 Email<br>立即領官網會員 <b>95 折</b>優惠碼</div>
+        </section>
+        <section>
+          <h3>活動時間</h3>
+          即日起至 <b>2026/12/31 23:59</b> 截止
+          <small>不限遊玩次數，以個人最高分計算。遊戲結束後留下 Email 登錄分數，才會列入排行榜。</small>
+        </section>
+      </div>
+
+      <div class="nyp-cats"><img src="https://niyan-game.pages.dev/assets/page/cats6.webp" alt="胖胖金運貓六色" loading="lazy"></div>
+
+      <div class="nyp-end">
+        <img class="st" src="https://niyan-game.pages.dev/assets/page/sticker.svg" alt="Meowy Christmas">
+        <p>祝你聖誕快樂，<br>也祝你登上排行榜！<br><b>泥研製所</b></p>
+        <img class="paw" src="https://niyan-game.pages.dev/assets/page/paw.svg" alt="">
+      </div>
+
+      <div class="nyp-foot">得獎名單將於活動結束後，在官網及粉絲專頁公布，並以 Email 通知得獎者。泥研製所保有活動修改及解釋之權利。</div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 首頁｜聖誕禮盒推廣：整段貼到 SHOPLINE 首頁的「自訂 HTML」區塊。
+     米白底＋靜態雪花和星星（背景不會動）＋右上角白邊聖誕樹貓＋底部一排聖誕樹；商品圖左下角放白邊聖誕帽，牛皮紙吊牌掛在右下角，素材都放在 niyan-game.pages.dev，不用另外上傳。
+     上方三個顏色標籤切換分類，背景跟著換色（米白＝500 元交換、金＝送給重要的人、綠＝精緻聖誕禮），點禮盒切換左邊的圖和牛皮紙說明；500 元的款式有「500 元交換」標籤。
+     改價格、換商品：改下面每一款的 <label> 和對應的 <a class="nxb-pic">、<div class="nxb-memo">、<a class="nxb-buy">（用 data-k 對應 1～7）；手機版卡片在 nxb-mob 那段，要一起改。 -->
+<style>
+  .nxb{width:100vw; position:relative; left:50%; margin-left:-50vw; font-family:inherit; overflow:hidden; background:#EFEDE9; color:#4A3F30;}
+  .nxb *{box-sizing:border-box;}
+  .nxb input[type=radio]{display:none;}
+  .nxb img{max-width:none;}
+
+  /* ===== 米白底＋靜態雪花、星星 ===== */
+  .nxb-sky{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
+  /* 雪花：一層大雪花圖，淡米色，不會動 */
+  .nxb-snow2{position:absolute; top:-900px; bottom:0; left:-450px; right:0; background-repeat:repeat; background-image:url(https://niyan-game.pages.dev/assets/page/snow2.svg); background-size:900px 900px; opacity:.9; filter:brightness(.88) sepia(.35);}
+  /* 星星：靜態 */
+  .nxb-star{position:absolute; display:block; opacity:.85;}
+  /* 聖誕樹貓（白邊）：固定在米白卡片右上角，往右斜 */
+  .nxb-tc{position:absolute; z-index:3; top:-78px; right:-54px; width:180px; pointer-events:none; transform:rotate(24deg); animation:nxb-sway-r 3.6s ease-in-out infinite;}
+  @keyframes nxb-sway-r{0%,100%{transform:rotate(20deg);}50%{transform:rotate(28deg);}}
+  .nxb-tc img{display:block; width:100%; height:auto; filter:url(#nxb-outline) drop-shadow(0 10px 14px rgba(0,0,0,.3));}
+  .nxb-defs{position:absolute; width:0; height:0; overflow:hidden;}
+  /* 底部雪地＋一排聖誕樹 */
+  .nxb-forest{position:absolute; left:0; right:0; bottom:0; height:200px; pointer-events:none;}
+  .nxb-forest::after{content:""; position:absolute; left:0; right:0; bottom:0; height:26px; background:#F3F0EA;}
+  .nxb-forest img{position:absolute; bottom:22px; height:auto; filter:drop-shadow(0 4px 4px rgba(0,0,0,.18));}
+
+
+  /* 聖誕帽（小卡同一頂）：在商品圖左下角，白邊 */
+  .nxb-anchor{position:absolute; left:0; right:0; top:0; aspect-ratio:1/1; z-index:3; pointer-events:none;}
+  .nxb-hat{position:absolute; left:-10%; bottom:-58px; width:150px; transform:rotate(6deg); animation:nxb-sway-l 3.2s ease-in-out infinite;}
+  @keyframes nxb-sway-l{0%,100%{transform:rotate(2deg);}50%{transform:rotate(10deg);}}
+  .nxb-hat img{display:block; width:100%; height:auto; transform:scaleX(-1); filter:url(#nxb-outline) drop-shadow(0 8px 12px rgba(0,0,0,.3));}
+
+  .nxb-in{position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:140px 24px 110px; display:flex; align-items:center; gap:64px;}
+
+  /* ===== 左：商品圖 ===== */
+  .nxb-l{flex:1 1 50%; position:relative;}
+  .nxb-pic{display:none; position:relative; animation:nxb-fade .45s ease;}
+  .nxb-pic img{display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:24px; box-shadow:0 14px 30px rgba(74,63,48,.2);}
+  @keyframes nxb-fade{from{opacity:0;}to{opacity:1;}}
+  /* 圖左上角：500 元交換標籤 */
+  .nxb-pic .tag{position:absolute; top:18px; left:-10px; padding:8px 18px 8px 16px; background:#B32F2D; color:#fff; font-size:15px; font-weight:700; letter-spacing:2px; border-radius:4px 999px 999px 4px; box-shadow:0 6px 14px rgba(0,0,0,.3);}
+  .nxb-pic .tag::before{content:""; position:absolute; left:0; bottom:-8px; border:5px solid transparent; border-top-color:#7E1F1E; border-right-color:#7E1F1E;}
+
+  /* 牛皮紙吊牌：左邊尖角＋綁繩孔（穿一圈麻繩），掛在商品圖右下角 */
+  .nxb-notew{position:relative; z-index:2; width:70%; margin:-34px -18px 0 auto; transform:rotate(-3deg); filter:drop-shadow(0 12px 16px rgba(0,0,0,.35));}
+  .nxb-note{position:relative; padding:22px 24px 18px 56px; color:#3E2C1C; border-radius:0 12px 12px 0;
+    clip-path:polygon(34px 0,100% 0,100% 100%,34px 100%,0 50%);
+    background:
+      radial-gradient(ellipse at 25% 15%,rgba(255,255,255,.2),transparent 55%),
+      radial-gradient(ellipse at 90% 95%,rgba(90,60,30,.2),transparent 60%),
+      repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,rgba(0,0,0,.03) 2px 4px),
+      #C9A57B;
+    -webkit-mask:radial-gradient(circle at 23px 50%,transparent 6px,#000 6.5px); mask:radial-gradient(circle at 23px 50%,transparent 6px,#000 6.5px);}
+  .nxb-rope{position:absolute; left:-50px; top:50%; width:80px; height:80px; margin-top:-40px; overflow:visible; pointer-events:none;}
+  .nxb-rope path{fill:none; stroke:#E8D9B8; stroke-width:2.5; stroke-linecap:round;}
+  .nxb-rope.back{z-index:-1;} .nxb-rope.front{z-index:2;}
+  .nxb-note::before{content:""; position:absolute; left:16px; top:50%; width:14px; height:14px; margin-top:-7px; border-radius:50%; background:transparent; box-shadow:0 0 0 3px #D8C49A, 0 1px 2px 3px rgba(0,0,0,.18);}
+  .nxb-memo{display:none; animation:nxb-fade .45s ease;}
+  .nxb-memo b{display:block; font-size:12px; letter-spacing:2px; color:#8E1F22;}
+  .nxb-memo em{display:block; font-style:normal; font-size:18px; font-weight:700; letter-spacing:1px; margin:2px 0 8px;}
+  .nxb-memo p{font-size:13px; line-height:1.8; margin:0 0 10px; color:#4A3523;}
+  .nxb-memo small{display:block; font-size:12px; line-height:1.6; padding-top:8px; border-top:1px dashed #8C6A48; color:#5A4030;}
+
+  /* ===== 右：選項 ===== */
+  .nxb-r{flex:1 1 50%; position:relative; background:#FFFDF8; color:#4A3F30; border-radius:24px; padding:30px 32px 32px; box-shadow:0 14px 30px rgba(74,63,48,.14);}
+  .nxb-kick{display:inline-block; padding:4px 14px; border-radius:999px; background:#B32F2D; color:#fff; font-size:12px; font-weight:700; letter-spacing:3px;}
+  .nxb-title{font-size:36px; font-weight:700; letter-spacing:4px; margin:12px 0 8px; color:#4A3F30;}
+  .nxb-sub{font-size:14px; line-height:1.8; letter-spacing:1px; color:#7F6C50; margin:0 0 4px;}
+  .nxb-group{margin-top:22px;}
+  .nxb-gh{display:flex; align-items:center; gap:10px; font-size:14px; font-weight:700; letter-spacing:2px; margin-bottom:10px; color:#4A3F30;}
+  .nxb-gh i{font-style:normal; padding:2px 12px; border-radius:999px; background:#B32F2D; color:#fff; font-size:12px; letter-spacing:1px;}
+  .nxb-gh.vip i{background:#C9A24A; color:#3E2C1C;}
+  .nxb-gh.lux i{background:#4F7A5A;}
+  /* 每組一排，超過兩款就左右滑（輪播），卡片不會變長 */
+  .nxb-opts{display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; padding:3px; margin:-3px; scrollbar-width:none; scroll-behavior:smooth;}
+  .nxb-opts::-webkit-scrollbar{display:none;}
+  .nxb-opts label{flex:0 0 calc(50% - 5px); scroll-snap-align:start;}
+  .nxb-opts label{cursor:pointer; margin:0; display:flex; align-items:center; gap:10px; padding:8px 10px 8px 8px; border:2px solid #E5DCCB; border-radius:14px; background:#FFFFFF; color:#4A3F30; transition:border-color .2s, box-shadow .2s, transform .15s; user-select:none;}
+  .nxb-opts label:hover{transform:translateY(-2px);}
+  .nxb-opts img{flex:none; width:52px; height:52px; border-radius:10px; object-fit:cover; display:block;}
+  .nxb-opts span{display:block; font-size:13px; line-height:1.4; font-weight:700;}
+  .nxb-opts small{display:block; margin-top:2px; font-size:13px; font-weight:700; color:#B32F2D;}
+
+  /* 選中的那款：名稱、價格、按鈕 */
+  .nxb-sel{margin-top:26px; padding-top:20px; border-top:1px dashed #BCA17F;}
+  .nxb-buy{display:none; animation:nxb-fade .45s ease; text-decoration:none!important; color:#4A3F30!important;}
+  .nxb-buy .nm{display:block; font-size:16px; font-weight:700; line-height:1.5;}
+  .nxb-buy .pr{display:block; margin-top:4px; font-size:26px; font-weight:700; color:#B32F2D; letter-spacing:1px;}
+  .nxb-buy .go{display:inline-block; margin-top:14px; padding:12px 40px; border-radius:999px; background:#B32F2D; color:#fff; font-size:16px; font-weight:700; letter-spacing:2px; box-shadow:0 4px 0 #7E1F1E; transition:background .2s, transform .15s;}
+  .nxb-buy:hover .go{background:#C93B37; transform:translateY(-2px);}
+
+  /* 切換：選了第幾款，就顯示第幾款 */
+  #nxb-1:checked ~ .nxb-in [data-k="1"], #nxb-2:checked ~ .nxb-in [data-k="2"],
+  #nxb-3:checked ~ .nxb-in [data-k="3"], #nxb-4:checked ~ .nxb-in [data-k="4"],
+  #nxb-5:checked ~ .nxb-in [data-k="5"], #nxb-6:checked ~ .nxb-in [data-k="6"], #nxb-7:checked ~ .nxb-in [data-k="7"],
+  #nxb-8:checked ~ .nxb-in [data-k="8"], #nxb-9:checked ~ .nxb-in [data-k="9"]{display:block;}
+  #nxb-1:checked ~ .nxb-in label[for=nxb-1], #nxb-2:checked ~ .nxb-in label[for=nxb-2],
+  #nxb-3:checked ~ .nxb-in label[for=nxb-3], #nxb-4:checked ~ .nxb-in label[for=nxb-4],
+  #nxb-5:checked ~ .nxb-in label[for=nxb-5], #nxb-6:checked ~ .nxb-in label[for=nxb-6], #nxb-7:checked ~ .nxb-in label[for=nxb-7],
+  #nxb-8:checked ~ .nxb-in label[for=nxb-8], #nxb-9:checked ~ .nxb-in label[for=nxb-9]{display:flex; border-color:#B32F2D; box-shadow:0 0 0 3px rgba(179,47,45,.15), 0 6px 14px rgba(0,0,0,.08);}
+
+  /* 背景三層，選哪類就淡入哪層（米白＝500 元交換、金＝送給重要的人、綠＝精緻聖誕禮） */
+  .nxb-bg,.nxb-bg i{position:absolute; inset:0; pointer-events:none;}
+  .nxb-bg i{opacity:0; transition:opacity .6s ease;}
+  .nxb-bg .ba{background:#EFEDE9;}
+  .nxb-bg .bb{background:linear-gradient(180deg,#DDBB7A 0%,#CFA762 100%);}
+  .nxb-bg .bc{background:linear-gradient(180deg,#4F7A5A 0%,#3A5E44 100%);}
+  .nxb-forest img{transition:filter .6s;}
+  /* 金底時聖誕樹改深墨綠、綠底時改雪白 */
+  /* 金底時星星改白色，才看得到 */
+  #nxt-b:checked ~ .nxb-sky .nxb-star{filter:brightness(0) invert(1);}
+  #nxt-b:checked ~ .nxb-forest img{filter:brightness(.62) saturate(1.5) drop-shadow(0 4px 4px rgba(0,0,0,.18));}
+  #nxt-c:checked ~ .nxb-forest img{filter:grayscale(1) brightness(2.3) drop-shadow(0 4px 4px rgba(0,0,0,.2));}
+  #nxt-a:checked ~ .nxb-bg .ba, #nxt-b:checked ~ .nxb-bg .bb, #nxt-c:checked ~ .nxb-bg .bc{opacity:1;}
+
+  /* 分類標籤（顏色區分），選中的那類才顯示 */
+  .nxb-tabs{display:flex; gap:8px; margin-top:22px;}
+  .nxb-tabs label{cursor:pointer; margin:0; flex:1; text-align:center; padding:9px 6px; border-radius:999px; font-size:14px; font-weight:700; letter-spacing:1px; border:2px solid; background:#fff; transition:all .2s; user-select:none; white-space:nowrap;}
+  .nxb-tabs .t-a{border-color:#B32F2D; color:#B32F2D;}
+  .nxb-tabs .t-b{border-color:#C9A24A; color:#9A7432;}
+  .nxb-tabs .t-c{border-color:#4F7A5A; color:#4F7A5A;}
+  #nxt-a:checked ~ * .nxb-tabs .t-a{background:#B32F2D; color:#fff; box-shadow:0 4px 0 #7E1F1E;}
+  #nxt-b:checked ~ * .nxb-tabs .t-b{background:#C9A24A; color:#3E2C1C; box-shadow:0 4px 0 #9A7432;}
+  #nxt-c:checked ~ * .nxb-tabs .t-c{background:#4F7A5A; color:#fff; box-shadow:0 4px 0 #37573F;}
+  .nxb-gdesc{display:none; margin:14px 0 10px; font-size:13px; font-weight:700; letter-spacing:2px; color:#7F6C50;}
+  /* 商品列左右兩側的大箭頭 */
+  .nxb-carw{position:relative; padding:0 22px;}
+  .nxb-arr{position:absolute; top:50%; width:14px; height:26px; margin-top:-13px; padding:0; border:0; background:none; cursor:pointer; z-index:2; opacity:.55; transition:opacity .2s;}
+  .nxb-arr.l{left:0;} .nxb-arr.r{right:0;}
+  .nxb-arr:hover{opacity:1;}
+  .nxb-arr.off{visibility:hidden;}   /* 已經到頭／到尾，或商品不超過兩款時，不顯示該方向箭頭 */
+  .nxb-arr svg{width:100%; height:100%; display:block;}
+  .nxb-arr path{fill:none; stroke:#8C7A5E; stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round;}
+  .nxb-r .nxb-opts{display:none;}
+  #nxt-a:checked ~ .nxb-in [data-g="a"], #nxt-b:checked ~ .nxb-in [data-g="b"], #nxt-c:checked ~ .nxb-in [data-g="c"]{display:block;}
+  #nxt-a:checked ~ .nxb-in .nxb-opts[data-g="a"], #nxt-b:checked ~ .nxb-in .nxb-opts[data-g="b"], #nxt-c:checked ~ .nxb-in .nxb-opts[data-g="c"]{display:flex;}
+  .nxb-card{display:none!important;}
+  #nxt-a:checked ~ .nxb-mob .nxb-card[data-g="a"], #nxt-b:checked ~ .nxb-mob .nxb-card[data-g="b"], #nxt-c:checked ~ .nxb-mob .nxb-card[data-g="c"]{display:block!important;}
+  .nxb-tabs.m{margin:18px 16px 0;}
+  .nxb-tabs.m label{font-size:13px; padding:8px 4px;}
+
+  /* 手機版精簡卡片（電腦版隱藏） */
+  .nxb-mob{display:none;}
+  .nxb-mhead{position:relative; margin:0 16px; padding:22px 20px 20px; background:#FFFDF8; color:#4A3F30; border-radius:20px; box-shadow:0 12px 26px rgba(0,0,0,.25);}
+  .nxb-strip{display:flex; gap:12px; overflow-x:auto; overscroll-behavior-x:contain; touch-action:pan-x pan-y; padding:16px 16px 22px; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
+  .nxb-strip::-webkit-scrollbar{display:none;}
+  .nxb-card{flex:0 0 58%; -webkit-user-drag:none; -webkit-touch-callout:none; user-select:none; display:block; background:#FFFDF8; border-radius:16px; overflow:hidden; text-decoration:none!important; color:#4A3F30!important; box-shadow:0 8px 18px rgba(0,0,0,.22); position:relative;}
+  .nxb-card img{display:block; width:100%; aspect-ratio:1/1; object-fit:cover;}
+  .nxb-card i{position:absolute; top:8px; left:8px; font-style:normal; padding:2px 9px; border-radius:999px; background:#B32F2D; color:#fff; font-size:11px; font-weight:700; letter-spacing:1px;}
+  .nxb-card i.vip{background:#C9A24A; color:#3E2C1C;} .nxb-card i.lux{background:#4F7A5A;}
+  .nxb-card b{display:block; padding:8px 10px 0; font-size:13px; line-height:1.4; min-height:3.6em;}
+  .nxb-card em{display:block; padding:2px 10px 10px; font-style:normal; font-size:15px; font-weight:700; color:#B32F2D;}
+  .nxb-hint{margin:4px 16px 0; font-size:12px; letter-spacing:2px; color:#9A8466; text-align:right;}
+
+  @media (prefers-reduced-motion:reduce){ .nxb-tc,.nxb-hat{animation:none;} }
+
+  /* 手機：上下排 */
+  @media (max-width:820px){
+    .nxb-in{display:none;}
+    .nxb-snow2,.nxb-tc{animation:none; will-change:auto;}   /* 手機停動畫，滑卡片才順 */
+    .nxb-star{animation:none; opacity:.85;}
+    .nxb-mob{display:block; position:relative; z-index:1; padding:100px 0 130px;}
+    .nxb-title{font-size:28px;}
+    .nxb-mhead .nxb-tc{top:-56px; right:-2px; width:150px;}
+    .nxb-forest{height:120px;}
+    .nxb-forest img:nth-child(2),.nxb-forest img:nth-child(5),.nxb-forest img:nth-child(7),.nxb-forest img:nth-child(9){display:none;}
+    .nxb-forest img{transform:scale(.6); transform-origin:bottom center;}
+  }
+</style>
+
+<section class="nxb">
+  <input type="radio" name="nxt" id="nxt-a" checked>
+  <input type="radio" name="nxt" id="nxt-b">
+  <input type="radio" name="nxt" id="nxt-c">
+  <!-- 背景色：跟著分類換 -->
+  <div class="nxb-bg" aria-hidden="true"><i class="ba"></i><i class="bb"></i><i class="bc"></i></div>
+  <input type="radio" name="nxb" id="nxb-1" checked>
+  <input type="radio" name="nxb" id="nxb-2">
+  <input type="radio" name="nxb" id="nxb-3">
+  <input type="radio" name="nxb" id="nxb-4">
+  <input type="radio" name="nxb" id="nxb-5">
+  <input type="radio" name="nxb" id="nxb-6">
+  <input type="radio" name="nxb" id="nxb-7">
+  <input type="radio" name="nxb" id="nxb-8">
+  <input type="radio" name="nxb" id="nxb-9">
+
+  <!-- 米白底＋靜態雪花、星星 -->
+  <div class="nxb-sky" aria-hidden="true">
+    <div class="nxb-snow2"></div>
+    <svg class="nxb-star" style="animation-delay:0s;left:5%;top:40px;width:26px;height:28px" viewBox="473.5 279.2 19.7 21.4"><image href="https://niyan-game.pages.dev/assets/starmoon.svg" width="629" height="409.78"/></svg>
+    <svg class="nxb-star" style="animation-delay:1.1s;left:47%;top:60px;width:30px;height:32px" viewBox="552.2 251.4 29.6 32.3"><image href="https://niyan-game.pages.dev/assets/starmoon.svg" width="629" height="409.78"/></svg>
+    <svg class="nxb-star" style="animation-delay:2.2s;right:5%;top:70px;width:22px;height:24px" viewBox="235.3 327 20.9 22.7"><image href="https://niyan-game.pages.dev/assets/starmoon.svg" width="629" height="409.78"/></svg>
+    <svg class="nxb-star" style="animation-delay:.6s;left:2.5%;top:46%;width:20px;height:19px" viewBox="47.2 100.2 17.7 16.4"><image href="https://niyan-game.pages.dev/assets/starmoon.svg" width="629" height="409.78"/></svg>
+    <svg class="nxb-star" style="animation-delay:1.7s;left:48%;bottom:60px;width:22px;height:24px" viewBox="152.9 270.8 20.9 22.7"><image href="https://niyan-game.pages.dev/assets/starmoon.svg" width="629" height="409.78"/></svg>
+  </div>
+
+  <!-- 底部聖誕樹 -->
+  <div class="nxb-forest" aria-hidden="true">
+    <img src="https://niyan-game.pages.dev/assets/tree0.webp" style="left:0%;width:112px" alt="">
+    <img src="https://niyan-game.pages.dev/assets/tree1.webp" style="left:5.5%;width:86px" alt="">
+    <img src="https://niyan-game.pages.dev/assets/tree0.webp" style="left:15%;width:70px" alt="">
+    <img src="https://niyan-game.pages.dev/assets/tree1.webp" style="left:26%;width:99px" alt="">
+    <img src="https://niyan-game.pages.dev/assets/tree0.webp" style="left:39%;width:77px" alt="">
+    <img src="https://niyan-game.pages.dev/assets/tree1.webp" style="left:51%;width:93px" alt="">
+    <img src="https://niyan-game.pages.dev/assets/tree0.webp" style="left:63%;width:70px" alt="">
+    <img src="https://niyan-game.pages.dev/assets/tree1.webp" style="left:75%;width:96px" alt="">
+    <img src="https://niyan-game.pages.dev/assets/tree0.webp" style="left:85%;width:80px" alt="">
+    <img src="https://niyan-game.pages.dev/assets/tree1.webp" style="left:92%;width:112px" alt="">
+  </div>
+
+  <!-- 聖誕樹貓：白邊用 SVG 濾鏡做（先擴邊再柔化，星星毛邊也會是圓滑的白框） -->
+  <svg class="nxb-defs" aria-hidden="true"><filter id="nxb-outline" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/><feGaussianBlur in="d" stdDeviation="2.2" result="b"/><feComponentTransfer in="b" result="m"><feFuncA type="linear" slope="8" intercept="-2.5"/></feComponentTransfer><feFlood flood-color="#fff"/><feComposite in2="m" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
+
+  <!-- 手機版：精簡排法，左右滑卡片 -->
+  <div class="nxb-mob">
+    <div class="nxb-mhead">
+      <div class="nxb-tc" aria-hidden="true"><img src="https://niyan-game.pages.dev/assets/page/treecat.svg" alt=""></div>
+      <span class="nxb-kick">聖誕限定</span>
+      <h2 class="nxb-title">聖誕禮盒</h2>
+      <p class="nxb-sub">把祝福和好運，一起包進禮盒裡<br>選一個分類，看看適合的禮盒</p>
+    </div>
+    <div class="nxb-tabs m">
+      <label for="nxt-a" class="t-a">500 元交換</label>
+      <label for="nxt-b" class="t-b">送給重要的人</label>
+      <label for="nxt-c" class="t-c">精緻聖誕禮</label>
+    </div>
+    <div class="nxb-strip">
+      <a class="nxb-card" data-g="a" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E7%A6%AE%E7%9B%92%E3%80%91%E8%83%96%E8%83%96%E9%87%91%E9%81%8B%E6%8B%9B%E7%A6%8F%E8%B2%93%E4%B8%80%E5%B0%8D%E5%B0%8F-%E9%A1%8F%E8%89%B2%E8%87%AA%E9%81%B8" target="_top"><img src="https://img.shoplineapp.com/media/image_clips/6afe989e285b8f00014bce55/original.png" alt="" draggable="false"><i class="">500 元交換</i><b>胖胖金運招福貓一對（小）</b><em>NT$500</em></a>
+      <a class="nxb-card" data-g="a" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E9%99%90%E5%AE%9A%E3%80%91%E8%81%96%E8%AA%95%E9%A9%9A%E5%A5%87%E7%A6%8F%E8%A2%8B" target="_top"><img src="https://img.shoplineapp.com/media/image_clips/6b040b4c576bc5c4c9f1d713/original.png" alt="" draggable="false"><i class="">500 元交換</i><b>聖誕驚奇福袋</b><em>NT$500</em></a>
+      <a class="nxb-card" data-g="a" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E7%A6%AE%E7%9B%92%E3%80%91%E8%83%96%E8%83%96%E6%8B%9B%E8%B2%A1%E6%8B%9B%E7%A6%8F%E8%B2%93-%E5%B0%8F%E6%B8%85%E6%96%B0%E7%B2%BE%E6%B2%B9%E7%A6%AE%E7%9B%92" target="_top"><img src="https://img.shoplineapp.com/media/image_clips/6afe680428636f0001aca060/original.png" alt="" draggable="false"><i class="">500 元交換</i><b>招財招福貓（小）＋清新精油</b><em>NT$500</em></a>
+      <a class="nxb-card" data-g="b" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E7%A6%AE%E7%9B%92%E3%80%91%E8%B3%93%E5%A3%AB%E6%B0%B4%E6%B3%A5%E6%B6%88%E6%B3%A2%E5%A1%8A45%E5%85%AC%E5%88%86%E7%B2%BE%E6%B2%B9%E6%94%B6%E7%A6%AE%E4%BA%BA%E8%87%AA%E9%81%B8%E7%B2%BE%E6%B2%B9" target="_top"><img src="https://img.shoplineapp.com/media/image_clips/6afe989e28636f0001acbc7e/original.png" alt="" draggable="false"><i class="vip">送給重要的人</i><b>賓士水泥消波塊＋精油</b><em>NT$549</em></a>
+      <a class="nxb-card" data-g="b" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E7%A6%AE%E7%9B%92%E3%80%91%E8%83%96%E8%83%96%E6%8B%9B%E8%B2%A1%E6%8B%9B%E7%A6%8F%E8%B2%93-%E5%B0%8F%E8%8A%B1%E7%B3%BB%E7%B2%BE%E6%B2%B9%E7%A6%AE%E7%9B%92" target="_top"><img src="https://img.shoplineapp.com/media/image_clips/6afe68042ff0380001ec8eac/original.png" alt="" draggable="false"><i class="vip">送給重要的人</i><b>招財招福貓（小）＋芬芳精油</b><em>NT$590</em></a>
+      <a class="nxb-card" data-g="b" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E9%99%90%E5%AE%9A%E3%80%91%E8%83%96%E8%83%96%E6%8B%9B%E8%B2%A1%E6%8B%9B%E7%A6%8F%E8%B2%93%E5%A4%A7%E9%99%84%E8%81%96%E8%AA%95%E5%B8%BD-%E9%A1%8F%E8%89%B2%E8%87%AA%E9%81%B8" target="_top"><img src="https://img.shoplineapp.com/media/image_clips/6b03f4210c05efd6d09310c9/original.png" alt="" draggable="false"><i class="vip">送給重要的人</i><b>胖胖招財招福貓（大）附聖誕帽</b><em>NT$590</em></a>
+      <a class="nxb-card" data-g="c" href="https://www.niyan-cement.com/products/%E3%80%90%E5%AE%A2%E8%A3%BD%E7%A6%AE%E7%89%A9%E3%80%91%E6%98%9F%E5%BA%A7%E9%96%8B%E9%81%8B%E8%83%96%E8%83%96%E8%B2%93%E6%B0%B8%E7%94%9F%E8%8A%B1%E7%8E%BB%E7%92%83%E7%90%83-%C3%97-%E6%98%9F%E5%BA%A7%E7%A5%9D%E8%B3%80%E9%A6%99%E6%B0%9B%E5%B0%8F%E5%8D%A1" target="_top"><img src="https://img.shoplineapp.com/media/image_clips/6abf7ea25673930001299384/original.png" alt="" draggable="false"><i class="lux">精緻聖誕禮</i><b>星座胖胖貓永生花玻璃球＋星座小卡</b><em>NT$1,580</em></a>
+      <a class="nxb-card" data-g="c" href="https://www.niyan-cement.com/products/%E3%80%90%E9%80%81%E7%A6%AE%E9%A6%96%E9%81%B8%E3%80%91%E6%8B%9B%E8%B2%A1%E9%87%91%E9%81%8B%E8%B2%93%E6%B0%B8%E7%94%9F%E8%8A%B1%E7%8E%BB%E7%92%83%E7%90%83%EF%BC%8D%E7%9F%A2%E8%BB%8A%E8%97%8D" target="_top"><img src="https://niyan-game.pages.dev/assets/page/globe-blue.webp" alt="" draggable="false"><i class="lux">精緻聖誕禮</i><b>招財金運貓永生花玻璃球－矢車藍</b><em>NT$1,080</em></a>
+      <a class="nxb-card" data-g="c" href="https://www.niyan-cement.com/products/%E3%80%90%E9%80%81%E7%A6%AE%E9%A6%96%E9%81%B8%E3%80%91%E6%8B%9B%E8%B2%A1%E9%87%91%E9%81%8B%E8%B2%93%E6%B0%B8%E7%94%9F%E8%8A%B1%E7%8E%BB%E7%92%83%E7%90%83%EF%BC%8D%E6%AB%BB%E8%8A%B1%E7%B2%89" target="_top"><img src="https://niyan-game.pages.dev/assets/page/globe-pink.webp" alt="" draggable="false"><i class="lux">精緻聖誕禮</i><b>招財金運貓永生花玻璃球－櫻花粉</b><em>NT$1,080</em></a>
+    </div>
+    <p class="nxb-hint">左右滑動看更多 →</p>
+  </div>
+
+  <div class="nxb-in">
+
+    <!-- 左：商品圖＋牛皮紙說明 -->
+    <div class="nxb-l">
+      <a class="nxb-pic" data-k="1" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E7%A6%AE%E7%9B%92%E3%80%91%E8%83%96%E8%83%96%E9%87%91%E9%81%8B%E6%8B%9B%E7%A6%8F%E8%B2%93%E4%B8%80%E5%B0%8D%E5%B0%8F-%E9%A1%8F%E8%89%B2%E8%87%AA%E9%81%B8" target="_top">
+        <img src="https://img.shoplineapp.com/media/image_clips/6afe989e285b8f00014bce55/original.png" alt="聖誕禮盒 胖胖金運招福貓一對（小）">
+        <span class="tag">500 元交換</span>
+      </a>
+      <a class="nxb-pic" data-k="2" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E7%A6%AE%E7%9B%92%E3%80%91%E8%B3%93%E5%A3%AB%E6%B0%B4%E6%B3%A5%E6%B6%88%E6%B3%A2%E5%A1%8A45%E5%85%AC%E5%88%86%E7%B2%BE%E6%B2%B9%E6%94%B6%E7%A6%AE%E4%BA%BA%E8%87%AA%E9%81%B8%E7%B2%BE%E6%B2%B9" target="_top">
+        <img src="https://img.shoplineapp.com/media/image_clips/6afe989e28636f0001acbc7e/original.png" alt="聖誕禮盒 賓士水泥消波塊＋精油" loading="lazy">
+      </a>
+      <a class="nxb-pic" data-k="3" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E7%A6%AE%E7%9B%92%E3%80%91%E8%83%96%E8%83%96%E6%8B%9B%E8%B2%A1%E6%8B%9B%E7%A6%8F%E8%B2%93-%E5%B0%8F%E8%8A%B1%E7%B3%BB%E7%B2%BE%E6%B2%B9%E7%A6%AE%E7%9B%92" target="_top">
+        <img src="https://img.shoplineapp.com/media/image_clips/6afe68042ff0380001ec8eac/original.png" alt="聖誕禮盒 胖胖招財招福貓（小）＋芬芳精油" loading="lazy">
+      </a>
+      <a class="nxb-pic" data-k="4" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E7%A6%AE%E7%9B%92%E3%80%91%E8%83%96%E8%83%96%E6%8B%9B%E8%B2%A1%E6%8B%9B%E7%A6%8F%E8%B2%93-%E5%B0%8F%E6%B8%85%E6%96%B0%E7%B2%BE%E6%B2%B9%E7%A6%AE%E7%9B%92" target="_top">
+        <img src="https://img.shoplineapp.com/media/image_clips/6afe680428636f0001aca060/original.png" alt="聖誕禮盒 胖胖招財招福貓（小）＋清新精油" loading="lazy">
+        <span class="tag">500 元交換</span>
+      </a>
+      <a class="nxb-pic" data-k="5" href="https://www.niyan-cement.com/products/%E3%80%90%E5%AE%A2%E8%A3%BD%E7%A6%AE%E7%89%A9%E3%80%91%E6%98%9F%E5%BA%A7%E9%96%8B%E9%81%8B%E8%83%96%E8%83%96%E8%B2%93%E6%B0%B8%E7%94%9F%E8%8A%B1%E7%8E%BB%E7%92%83%E7%90%83-%C3%97-%E6%98%9F%E5%BA%A7%E7%A5%9D%E8%B3%80%E9%A6%99%E6%B0%9B%E5%B0%8F%E5%8D%A1" target="_top">
+        <img src="https://img.shoplineapp.com/media/image_clips/6abf7ea25673930001299384/original.png" alt="星座開運胖胖貓永生花玻璃球 × 星座祝賀小卡" loading="lazy">
+      </a>
+      <a class="nxb-pic" data-k="6" href="https://www.niyan-cement.com/products/%E3%80%90%E9%80%81%E7%A6%AE%E9%A6%96%E9%81%B8%E3%80%91%E6%8B%9B%E8%B2%A1%E9%87%91%E9%81%8B%E8%B2%93%E6%B0%B8%E7%94%9F%E8%8A%B1%E7%8E%BB%E7%92%83%E7%90%83%EF%BC%8D%E7%9F%A2%E8%BB%8A%E8%97%8D" target="_top">
+        <img src="https://niyan-game.pages.dev/assets/page/globe-blue.webp" alt="招財金運貓永生花玻璃球－矢車藍" loading="lazy">
+      </a>
+      <a class="nxb-pic" data-k="7" href="https://www.niyan-cement.com/products/%E3%80%90%E9%80%81%E7%A6%AE%E9%A6%96%E9%81%B8%E3%80%91%E6%8B%9B%E8%B2%A1%E9%87%91%E9%81%8B%E8%B2%93%E6%B0%B8%E7%94%9F%E8%8A%B1%E7%8E%BB%E7%92%83%E7%90%83%EF%BC%8D%E6%AB%BB%E8%8A%B1%E7%B2%89" target="_top">
+        <img src="https://niyan-game.pages.dev/assets/page/globe-pink.webp" alt="招財金運貓永生花玻璃球－櫻花粉" loading="lazy">
+      </a>
+
+      <a class="nxb-pic" data-k="8" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E9%99%90%E5%AE%9A%E3%80%91%E8%81%96%E8%AA%95%E9%A9%9A%E5%A5%87%E7%A6%8F%E8%A2%8B" target="_top">
+        <img src="https://img.shoplineapp.com/media/image_clips/6b040b4c576bc5c4c9f1d713/original.png" alt="聖誕驚奇福袋" loading="lazy">
+        <span class="tag">500 元交換</span>
+      </a>
+      <a class="nxb-pic" data-k="9" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E9%99%90%E5%AE%9A%E3%80%91%E8%83%96%E8%83%96%E6%8B%9B%E8%B2%A1%E6%8B%9B%E7%A6%8F%E8%B2%93%E5%A4%A7%E9%99%84%E8%81%96%E8%AA%95%E5%B8%BD-%E9%A1%8F%E8%89%B2%E8%87%AA%E9%81%B8" target="_top">
+        <img src="https://img.shoplineapp.com/media/image_clips/6b03f4210c05efd6d09310c9/original.png" alt="聖誕限定 胖胖招財招福貓（大）附聖誕帽" loading="lazy">
+      </a>
+
+      <div class="nxb-anchor" aria-hidden="true"><div class="nxb-hat"><img src="https://niyan-game.pages.dev/assets/page/hat.svg" alt=""></div></div>
+      <div class="nxb-notew">
+        <svg class="nxb-rope back" viewBox="0 0 80 80" aria-hidden="true"><path d="M73 40 C58 6 14 2 6 20 C0 36 28 50 48 46"/></svg>
+        <svg class="nxb-rope front" viewBox="0 0 80 80" aria-hidden="true"><path d="M48 46 Q61 44 73 40"/></svg>
+        <div class="nxb-note">
+        <div class="nxb-memo" data-k="1">
+          <b>交換禮物人氣款</b>
+          <em>好運成雙，一起送出去</em>
+          <p>金運貓與招福貓成雙成對，六款好運色任你挑。坐上原木片底座、收進聖誕禮盒，拆開的那一刻，好運加倍送到。</p>
+          <small>適合：公司尾牙・班級交換・社團聚會</small>
+        </div>
+        <div class="nxb-memo" data-k="2">
+          <b>送給重要的人</b>
+          <em>香氣，讓收禮人親自挑</em>
+          <p>水泥消波塊 4.5 公分，搭配一瓶單方純天然精油 5ml。佛手柑、薰衣草、玫瑰天竺葵由收禮人自選，送出剛剛好的心意。</p>
+          <small>適合：重要客戶・知心好友・想送得有品味時</small>
+        </div>
+        <div class="nxb-memo" data-k="3">
+          <b>送給重要的人</b>
+          <em>招財貓與芬芳精油</em>
+          <p>胖胖招財招福貓（小）坐上原木片底座，搭配單方純天然精油 5ml，佛手柑、薰衣草、玫瑰天竺葵三選一，把好運和香氣一起送到家。</p>
+          <small>適合：家人長輩・重要客戶・新年開運</small>
+        </div>
+        <div class="nxb-memo" data-k="4">
+          <b>交換禮物人氣款</b>
+          <em>招財貓與清新精油</em>
+          <p>胖胖招財招福貓（小）坐上原木片底座，搭配單方純天然精油 5ml，甜橙、茶樹、檸檬三選一，清爽香氣陪他度過每一天。</p>
+          <small>適合：同事交換・辦公桌小物・喜歡清新香氣的人</small>
+        </div>
+        <div class="nxb-memo" data-k="5">
+          <b>精緻聖誕禮</b>
+          <em>把他的星座，裝進玻璃球裡</em>
+          <p>12 星座開運胖胖貓守著不凋的永生花，再附一張星座祝賀小卡。櫻花粉、矢車藍、薰衣草紫三色可選，專屬於他的那一份心意。</p>
+          <small>適合：另一半・閨蜜・生日和聖誕一起過的人</small>
+        </div>
+        <div class="nxb-memo" data-k="6">
+          <b>精緻聖誕禮</b>
+          <em>矢車藍永生花，守護好運</em>
+          <p>胖胖招財金運貓坐在矢車藍永生花之間，玻璃球附燈泡，夜裡點亮一盞暖光，好運和心意都不會凋謝。</p>
+          <small>適合：長輩・重要客戶・開運祝賀</small>
+        </div>
+        <div class="nxb-memo" data-k="7">
+          <b>精緻聖誕禮</b>
+          <em>櫻花粉永生花，溫柔祝福</em>
+          <p>胖胖招財金運貓坐在櫻花粉永生花之間，玻璃球附燈泡，點亮時暖暖的粉色光，把溫柔的祝福留在他身邊。</p>
+          <small>適合：家人・另一半・想好好說聲謝謝的人</small>
+        </div>
+        <div class="nxb-memo" data-k="8">
+          <b>交換禮物人氣款</b>
+          <em>選擇障礙救星，打開才知道</em>
+          <p>價值 NT$500 的驚奇福袋，裡面可能有手作水泥擴香公仔、香香的精油或可愛的聖誕小配件。每袋都不一樣，拆開那一刻就是最大的驚喜。</p>
+          <small>適合：交換禮物・抽獎禮物・偷偷送給自己</small>
+        </div>
+        <div class="nxb-memo" data-k="9">
+          <b>送給重要的人</b>
+          <em>戴上聖誕毛帽的好運貓</em>
+          <p>胖胖招財招福貓（大 8 公分）戴上紅色手織毛帽，六色、金運或招福任你挑，圓滾滾地把好運送到他身邊。</p>
+          <small>適合：家人長輩・辦公桌擺飾・聖誕開運</small>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 右：分組選項 -->
+    <div class="nxb-r">
+      <div class="nxb-tc" aria-hidden="true"><img src="https://niyan-game.pages.dev/assets/page/treecat.svg" alt=""></div>
+      <span class="nxb-kick">聖誕限定</span>
+      <h2 class="nxb-title">聖誕禮盒</h2>
+      <p class="nxb-sub">Meowy Christmas & Happy Meow Year<br>把祝福和好運，一起包進禮盒裡</p>
+
+      <!-- 三個分類標籤：點了只顯示那一類，左右滑看該類商品 -->
+      <div class="nxb-tabs">
+        <label for="nxt-a" class="t-a">500 元交換</label>
+        <label for="nxt-b" class="t-b">送給重要的人</label>
+        <label for="nxt-c" class="t-c">精緻聖誕禮</label>
+      </div>
+      <p class="nxb-gdesc" data-g="a">公司・學校・活動交換禮物必備</p>
+      <p class="nxb-gdesc" data-g="b">家人・長輩・重要客戶</p>
+      <p class="nxb-gdesc" data-g="c">永生花玻璃球・留住這個冬天</p>
+      <div class="nxb-carw" data-g="a">
+        <button type="button" class="nxb-arr l off" data-d="-1" aria-label="上一個"><svg viewBox="0 0 24 40"><path d="M18 4 L5 20 L18 36"/></svg></button>
+        <div class="nxb-opts" data-g="a">
+          <label for="nxb-1"><img src="https://img.shoplineapp.com/media/image_clips/6afe989e285b8f00014bce55/original.png" alt=""><span>胖胖金運招福貓一對（小）<small>NT$500</small></span></label>
+          <label for="nxb-8"><img src="https://img.shoplineapp.com/media/image_clips/6b040b4c576bc5c4c9f1d713/original.png" alt=""><span>聖誕驚奇福袋<small>NT$500</small></span></label>
+          <label for="nxb-4"><img src="https://img.shoplineapp.com/media/image_clips/6afe680428636f0001aca060/original.png" alt=""><span>招財招福貓（小）＋清新精油<small>NT$500</small></span></label>
+        </div>
+        <button type="button" class="nxb-arr r" data-d="1" aria-label="下一個"><svg viewBox="0 0 24 40"><path d="M6 4 L19 20 L6 36"/></svg></button>
+      </div>
+      <div class="nxb-carw" data-g="b">
+        <button type="button" class="nxb-arr l off" data-d="-1" aria-label="上一個"><svg viewBox="0 0 24 40"><path d="M18 4 L5 20 L18 36"/></svg></button>
+        <div class="nxb-opts" data-g="b">
+          <label for="nxb-2"><img src="https://img.shoplineapp.com/media/image_clips/6afe989e28636f0001acbc7e/original.png" alt=""><span>賓士水泥消波塊＋精油<small>NT$549</small></span></label>
+          <label for="nxb-3"><img src="https://img.shoplineapp.com/media/image_clips/6afe68042ff0380001ec8eac/original.png" alt=""><span>招財招福貓（小）＋芬芳精油<small>NT$590</small></span></label>
+          <label for="nxb-9"><img src="https://img.shoplineapp.com/media/image_clips/6b03f4210c05efd6d09310c9/original.png" alt=""><span>胖胖招財招福貓（大）附聖誕帽<small>NT$590</small></span></label>
+        </div>
+        <button type="button" class="nxb-arr r" data-d="1" aria-label="下一個"><svg viewBox="0 0 24 40"><path d="M6 4 L19 20 L6 36"/></svg></button>
+      </div>
+      <div class="nxb-carw" data-g="c">
+        <button type="button" class="nxb-arr l off" data-d="-1" aria-label="上一個"><svg viewBox="0 0 24 40"><path d="M18 4 L5 20 L18 36"/></svg></button>
+        <div class="nxb-opts" data-g="c">
+          <label for="nxb-5"><img src="https://img.shoplineapp.com/media/image_clips/6abf7ea25673930001299384/original.png" alt=""><span>星座胖胖貓永生花玻璃球＋星座小卡<small>NT$1,580</small></span></label>
+          <label for="nxb-6"><img src="https://niyan-game.pages.dev/assets/page/globe-blue.webp" alt=""><span>招財金運貓永生花玻璃球－矢車藍<small>NT$1,080</small></span></label>
+          <label for="nxb-7"><img src="https://niyan-game.pages.dev/assets/page/globe-pink.webp" alt=""><span>招財金運貓永生花玻璃球－櫻花粉<small>NT$1,080</small></span></label>
+      </div>
+        <button type="button" class="nxb-arr r" data-d="1" aria-label="下一個"><svg viewBox="0 0 24 40"><path d="M6 4 L19 20 L6 36"/></svg></button>
+      </div>
+
+      <div class="nxb-sel">
+        <a class="nxb-buy" data-k="1" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E7%A6%AE%E7%9B%92%E3%80%91%E8%83%96%E8%83%96%E9%87%91%E9%81%8B%E6%8B%9B%E7%A6%8F%E8%B2%93%E4%B8%80%E5%B0%8D%E5%B0%8F-%E9%A1%8F%E8%89%B2%E8%87%AA%E9%81%B8" target="_top">
+          <span class="nm">【聖誕禮盒】胖胖金運招福貓一對（小）－顏色自選</span><span class="pr">NT$500</span><span class="go">立即選購</span>
+        </a>
+        <a class="nxb-buy" data-k="2" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E7%A6%AE%E7%9B%92%E3%80%91%E8%B3%93%E5%A3%AB%E6%B0%B4%E6%B3%A5%E6%B6%88%E6%B3%A2%E5%A1%8A45%E5%85%AC%E5%88%86%E7%B2%BE%E6%B2%B9%E6%94%B6%E7%A6%AE%E4%BA%BA%E8%87%AA%E9%81%B8%E7%B2%BE%E6%B2%B9" target="_top">
+          <span class="nm">【聖誕禮盒】賓士水泥消波塊 4.5 公分＋精油（收禮人自選精油）</span><span class="pr">NT$549</span><span class="go">立即選購</span>
+        </a>
+        <a class="nxb-buy" data-k="3" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E7%A6%AE%E7%9B%92%E3%80%91%E8%83%96%E8%83%96%E6%8B%9B%E8%B2%A1%E6%8B%9B%E7%A6%8F%E8%B2%93-%E5%B0%8F%E8%8A%B1%E7%B3%BB%E7%B2%BE%E6%B2%B9%E7%A6%AE%E7%9B%92" target="_top">
+          <span class="nm">【聖誕禮盒】胖胖招財招福貓（小）＋芬芳精油禮盒－含木片底座</span><span class="pr">NT$590</span><span class="go">立即選購</span>
+        </a>
+        <a class="nxb-buy" data-k="4" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E7%A6%AE%E7%9B%92%E3%80%91%E8%83%96%E8%83%96%E6%8B%9B%E8%B2%A1%E6%8B%9B%E7%A6%8F%E8%B2%93-%E5%B0%8F%E6%B8%85%E6%96%B0%E7%B2%BE%E6%B2%B9%E7%A6%AE%E7%9B%92" target="_top">
+          <span class="nm">【聖誕禮盒】胖胖招財招福貓（小）＋清新精油禮盒－含木片底座</span><span class="pr">NT$500</span><span class="go">立即選購</span>
+        </a>
+        <a class="nxb-buy" data-k="5" href="https://www.niyan-cement.com/products/%E3%80%90%E5%AE%A2%E8%A3%BD%E7%A6%AE%E7%89%A9%E3%80%91%E6%98%9F%E5%BA%A7%E9%96%8B%E9%81%8B%E8%83%96%E8%83%96%E8%B2%93%E6%B0%B8%E7%94%9F%E8%8A%B1%E7%8E%BB%E7%92%83%E7%90%83-%C3%97-%E6%98%9F%E5%BA%A7%E7%A5%9D%E8%B3%80%E9%A6%99%E6%B0%9B%E5%B0%8F%E5%8D%A1" target="_top">
+          <span class="nm">【客製禮物】星座開運胖胖貓永生花玻璃球 × 星座祝賀小卡</span><span class="pr">NT$1,580</span><span class="go">立即選購</span>
+        </a>
+        <a class="nxb-buy" data-k="6" href="https://www.niyan-cement.com/products/%E3%80%90%E9%80%81%E7%A6%AE%E9%A6%96%E9%81%B8%E3%80%91%E6%8B%9B%E8%B2%A1%E9%87%91%E9%81%8B%E8%B2%93%E6%B0%B8%E7%94%9F%E8%8A%B1%E7%8E%BB%E7%92%83%E7%90%83%EF%BC%8D%E7%9F%A2%E8%BB%8A%E8%97%8D" target="_top">
+          <span class="nm">【送禮首選】招財金運貓永生花玻璃球－矢車藍</span><span class="pr">NT$1,080</span><span class="go">立即選購</span>
+        </a>
+        <a class="nxb-buy" data-k="7" href="https://www.niyan-cement.com/products/%E3%80%90%E9%80%81%E7%A6%AE%E9%A6%96%E9%81%B8%E3%80%91%E6%8B%9B%E8%B2%A1%E9%87%91%E9%81%8B%E8%B2%93%E6%B0%B8%E7%94%9F%E8%8A%B1%E7%8E%BB%E7%92%83%E7%90%83%EF%BC%8D%E6%AB%BB%E8%8A%B1%E7%B2%89" target="_top">
+          <span class="nm">【送禮首選】招財金運貓永生花玻璃球－櫻花粉</span><span class="pr">NT$1,080</span><span class="go">立即選購</span>
+        </a>
+        <a class="nxb-buy" data-k="8" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E9%99%90%E5%AE%9A%E3%80%91%E8%81%96%E8%AA%95%E9%A9%9A%E5%A5%87%E7%A6%8F%E8%A2%8B" target="_top">
+          <span class="nm">【聖誕限定】聖誕驚奇福袋</span><span class="pr">NT$500</span><span class="go">立即選購</span>
+        </a>
+        <a class="nxb-buy" data-k="9" href="https://www.niyan-cement.com/products/%E3%80%90%E8%81%96%E8%AA%95%E9%99%90%E5%AE%9A%E3%80%91%E8%83%96%E8%83%96%E6%8B%9B%E8%B2%A1%E6%8B%9B%E7%A6%8F%E8%B2%93%E5%A4%A7%E9%99%84%E8%81%96%E8%AA%95%E5%B8%BD-%E9%A1%8F%E8%89%B2%E8%87%AA%E9%81%B8" target="_top">
+          <span class="nm">【聖誕限定】胖胖招財招福貓（大）附聖誕帽－顏色自選</span><span class="pr">NT$590</span><span class="go">立即選購</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function(){
+  var first={'nxt-a':'nxb-1','nxt-b':'nxb-2','nxt-c':'nxb-5'};
+  Object.keys(first).forEach(function(t){
+    var tab=document.getElementById(t);
+    if(tab) tab.addEventListener('change',function(){ var it=document.getElementById(first[t]); if(it) it.checked=true; });
+  });
+  /* 左右箭頭：一次移一格；超過兩款才出現，到頭／到尾就藏起該方向 */
+  document.querySelectorAll('.nxb-carw').forEach(function(w){
+    var row=w.querySelector('.nxb-opts'), l=w.querySelector('.nxb-arr.l'), r=w.querySelector('.nxb-arr.r');
+    if(!row||!l||!r) return;
+    function upd(){
+      var many=row.children.length>2, max=row.scrollWidth-row.clientWidth-2;
+      l.classList.toggle('off', !many || row.scrollLeft<=2);
+      r.classList.toggle('off', !many || row.scrollLeft>=max);
+    }
+    [l,r].forEach(function(b){
+      b.addEventListener('click',function(){
+        var step=row.firstElementChild ? row.firstElementChild.offsetWidth+10 : row.clientWidth/2;
+        row.scrollBy({left:step*Number(b.getAttribute('data-d')), behavior:'smooth'});
+      });
+    });
+    row.addEventListener('scroll',upd); window.addEventListener('resize',upd);
+    document.querySelectorAll('input[name="nxt"]').forEach(function(t){ t.addEventListener('change',function(){ setTimeout(upd,30); }); });
+    upd();
+  });
+  /* 手機：換分類時卡片回到最前面；不用滑就不顯示提示 */
+  (function(){
+    var st=document.querySelector('.nxb-strip'), hint=document.querySelector('.nxb-hint'); if(!st) return;
+    function chk(){ if(hint) hint.style.visibility=st.scrollWidth>st.clientWidth+4?'visible':'hidden'; }
+    document.querySelectorAll('input[name="nxt"]').forEach(function(t){ t.addEventListener('change',function(){ st.scrollLeft=0; chk(); }); });
+    window.addEventListener('resize',chk); chk();
+  })();
+})();
+</script>
+
+</div>
+
+<div class="nyw-ny">
+
+<!-- 2027 泥研新年村｜官網活動頁：整段貼到 SHOPLINE 該頁的「自訂 HTML」區塊。
+     圖片放在 niyan-game.pages.dev/assets/newyear/（要先推上 GitHub 才會有圖）。
+     遊戲不嵌在這頁：按鈕都會另開新視窗玩。
+     福袋連到官網搜尋「新年福袋」（666、888 兩款一起列出）；FB 先連到粉專，新年活動貼文發了可以換成貼文網址 -->
+<style>
+  .nyx{--red:#B8221E; --red2:#8E1512; --gold:#E9B949; --gold2:#F6D57A; --cream:#FFF8EA; --sand:#FBE7B7; --ink:#4A2E1E;
+    width:100vw; position:relative; left:50%; margin-left:-50vw; overflow:hidden; overflow:clip; color:var(--ink); font-family:inherit;}
+  .nyx *{box-sizing:border-box;}
+  .nyx img{display:block; max-width:100%; height:auto; border:0; -webkit-user-drag:none;}
+  .sl-goto-top,.js-goto-top{display:none!important;}
+  html,body,.nyx,.nyx *{touch-action:manipulation;}
+  .nyx a{text-decoration:none!important;}
+
+  /* 區塊：紅底祥雲／米黃底，交錯排 */
+  .nyx-sec{position:relative; padding:70px 20px;}
+  .nyx-sec.red{background:var(--red) url(https://niyan-game.pages.dev/assets/newyear/cloud-line.svg) 0 0/240px 240px; color:#fff;}
+  .nyx-sec.sand{background:var(--sand) url(https://niyan-game.pages.dev/assets/newyear/coin-line.svg) 0 0/260px 260px;}   /* 米色底放線框銅錢 */
+  .nyx-live{margin:30px auto 0; max-width:1100px; border-radius:24px; overflow:hidden; border:5px solid var(--gold); box-shadow:0 16px 34px rgba(60,10,5,.35); background:#B4C35E;}
+  .nyx-live iframe{display:block; width:100%; aspect-ratio:16/10; border:0;}
+  @media (max-width:760px){ .nyx-live{border-width:4px; border-radius:18px;} .nyx-live iframe{aspect-ratio:auto; height:min(150vw,820px);} }
+  .nyx-w{position:relative; max-width:1080px; margin:0 auto;}
+  /* 區塊之間的波浪金邊 */
+
+  .nyx-h{text-align:center;}
+  .nyx-h .en{font-size:13px; letter-spacing:5px; color:#B48A5C;}
+  .nyx-h h2{margin:6px 0 0; font-size:34px; font-weight:900; letter-spacing:6px; color:var(--red);}
+  .nyx-h p{margin:10px auto 0; max-width:620px; font-size:16px; line-height:1.9;}
+  .red .nyx-h .en{color:var(--gold2);} .red .nyx-h h2{color:var(--gold2); text-shadow:0 3px 0 var(--red2);} .red .nyx-h p{color:#FFE9D6;}
+  .nyx-h h2:before,.nyx-h h2:after{content:"◆"; margin:0 14px; font-size:14px; color:var(--gold); vertical-align:middle;}
+
+  /* ========== 1. 主視覺 ========== */
+  .nyx-hero{padding:90px 20px 70px;}
+  .nyx-lt{position:absolute; top:-6px; width:58px; transform-origin:50% 0; animation:nyx-swing 3.6s ease-in-out infinite; z-index:2;}
+  .nyx-lt.l1{left:3%;} .nyx-lt.l2{left:12%; width:42px; animation-delay:-1.2s;}
+  .nyx-lt.l3{right:12%; width:42px; animation-delay:-.6s;} .nyx-lt.l4{right:3%; animation-delay:-2s;}
+  @keyframes nyx-swing{0%,100%{transform:rotate(-4deg);} 50%{transform:rotate(4deg);}}
+  .nyx-hc{text-align:center;}
+  .nyx-brand{font-size:14px; letter-spacing:4px; color:var(--gold2);}
+  .nyx-year{display:inline-block; margin:12px 0 0; padding:5px 18px; border:2px solid var(--gold); border-radius:999px; color:var(--gold2); font-size:15px; font-weight:700; letter-spacing:4px;}
+  .nyx .nyx-sy{width:380px; margin:4px auto 0; filter:drop-shadow(0 3px 0 var(--red2)) drop-shadow(0 8px 14px rgba(0,0,0,.25));}
+  .nyx-hero h1{margin:26px 0 0; font-size:30px; font-weight:900; letter-spacing:6px; color:#fff;}
+  .nyx-hero h1 b{color:var(--gold2);}
+  .nyx-hero .lead{margin:12px auto 0; max-width:640px; font-size:16px; line-height:1.9; color:#FFE9D6;}
+  .nyx-hero .lead b{color:var(--gold2);}
+
+  /* 金羊貓置中＋光芒 */
+  .nyx-stage{display:grid; justify-content:center; grid-template-columns:auto; align-items:center; gap:56px; margin:10px auto 0; max-width:1060px;}
+  .nyx-glow{position:relative; width:400px; padding:54px 0 0; text-align:center;}
+  .nyx-glow:before{content:""; position:absolute; left:50%; top:47%; width:640px; height:640px; margin:-320px 0 0 -320px; border-radius:50%; pointer-events:none;
+    background:repeating-conic-gradient(rgba(246,213,122,.38) 0 6deg, transparent 6deg 18deg); -webkit-mask:radial-gradient(circle,#000 22%,transparent 66%); mask:radial-gradient(circle,#000 22%,transparent 66%); animation:nyx-spin 36s linear infinite;}
+  .nyx-glow:after{content:""; position:absolute; left:50%; top:47%; width:400px; height:400px; margin:-200px 0 0 -200px; border-radius:50%; pointer-events:none; background:radial-gradient(circle,rgba(255,240,180,.9) 0,rgba(255,220,120,.45) 35%,rgba(255,220,120,0) 70%); animation:nyx-pulse 2.6s ease-in-out infinite;}
+  .nyx-glow>*{position:relative; z-index:1;}
+  .nyx-glow .ph{width:250px; margin:0 auto; filter:drop-shadow(0 16px 20px rgba(80,20,0,.5)); animation:nyx-float 3.2s ease-in-out infinite;}
+  /* 三隻金羊：中間大隻在最前，左右兩隻小一點、在後面 */
+  .nyx-glow .trio{position:relative; width:100%;}
+  .nyx-glow .trio .ph{position:relative; z-index:2;}
+  .nyx .nyx-glow .trio .sd{position:absolute; bottom:4%; width:46%; z-index:1; filter:brightness(.9) drop-shadow(0 12px 14px rgba(80,20,0,.45)); animation:nyx-float 3.4s ease-in-out infinite;}
+  .nyx .nyx-glow .trio .sd.l{left:-32%; animation-delay:-1.1s;}
+  .nyx .nyx-glow .trio .sd.r{right:-32%; animation-name:nyx-float-r; animation-delay:-2.2s;}
+  @keyframes nyx-float-r{0%,100%{transform:scaleX(-1) translateY(0);} 50%{transform:scaleX(-1) translateY(-8px);}}
+  .nyx-glow .badge{position:absolute; top:0; left:50%; transform:translateX(-50%) rotate(-3deg); padding:7px 22px; border-radius:999px; background:#fff; color:var(--red); font-size:17px; font-weight:900; letter-spacing:2px; white-space:nowrap; box-shadow:0 4px 0 var(--gold);}
+  /* 「三隻金羊貓等你帶回家」改成金羊貓說話的對話框：圓角框＋往下指的小尾巴 */
+  .nyx .nyx-glow .badge{top:-6px; padding:10px 24px; border-radius:22px; border:3px solid var(--gold); box-shadow:0 5px 0 #A9761F; z-index:3;}
+  .nyx .nyx-glow .badge:before{content:""; position:absolute; left:58%; bottom:-17px; border:9px solid transparent; border-top:12px solid var(--gold);}
+  .nyx .nyx-glow .badge:after{content:""; position:absolute; left:calc(58% + 3px); bottom:-11px; border:6px solid transparent; border-top:9px solid #fff;}
+  .nyx-glow .nm{display:inline-block; margin:8px 0 0; padding:8px 26px; border-radius:12px; background:linear-gradient(180deg,#F8DA7E,#E2AE3C); color:var(--red2); font-size:24px; font-weight:900; letter-spacing:4px; box-shadow:0 4px 0 #A9761F;}
+  .nyx-glow .nm span{margin-left:10px; font-size:16px; letter-spacing:1px;}
+  .nyx-glow small{display:block; margin:8px 0 0; font-size:12px; color:#FFD9C4;}
+  /* 閃閃星光 */
+  .nyx-glow .sp{position:absolute; z-index:2; width:22px; height:22px; background:#FFF6D6; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); animation:nyx-tw 2s ease-in-out infinite;}
+  .nyx-glow .s1{left:18%; top:22%;} .nyx-glow .s2{right:16%; top:30%; width:16px; height:16px; animation-delay:-.6s;}
+  .nyx-glow .s3{left:14%; top:58%; width:14px; height:14px; animation-delay:-1.2s;} .nyx-glow .s4{right:20%; top:62%; animation-delay:-1.6s;}
+  @keyframes nyx-tw{0%,100%{transform:scale(.3); opacity:0;} 50%{transform:scale(1); opacity:1;}}
+  @keyframes nyx-pulse{0%,100%{transform:scale(.92); opacity:.85;} 50%{transform:scale(1.06); opacity:1;}}
+
+  /* 快速按鈕：喵神籤（左）、數羊（右） */
+  .nyx-q{position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; width:200px; padding:16px 14px 18px; border-radius:22px; background:var(--cream); color:var(--ink)!important; border:3px solid var(--gold); box-shadow:0 6px 0 #A9761F, 0 14px 26px rgba(0,0,0,.25); transition:transform .15s;}
+  /* 左右按鈕不要框：拿掉米白底、金框、陰影，字改成紅底上看得清楚的顏色 */
+  .nyx .nyx-q{background:none; border:0; box-shadow:none;} .nyx .nyx-q b{color:var(--gold2); text-shadow:0 2px 0 var(--red2);} .nyx .nyx-q span{color:#FFE9D6;} .nyx .nyx-q em{background:linear-gradient(180deg,#F8DA7E,#E2AE3C); color:var(--red2); box-shadow:0 3px 0 #A9761F;} .nyx .nyx-q img{filter:drop-shadow(0 6px 8px rgba(60,10,5,.35));}
+  .nyx-q.ql{justify-self:end;} .nyx-q.qr{justify-self:start;}
+  .nyx-q:hover{transform:translateY(-4px);}
+  .nyx-q img{width:120px; height:84px; object-fit:contain;}
+  .nyx-q b{margin:6px 0 0; font-size:22px; letter-spacing:3px; color:var(--red);}
+  .nyx-q span{margin:2px 0 0; font-size:13px; color:#8B603A;}
+  .nyx-q em{margin:10px 0 0; padding:7px 22px; border-radius:999px; background:var(--red); color:#fff; font-style:normal; font-size:15px; font-weight:700; letter-spacing:2px; box-shadow:0 3px 0 var(--red2);}
+  .nyx-q em:after{content:" ▶"; font-size:11px;}
+  .nyx-gift{display:inline-block; margin:22px 0 0; padding:7px 18px; border-radius:12px; background:rgba(0,0,0,.18); font-size:15px;}
+  .nyx-gift b{color:var(--gold2); font-size:20px;}
+
+  /* ========== 2. 三羊開泰 ========== */
+  .nyx-sy2{width:420px; margin:0 auto;}
+  .nyx-three{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin:30px 0 0;}
+  .nyx-g{position:relative; display:flex; flex-direction:column; align-items:center; background:var(--cream); border-radius:24px; padding:0 20px 22px; text-align:center; border:2px solid var(--gold); box-shadow:0 10px 24px rgba(140,90,20,.18);}
+  .nyx-g .pic{position:relative; align-self:stretch; height:220px; margin:0 -20px; border-radius:22px 22px 0 0; overflow:hidden; background:radial-gradient(circle at 50% 60%,#FFF3C9 0,#F6D57A 45%,#E2AE3C 100%);}
+  .nyx-g .pic:before{content:""; position:absolute; left:50%; top:58%; width:420px; height:420px; margin:-210px 0 0 -210px; background:repeating-conic-gradient(rgba(255,255,255,.35) 0 7deg, transparent 7deg 20deg); animation:nyx-spin 40s linear infinite;}
+  .nyx-g .pic img{position:relative; width:150px; margin:24px auto 0; filter:drop-shadow(0 12px 14px rgba(80,20,0,.4)); animation:nyx-float 3.4s ease-in-out infinite;}
+  .nyx-g:nth-child(2) .pic img{animation-delay:-1.1s;} .nyx-g:nth-child(3) .pic img{animation-delay:-2.2s;}
+  .nyx-g .no{position:absolute; left:50%; top:206px; transform:translateX(-50%); padding:5px 18px; border-radius:999px; background:var(--red); color:var(--gold2); font-size:14px; font-weight:900; letter-spacing:3px; white-space:nowrap; z-index:1;}
+  .nyx-g h3{margin:28px 0 0; font-size:23px; font-weight:900; letter-spacing:3px; color:var(--red);}
+  .nyx-g p{margin:8px 0 18px; font-size:15px; line-height:1.8; text-wrap:balance;}   /* 三張卡的按鈕對齊在底部同一高度 */
+  .nyx-g .nyx-btn{margin-top:auto;}
+  .nyx-g p b{color:var(--red);}
+  .nyx-gnote{margin:24px 0 0; text-align:center; font-size:15px;}
+  .nyx-gnote b{color:var(--red); font-size:18px; letter-spacing:2px;}
+  .nyx-gnote small{display:block; margin:4px 0 0; font-size:12px; color:#8B7355;}
+  @keyframes nyx-spin{to{transform:rotate(360deg);}}
+  @keyframes nyx-float{0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);}}
+
+  /* 按鈕 */
+  .nyx-btn{display:inline-block; margin:14px 0 0; padding:11px 30px; border-radius:999px; background:var(--red); color:#fff!important; font-size:16px; font-weight:700; letter-spacing:2px; box-shadow:0 4px 0 var(--red2); transition:transform .15s;}
+  .nyx-btn:hover{transform:translateY(-2px);}
+  .nyx-btn.gd{background:linear-gradient(180deg,#F8DA7E,#E2AE3C); color:var(--red2)!important; box-shadow:0 4px 0 #A9761F;}
+  .nyx-btn.big{padding:15px 46px; font-size:18px; letter-spacing:3px;}
+
+  /* ========== 3. 泥研新年村地圖 ========== */
+  .nyx-map{position:relative; max-width:1080px; margin:36px auto 0; aspect-ratio:16/9.6; border-radius:28px; overflow:hidden;
+    background:radial-gradient(ellipse at 50% 55%,#FFF0C8 0%,#FBDFA0 55%,#F2C873 100%);
+    border:4px solid var(--gold); box-shadow:0 0 0 7px var(--red2), 0 0 0 10px rgba(233,185,73,.6), 0 18px 40px rgba(0,0,0,.3);}
+  .nyx-map:before{content:""; position:absolute; inset:0; background:url(https://niyan-game.pages.dev/assets/newyear/cloud-line.svg) 0 0/220px 220px; opacity:.35; pointer-events:none;}
+  .nyx-map .rd{position:absolute; inset:0; width:100%; height:100%;}
+  .nyx-map .rd.m{display:none;}
+  .nyx-map .str{position:absolute; left:-2%; right:-2%; top:-34px; height:70px; border-bottom:3px solid #B8221E; border-radius:0 0 50% 50%; pointer-events:none;}
+  .nyx-map .lt{position:absolute; top:8px; width:38px; transform-origin:50% 0; animation:nyx-swing 3s ease-in-out infinite;}
+  .nyx-map .lt:nth-of-type(2n){animation-delay:-1.4s; width:30px;}
+  /* 地圖上的地點：用中心底部對齊座標 */
+  .nyx-spot{position:absolute; display:flex; flex-direction:column; align-items:center; transform:translate(-50%,-100%); text-decoration:none!important; z-index:3; transition:transform .2s;}
+  .nyx-spot:hover{transform:translate(-50%,-100%) scale(1.05);}
+  .nyx-spot>img,.nyx-spot>svg{width:100%; display:block; filter:drop-shadow(0 6px 6px rgba(140,70,10,.25));}
+  .nyx-spot .lb{margin-top:-4px; padding:6px 16px 7px; border-radius:999px; background:var(--red); border:2px solid var(--gold); color:var(--gold2); font-size:17px; font-weight:900; letter-spacing:2px; line-height:1.25; text-align:center; white-space:nowrap; box-shadow:0 4px 0 var(--red2);}
+  .nyx-spot .lb small{display:block; font-size:12px; font-weight:400; letter-spacing:1px; color:#FFE6C8;}
+  .nyx-spot.hot .lb:after{content:"點我玩"; position:absolute; right:-14px; top:-16px; padding:3px 8px; border-radius:999px; background:#fff; color:var(--red); font-size:12px; letter-spacing:1px; box-shadow:0 2px 6px rgba(0,0,0,.2); animation:nyx-pop 1.4s ease-in-out infinite;}
+  .nyx-spot .lb{position:relative;}
+  .sp-temple{left:23%; top:62%; width:30%;}
+  .sp-pen{left:77%; top:62%; width:30%;}
+  .sp-gold{left:50%; top:40%; width:14%;}
+  .sp-shop{left:27%; top:95%; width:17%;}
+  .sp-box{left:73%; top:95%; width:12%;}
+  .sp-bag{left:88%; top:95%; width:10%;}
+  .sp-gold .pd{position:relative; width:100%;}
+  .sp-gold .pd:before{content:""; position:absolute; left:50%; top:46%; width:230%; aspect-ratio:1; margin:-115% 0 0 -115%; border-radius:50%;
+    background:repeating-conic-gradient(rgba(255,255,255,.75) 0 7deg,transparent 7deg 22deg); -webkit-mask:radial-gradient(circle,#000 18%,transparent 66%); mask:radial-gradient(circle,#000 18%,transparent 66%); animation:nyx-spin 18s linear infinite; z-index:-1;}
+  .sp-gold .pd img{width:100%; display:block; animation:nyx-fl 3s ease-in-out infinite;}
+  .sp-gold .lb{background:linear-gradient(180deg,#F8DA7E,#E2AE3C); color:var(--red2); box-shadow:0 4px 0 #A9761F;}
+  .sp-gold .lb small{color:var(--red);}
+  /* 走來走去的羊貓、招財貓 */
+  .nyx-walk{position:absolute; z-index:2; transform:translate(-50%,-100%); pointer-events:none;}
+  .nyx-walk img{width:100%; display:block; animation:nyx-bob .5s ease-in-out infinite alternate;}
+  .nyx-walk.go{animation:nyx-go 14s linear infinite;}
+  .nyx-walk.go img{animation:nyx-bob .45s ease-in-out infinite alternate, nyx-turn 14s steps(1) infinite;}
+  .wk1{left:36%; top:80%; width:6.5%;} .wk2{left:56%; top:76%; width:5.6%; --d:150%; animation-delay:-5s!important;} .wk2 img{animation-delay:0s,-5s!important;}
+  .wk3{left:47%; top:66%; width:5.2%; animation-delay:-9s!important;} .wk3 img{animation-delay:0s,-9s!important;}
+  .lk{position:absolute; z-index:2; transform:translate(-50%,-100%); pointer-events:none;}
+  .lk img{position:relative; width:100%; display:block; transform-origin:50% 100%; animation:nyx-wave 1.6s ease-in-out infinite alternate; filter:drop-shadow(0 2px 3px rgba(140,70,10,.3));}
+  .lk:after{content:""; position:absolute; left:-12%; right:-12%; bottom:-10%; height:22%; border-radius:45%; background:#C6261F; border:2px solid #E9B949; z-index:-1;}
+  .lk1{left:6.5%; top:72%; width:7%;} .lk2{left:40%; top:96%; width:6.4%;} .lk3{left:95%; top:68%; width:6%;} .lk4{left:60%; top:44%; width:5.4%;} .lk2 img{animation-delay:-.8s;} .lk4 img{animation-delay:-.4s;}
+  /* 四周招財貓：官網招財貓配色 白／粉／綠／黑（圖形寫在頁面裡，不用另外上傳圖） */
+  .lk svg{position:relative; width:100%; height:auto; display:block; transform-origin:50% 100%; animation:nyx-wave 1.6s ease-in-out infinite alternate; filter:drop-shadow(0 2px 3px rgba(140,70,10,.3)); --e:#C8706A;}
+  .lk2 svg{animation-delay:-.8s;} .lk4 svg{animation-delay:-.4s;}
+  .yb{position:absolute; z-index:1; transform:translate(-50%,-100%); pointer-events:none;}
+  .yb1{left:9%; top:96%; width:6%;} .yb2{left:58%; top:97%; width:5.5%;} .yb3{left:36%; top:44%; width:4.5%;}
+  @keyframes nyx-go{0%{transform:translate(-50%,-100%);} 50%{transform:translate(calc(-50% + var(--d,260%)),-100%);} 100%{transform:translate(-50%,-100%);}}
+  @keyframes nyx-turn{0%{transform:scaleX(-1);} 50%{transform:scaleX(1);}}
+  @keyframes nyx-bob{from{translate:0 0;} to{translate:0 -6%;}}
+  @keyframes nyx-wave{from{transform:rotate(-4deg);} to{transform:rotate(4deg);}}
+  @keyframes nyx-pop{0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);}}
+  @keyframes nyx-fl{0%,100%{transform:translateY(0);} 50%{transform:translateY(-5%);}}
+  /* 地圖下面：兩個遊戲怎麼玩 */
+  .nyx-two{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin:34px auto 0; max-width:1080px;}
+  .nyx-card{position:relative; background:var(--cream); color:var(--ink); border-radius:20px; padding:20px 22px 22px; text-align:left; border:3px solid var(--gold);}
+  .nyx-card .hd{display:flex; align-items:center; gap:12px;}
+  .nyx-card .hd img{width:74px; flex:none;}
+  .nyx-card h3{margin:0; font-size:22px; font-weight:900; letter-spacing:3px; color:var(--red);}
+  .nyx-card .sub{margin:2px 0 0; font-size:14px; color:#8B603A;}
+  .nyx-steps{margin:12px 0 0; padding:0; list-style:none; font-size:15px; line-height:1.75;}
+  .nyx-steps li{position:relative; margin:0 0 6px; padding:0 0 0 34px;}
+  .nyx-steps li i{position:absolute; left:0; top:1px; width:24px; height:24px; border-radius:50%; background:var(--red); color:#fff; font-style:normal; font-weight:700; font-size:13px; line-height:24px; text-align:center;}
+  .nyx-steps b{color:var(--red);}
+  .nyx-pts{display:flex; gap:8px; margin:10px 0 0;}
+  .nyx-pts span{flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 4px; border-radius:12px; background:#FBE7B7; font-size:13px;}
+  .nyx .nyx-pts img{width:34px;}
+  .nyx-pts b{color:var(--red); font-size:15px;}
+  .nyx-card .nyx-btn{margin-top:14px;}
+  /* 喵神籤卡：下單送明信片小卡（圖放大，字小一點） */
+  .nyx-pc{display:flex; align-items:center; gap:12px; margin:14px 0 0; padding:12px 14px; border-radius:16px; background:linear-gradient(180deg,#FFF3D2,#FBE1A2); border:2px dashed var(--red);}
+  .nyx-pc .pics{position:relative; flex:none; width:250px; height:150px;}
+  .nyx .nyx-pc .pics img{position:absolute; border-radius:8px; box-shadow:0 6px 12px rgba(120,60,10,.3);}
+  .nyx .nyx-pc .f{left:0; top:24px; width:118px; transform:rotate(-6deg); z-index:1; border:3px solid #fff;}
+  .nyx .nyx-pc .s{right:0; top:0; width:168px;}
+  .nyx-pc .tx{flex:1; font-size:13px; line-height:1.5;}
+  .nyx-pc .tg{display:inline-block; margin:0 0 4px; padding:2px 9px; border-radius:999px; background:var(--red); color:#fff; font-size:11px; font-weight:700; letter-spacing:2px;}
+  .nyx-pc .tx b{display:block; color:var(--red); font-size:14px; letter-spacing:1px;}
+  .nyx-pc .tx small{display:block; margin:4px 0 0; font-size:11px; color:#8B603A;}
+  /* 數羊卡：獎品金羊貓（去背圖＋金色光） */
+  .nyx-prize .pics{display:flex; align-items:center; justify-content:center; border-radius:12px; background:radial-gradient(circle at 50% 55%,#FFF6D6 0,#F6D57A 45%,rgba(246,213,122,0) 72%);}
+  .nyx .nyx-prize .pics img.g{position:static; width:auto; height:140px; border-radius:0; box-shadow:none; filter:drop-shadow(0 8px 10px rgba(120,60,10,.35)); animation:nyx-float 3.2s ease-in-out infinite;}
+  @media (max-width:820px){ .nyx .nyx-prize .pics img.g{height:160px;} .nyx-pc{flex-direction:column; text-align:center;} .nyx-pc .pics{width:100%; max-width:290px; height:170px;} .nyx .nyx-pc .f{width:135px;} .nyx .nyx-pc .s{width:190px;} .nyx-pc .tx b br{display:none;} }
+
+  /* 喵神籤＋下單送明信片：一整條金色色塊（滿版） */
+  /* 色塊跟整頁一樣紅／米黃交錯：喵神籤＝米黃、數羊＝紅 */
+  .nyx-post{display:flex; align-items:center; gap:48px; color:var(--ink);}
+  .nyx-post .pics{position:relative; flex:0 0 48%; aspect-ratio:16/10;}
+  .nyx .nyx-post .pics img{position:absolute; border-radius:12px; box-shadow:0 12px 24px rgba(120,60,10,.35);}
+  .nyx .nyx-post .f{left:0; top:14%; width:46%; transform:rotate(-6deg); z-index:1; border:5px solid #fff;}
+  .nyx .nyx-post .s{right:0; top:0; width:68%;}
+  .nyx-post .tx{flex:1;}
+  .nyx-post .tg{display:inline-block; padding:5px 16px; border-radius:999px; background:var(--red); color:#fff; font-size:14px; font-weight:700; letter-spacing:2px;}
+  .nyx-post h3{margin:12px 0 0; font-size:32px; font-weight:900; letter-spacing:3px; line-height:1.35; color:var(--red);}
+  .nyx-post .fit{display:inline-block; margin:12px 0 0; padding:6px 16px; border-radius:10px; background:#fff; color:var(--red2); font-size:17px; font-weight:900; letter-spacing:2px; border:2px dashed var(--red);}
+  .nyx-post .nyx-steps{margin-top:14px;}
+  .nyx-post small{display:block; margin:4px 0 0; font-size:13px; color:#8B4A1E;}
+  .nyx-post .nyx-btn{margin-top:22px;}
+  /* 數羊：一整條草地綠色色塊，左右跟喵神籤那條相反 */
+  .nyx-sheepsec h3{color:var(--gold2); text-shadow:0 3px 0 var(--red2);} .nyx-sheepsec .nyx-steps{color:#FFE9D6;} .nyx-sheepsec .nyx-steps b{color:var(--gold2);} .nyx-sheepsec .nyx-steps li i{background:var(--gold); color:var(--red2);}
+  .nyx-post.rev{flex-direction:row-reverse;}
+  .nyx-post .pics.prize{display:flex; flex-direction:column; align-items:center; justify-content:center; aspect-ratio:auto; padding:10px 0;}
+  .nyx-post .pics.prize:before{content:""; position:absolute; left:50%; top:45%; width:380px; height:380px; margin:-190px 0 0 -190px; border-radius:50%; background:radial-gradient(circle,rgba(255,246,214,.95) 0,rgba(246,213,122,.6) 40%,rgba(246,213,122,0) 70%);}
+  .nyx .nyx-post .pics.prize img.g{position:relative; width:300px; border-radius:0; box-shadow:none; filter:drop-shadow(0 16px 18px rgba(60,50,0,.4)); animation:nyx-float 3.2s ease-in-out infinite;}
+  .nyx-post .pics.prize .cap{position:relative; margin:10px 0 0; padding:7px 20px; border-radius:12px; background:linear-gradient(180deg,#F8DA7E,#E2AE3C); color:var(--red2); font-size:17px; font-weight:900; letter-spacing:3px; box-shadow:0 4px 0 #A9761F;}
+  .nyx-sheepsec .tg{background:var(--gold); color:var(--red2);} .nyx-sheepsec .nyx-btn.big{background:linear-gradient(180deg,#F8DA7E,#E2AE3C); color:var(--red2)!important; box-shadow:0 4px 0 #A9761F;}
+  .nyx-sheepsec .nyx-pts span{background:var(--cream);}
+  .nyx-sheepsec .nyx-pts{max-width:460px;}
+  @media (max-width:820px){ .nyx-post.rev{flex-direction:column;} .nyx .nyx-post .pics.prize img.g{width:200px;} .nyx-post .pics.prize:before{width:280px; height:280px; margin:-140px 0 0 -140px;} .nyx-sheepsec .nyx-pts{margin-left:auto; margin-right:auto;} }
+  /* 福袋色塊：福袋＋金羊貓並排 */
+  .nyx-post .pics.bag{display:flex; align-items:flex-end; justify-content:center; gap:4%; aspect-ratio:auto; padding:10px 0;}
+  .nyx-post .pics.bag:before{content:""; position:absolute; left:50%; top:50%; width:420px; height:420px; margin:-210px 0 0 -210px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.9) 0,rgba(255,240,190,.6) 40%,rgba(255,240,190,0) 70%);}
+  .nyx .nyx-post .pics.bag img{position:relative; border-radius:0; box-shadow:none; filter:drop-shadow(0 14px 16px rgba(120,60,10,.35));}
+  .nyx .nyx-post .pics.bag img.b{width:42%; transform:rotate(-5deg);}
+  .nyx .nyx-post .pics.bag img.g{width:40%; animation:nyx-float 3.2s ease-in-out infinite;}
+  /* 羊年胖胖貓改紅底：字改淺色、按鈕改金色 */
+  .nyx-boxsec .nyx-pd h3{color:var(--gold2); text-shadow:0 3px 0 var(--red2);} .nyx-boxsec .nyx-pd .k{color:#FFD9C4;} .nyx-boxsec .nyx-pd p{color:#FFE9D6;} .nyx-boxsec .nyx-spec div,.nyx-boxsec .nyx-pd .hint{color:var(--ink);}
+  .nyx-boxsec .nyx-btn.big{background:linear-gradient(180deg,#F8DA7E,#E2AE3C); color:var(--red2)!important; box-shadow:0 4px 0 #A9761F;}
+  /* 活動辦法改米黃底：字改深色 */
+  .nyx-rulesec .nyx-rule{background:rgba(255,255,255,.6); color:var(--ink); border:2px solid var(--gold);} .nyx-rulesec .nyx-rule h3{color:var(--red);} .nyx-rulesec .nyx-rule b{color:var(--red);}
+  .nyx-rulesec .nyx-end{color:var(--red);} .nyx-rulesec .nyx-end small{color:#8B603A;}
+  #nyx-temple{padding-top:10px;}
+  /* 去求籤按鈕右上角貼一張神社貼紙（白邊＋微斜） */
+  .nyx-btn.stk{position:relative; padding-right:64px;}
+  .nyx .nyx-btn.stk .stk-i{position:absolute; right:-50px; top:-2px; width:70px; height:auto; transform-origin:50% 90%; animation:nyx-stk 3.2s ease-in-out infinite; filter:url(#nyx-outline) drop-shadow(0 8px 10px rgba(80,20,0,.3)); pointer-events:none;}
+  @keyframes nyx-stk{0%,100%{transform:rotate(8deg);} 50%{transform:rotate(16deg);}}
+  .nyx-two.one{grid-template-columns:1fr; max-width:640px;}
+  @media (max-width:820px){ .nyx-post{flex-direction:column; gap:20px;} .nyx-post .pics{flex:none; width:100%; aspect-ratio:16/8.4;} .nyx-post .tx{text-align:center;} .nyx-post h3{font-size:24px;} .nyx-post .fit{font-size:15px;} .nyx-post .nyx-steps{text-align:left;} .nyx-post .nyx-btn.big{display:block;} .nyx .nyx-btn.stk .stk-i{right:14px; top:-22px; width:60px;} }
+
+  /* ========== 4. 羊年胖胖貓 ========== */
+  .nyx-pd{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; margin:36px 0 0;}
+  .nyx-pd .main{border-radius:24px; overflow:hidden; box-shadow:0 16px 34px rgba(140,90,20,.25); border:4px solid #fff;}
+  .nyx-pd h3{margin:0; font-size:28px; font-weight:900; letter-spacing:4px; color:var(--red);}
+  .nyx-pd .k{margin:4px 0 0; font-size:14px; letter-spacing:2px; color:#B48A5C;}
+  .nyx-pd p{margin:14px 0 0; font-size:16px; line-height:1.9;}
+  .nyx-spec{margin:16px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .nyx-spec div{padding:14px 16px; border-radius:16px; background:var(--cream); border:2px solid var(--gold); font-size:14px; line-height:1.7;}
+  .nyx-spec b{display:block; font-size:17px; color:var(--red); letter-spacing:2px;}
+  .nyx-pd .hint{margin:14px 0 0; padding:10px 14px; border-radius:12px; background:#fff; border:1.5px dashed #D8B46A; font-size:14px; line-height:1.7;}
+  .nyx-pd .hint b{color:var(--red);}
+  /* 羊貓三張圖：輪播（可滑、可點箭頭／圓點，自動播放） */
+  .nyx-gal{position:relative;}   /* 放在商品主圖框裡：禮盒照＋三張羊貓圖一起輪播 */
+  .nyx-gal .trk{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none;}
+  .nyx-gal .trk::-webkit-scrollbar{display:none;}
+  .nyx-gal img{flex:0 0 100%; width:100%; display:block; scroll-snap-align:center;}
+  .nyx-gal .ar{position:absolute; top:calc(50% - 14px); width:42px; height:42px; margin-top:-21px; border:0; border-radius:50%; background:rgba(255,255,255,.92); color:var(--red); font-size:22px; line-height:42px; cursor:pointer; box-shadow:0 4px 12px rgba(140,90,20,.25); padding:0;}
+  .nyx-gal .ar.l{left:10px;} .nyx-gal .ar.r{right:10px;}
+  .nyx-gal .dots{display:flex; justify-content:center; gap:8px; padding:10px 0 8px; background:#fff;}   /* 圓點放在圖下面，不蓋到圖上的字 */
+  .nyx-gal .dots button{width:10px; height:10px; padding:0; border:0; border-radius:99px; background:#E2C688; cursor:pointer; transition:width .25s, background .25s;}
+  .nyx-gal .dots button.on{width:26px; background:var(--red);}
+
+  /* ========== 5. 活動辦法 ========== */
+  .nyx-rule{max-width:860px; margin:0 auto; padding:24px 28px; border-radius:18px; background:rgba(0,0,0,.16); color:#FFE9D6; font-size:14px; line-height:1.9;}
+  .nyx-rule h3{margin:0 0 6px; font-size:18px; letter-spacing:3px; color:var(--gold2);}
+  .nyx-rule ul{margin:0; padding:0 0 0 1.2em;}
+  .nyx-rule b{color:#fff;}
+  .nyx-end{margin:30px 0 0; text-align:center; color:var(--gold2); font-size:20px; font-weight:700; letter-spacing:6px;}
+  .nyx-end small{display:block; margin:6px 0 0; font-size:13px; letter-spacing:3px; color:#FFD9C4; font-weight:400;}
+
+  /* ========== 浮動快速按鈕：捲到下面還是點得到 ========== */
+  .nyx-dock{position:fixed; z-index:90; right:16px; top:50%; transform:translate(140%,-50%); display:flex; flex-direction:column; gap:10px; transition:transform .35s;}
+  .nyx-dock.on{transform:translate(0,-50%);}
+  .nyx-dock a{display:flex; flex-direction:column; align-items:center; width:84px; padding:8px 4px 9px; border-radius:18px; background:var(--cream); border:2px solid var(--gold); box-shadow:0 6px 16px rgba(0,0,0,.25); color:var(--red)!important; font-size:13px; font-weight:900; letter-spacing:1px; transition:transform .15s;}
+  .nyx-dock a:hover{transform:scale(1.06);}
+  .nyx-dock a{height:96px; justify-content:center; box-sizing:border-box;}   /* 兩顆按鈕一樣大 */
+  .nyx-dock img{width:58px; height:52px; object-fit:contain; margin:0 0 4px;}   /* 圖示一樣大的框 */
+  .nyx-dock a.gd{background:linear-gradient(180deg,#FFF6DC,#F6D47A); color:var(--red)!important;}   /* 數羊按鈕改淺金底，在紅色區塊上也看得清楚 */
+
+  @media (prefers-reduced-motion:reduce){ .nyx-lt,.nyx-glow .ph,.nyx-glow .trio .sd,.nyx-glow:before,.nyx-glow:after,.nyx-glow .sp,.nyx-g .pic img,.nyx-g .pic:before,.nyx-map .lt,.sp-gold .pd:before,.sp-gold .pd img,.nyx-walk,.nyx-walk img,.lk svg,.nyx-spot.hot .lb:after,.nyx-btn.stk .stk-i{animation:none;} }
+
+  /* ========== 手機 ========== */
+  @media (max-width:820px){
+    .nyx-sec{padding:50px 14px;}
+    .nyx-hero{padding:72px 14px 50px;}
+    .nyx-lt{width:38px;} .nyx-lt.l2,.nyx-lt.l3{display:none;}
+    .nyx .nyx-sy{width:280px;}
+    .nyx-hero h1{font-size:22px; letter-spacing:3px;}
+    .nyx-hero .lead{font-size:15px; text-align:left;}
+    /* 手機：金羊在上，兩個按鈕在下面並排 */
+    .nyx-stage{grid-template-columns:1fr; grid-template-areas:"g"; gap:12px; margin-top:6px;}
+    .nyx-glow{grid-area:g; padding-top:40px;} .nyx-q.ql{grid-area:l;} .nyx-q.qr{grid-area:r;}
+    .nyx-glow:before{width:420px; height:420px; margin:-210px 0 0 -210px;} .nyx-glow:after{width:280px; height:280px; margin:-140px 0 0 -140px;}
+    .nyx-glow .ph{width:160px;} .nyx-glow{width:100%; max-width:340px; margin:0 auto;} .nyx .nyx-glow .trio .sd{width:34%; bottom:8%;} .nyx .nyx-glow .trio .sd.l{left:-4%;} .nyx .nyx-glow .trio .sd.r{right:-4%;}
+    .nyx-glow .badge{font-size:14px; padding:6px 14px;} .nyx-glow .nm{font-size:20px; padding:7px 16px;} .nyx-glow .nm span{font-size:14px;}
+    .nyx-q{width:auto; justify-self:stretch!important; padding:12px 8px 14px;} .nyx-q img{width:72px; height:58px;} .nyx-q b{font-size:18px; letter-spacing:1px;} .nyx-q em{padding:6px 16px; font-size:14px;}
+    .nyx-h h2{font-size:26px; letter-spacing:3px;} .nyx-h h2:before,.nyx-h h2:after{margin:0 8px;} .nyx-h p{font-size:15px;}
+    .nyx-sy2{width:300px;}
+    .nyx-three,.nyx-two{grid-template-columns:1fr; gap:34px;}
+    .nyx-g .pic{height:190px;} .nyx-g .pic img{width:130px;} .nyx-g .no{top:176px;}
+    .nyx-card{padding:18px 16px 20px;}
+    /* 手機地圖：直式 */
+    .nyx-map{aspect-ratio:3/4.7; border-radius:22px; margin-top:28px;}
+    .nyx-map .rd.d{display:none;} .nyx-map .rd.m{display:block;}
+    .nyx-map .lt{width:26px!important;} .nyx-map .lt:nth-of-type(3),.nyx-map .lt:nth-of-type(6){display:none;}
+    .nyx-spot .lb{font-size:14px; padding:5px 12px 6px;} .nyx-spot .lb small{font-size:11px;}
+    .nyx-spot.hot .lb:after{font-size:11px; right:-10px; top:-14px;}
+    .sp-gold{left:50%; top:28%; width:21%;}
+    .sp-temple{left:28%; top:55%; width:48%;}
+    .sp-pen{left:71%; top:78%; width:50%;}
+    .sp-shop{left:25%; top:95%; width:30%;}
+    .sp-box{left:78%; top:97.5%; width:19%;}
+    .sp-bag{left:20%; top:76%; width:16%;}
+    .wk1{left:16%; top:66%; width:12%;} .wk2{left:62%; top:47%; width:10%;} .wk3{left:40%; top:88%; width:10%;}
+    .lk1{left:12%; top:30%; width:13%;} .lk2{left:52%; top:99%; width:11%;} .lk3{left:88%; top:36%; width:12%;} .lk4{left:84%; top:52%; width:10%;}
+    .yb1{left:9%; top:60%; width:11%;} .yb2{left:90%; top:62%; width:10%;} .yb3{left:24%; top:22%; width:9%;}
+    .nyx-pd{grid-template-columns:1fr; gap:24px;}
+    .nyx-pd h3{font-size:24px;}
+    .nyx-gal .ar{width:34px; height:34px; line-height:34px; font-size:18px; margin-top:-17px;} .nyx-gal .ar.l{left:6px;} .nyx-gal .ar.r{right:6px;}
+    .nyx-pd .nyx-btn.big{display:block; text-align:center;}
+    .nyx-rule{padding:18px 18px;}
+    /* 手機：浮動按鈕改成底部一排 */
+    .nyx-dock{left:10px; right:10px; top:auto; bottom:calc(10px + env(safe-area-inset-bottom)); flex-direction:row; transform:translateY(160%);}
+    .nyx-dock.on{transform:none;}
+    .nyx-dock a{flex:1; width:auto; flex-direction:row; justify-content:center; gap:6px; padding:6px 8px; font-size:15px;}
+    .nyx-dock a{height:52px;}
+    .nyx-dock img{width:40px; height:34px; margin:0;}
+  }
+</style>
+
+<div class="nyx">
+  <!-- 貼紙白邊濾鏡（照聖誕樹貓、聖誕帽的做法：先擴邊再柔化） -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="nyx-outline" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/><feGaussianBlur in="d" stdDeviation="2.2" result="b"/><feComponentTransfer in="b" result="m"><feFuncA type="linear" slope="8" intercept="-2.5"/></feComponentTransfer><feFlood flood-color="#fff"/><feComposite in2="m" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
+
+  <!-- 1. 主視覺 -->
+  <div class="nyx-sec red nyx-hero">
+    <img class="nyx-lt l1" src="https://niyan-game.pages.dev/assets/newyear/lantern.svg" alt="">
+    <img class="nyx-lt l2" src="https://niyan-game.pages.dev/assets/newyear/lantern.svg" alt="">
+    <img class="nyx-lt l3" src="https://niyan-game.pages.dev/assets/newyear/lantern.svg" alt="">
+    <img class="nyx-lt l4" src="https://niyan-game.pages.dev/assets/newyear/lantern.svg" alt="">
+    <div class="nyx-w nyx-hc">
+      <div class="nyx-brand">NIYAN CEMENT 泥研製所</div>
+      <div class="nyx-year">2027 羊年行大運</div>
+      <img class="nyx-sy" src="https://niyan-game.pages.dev/assets/newyear/sanyang.svg" alt="三羊開泰">
+
+      <!-- 金羊貓置中＋光芒 -->
+      <div class="nyx-stage">
+        <div class="nyx-glow">
+          <span class="badge">三隻金羊貓等你帶回家</span>
+          <div class="trio"><img class="sd l" src="https://niyan-game.pages.dev/assets/newyear/gold-sheep.webp" alt=""><img class="sd r" src="https://niyan-game.pages.dev/assets/newyear/gold-sheep.webp" alt=""><img class="ph" src="https://niyan-game.pages.dev/assets/newyear/gold-sheep.webp" alt="三隻金羊貓公仔"></div>
+          <i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i><i class="sp s4"></i>
+          <div class="nm">金羊貓公仔<span>約 8 公分</span></div>
+          <small>此為擺飾公仔，非擴香石</small>
+        </div>
+      </div>
+      <h1>歡迎來到<b>泥研新年村</b></h1>
+      <p class="lead">求一支<b>新年籤</b>、數羊衝排行，把<b>金羊貓</b>帶回家！</p>
+      <div class="nyx-gift">玩遊戲就送官網 <b>95 折</b>優惠碼</div>
+    </div>
+  </div>
+
+  <!-- 2. 三羊開泰：三隻金羊貓 -->
+  <div class="nyx-sec sand" id="nyx-gold">
+    <div class="nyx-w">
+      <div class="nyx-h">
+        <div class="en">THREE GOLDEN GOATS</div>
+        <h2>三隻金羊貓</h2>
+        <p>三羊開泰，三種方法帶回家</p>
+      </div>
+      <div class="nyx-three">
+        <div class="nyx-g">
+          <div class="pic"><img src="https://niyan-game.pages.dev/assets/newyear/gold-sheep.webp" alt="金羊貓公仔"></div>
+          <span class="no">第一隻金羊</span>
+          <h3>數羊總冠軍</h3>
+          <p>到羊圈牧場數羊，活動結束時<br><b>總排行第 1 名</b>抱走金羊貓<br>第 2、3 名送灰羊貓、白羊貓公仔</p>
+          <a class="nyx-btn" href="https://niyan-game.pages.dev/newyear/sheep/?src=shopline" target="_blank" rel="noopener">去數羊</a>
+        </div>
+        <div class="nyx-g">
+          <div class="pic"><img src="https://niyan-game.pages.dev/assets/newyear/gold-sheep.webp" alt="金羊貓公仔"></div>
+          <span class="no">第二隻金羊</span>
+          <h3>分享貼文抽</h3>
+          <p>到泥研製所粉絲專頁的新年活動貼文<br><b>留言你抽到的好運籤＋分享貼文</b><br>就能抽金羊貓</p>
+          <!-- 先連到 FB 粉專；新年活動貼文發了可以改成貼文網址 -->
+          <a class="nyx-btn" href="https://www.facebook.com/p/%E6%B0%BA%E3%81%AE%E5%B0%BC-%E6%B3%A5%E7%A0%94%E8%A3%BD%E6%89%80-100063801403390/" target="_blank" rel="noopener">前往粉專</a>
+        </div>
+        <div class="nyx-g">
+          <div class="pic"><img src="https://niyan-game.pages.dev/assets/newyear/gold-sheep.webp" alt="金羊貓公仔"></div>
+          <span class="no">第三隻金羊</span>
+          <h3>買福袋抽</h3>
+          <p>活動期間在官網<b>購買新年福袋</b><br>每一袋都有一次<br>抽金羊貓的機會</p>
+          <a class="nyx-btn" href="https://www.niyan-cement.com/products?query=%E6%96%B0%E5%B9%B4%E7%A6%8F%E8%A2%8B" target="_top">看福袋</a>
+        </div>
+      </div>
+      <div class="nyx-gnote"><b>金羊貓公仔・約 8 公分</b><small>此為擺飾公仔，非擴香石</small></div>
+    </div>
+  </div>
+
+  <!-- 3b. 喵神籤求籤＋下單送明信片：一整條米黃色塊 -->
+  <div class="nyx-sec sand nyx-postsec" id="nyx-temple">
+    <div class="nyx-w nyx-post">
+      <div class="pics"><img class="f" src="https://niyan-game.pages.dev/assets/newyear/postcard-front.webp" alt="神社立體明信片"><img class="s" src="https://niyan-game.pages.dev/assets/newyear/postcard-stand.webp" alt="明信片立起來擺在公仔後面"></div>
+      <div class="tx">
+        <span class="tg">喵神籤求籤・下單就送</span>
+        <h3>印著你這支籤的<br>神社立體明信片</h3>
+        <div class="fit">適用 4.5 公分小貓</div>
+        <ol class="nyx-steps">
+          <li><i>1</i>到喵神籤<b>搖籤筒</b>，求一支新年籤（不滿意可重抽）</li>
+          <li><i>2</i>留下 Email，領 <b>95 折</b>碼</li>
+          <li><i>3</i>用碼下單，<b>明信片隨貨寄給你</b>，立在小貓後面就是一座小神社</li>
+        </ol>
+        <small>喵神籤留下的信箱需與訂單信箱相符</small>
+        <a class="nyx-btn big stk" href="https://niyan-game.pages.dev/newyear/temple/?src=shopline" target="_blank" rel="noopener">去求籤<img class="stk-i" src="https://niyan-game.pages.dev/assets/newyear/shrine-icon.webp" alt=""></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 泥研新年村地圖 -->
+  <div class="nyx-sec red" id="nyx-games">
+    <div class="nyx-w">
+      <div class="nyx-h">
+        <div class="en">NIYAN NEW YEAR VILLAGE</div>
+        <h2>泥研新年村</h2>
+        <p>點地圖上的地方進去玩，玩完留下 Email 就送官網 <b style="color:var(--gold2)">95 折</b>優惠碼</p>
+      </div>
+      <!-- 直接嵌入線上的新年村地圖：遊戲改版這裡自動跟著變 -->
+      <div class="nyx-live"><iframe src="https://niyan-game.pages.dev/newyear/?src=shopline" title="泥研新年村地圖" loading="lazy" allow="clipboard-write; web-share"></iframe></div>
+    </div>
+  </div>
+
+  <!-- 3c. 羊圈牧場數羊：一整條紅色色塊（字在左、獎品金羊在右） -->
+  <div class="nyx-sec red nyx-sheepsec" id="nyx-sheep">
+    <div class="nyx-w nyx-post rev">
+      <div class="pics prize"><img class="g" src="https://niyan-game.pages.dev/assets/newyear/gold-sheep.webp" alt="金羊貓公仔"><span class="cap">冠軍獎品・金羊貓公仔</span></div>
+      <div class="tx">
+        <span class="tg">羊圈牧場數羊・衝排行</span>
+        <h3>總排行第 1 名<br>抱走金羊貓公仔</h3>
+        <div class="fit">第 2、3 名送灰羊貓、白羊貓公仔</div>
+        <ol class="nyx-steps">
+          <li><i>1</i>羊貓從樹後冒出來就<b>點一下</b>，牠會跳進羊圈</li>
+          <li><i>2</i>躲在樹林裡的招財貓<b>不要點</b>，點到馬上結束</li>
+          <li><i>3</i>羊貓沒點到會跑掉，跑掉一隻就結束</li>
+        </ol>
+        <div class="nyx-pts">
+          <span><img src="https://niyan-game.pages.dev/assets/newyear/sheepcat-w.svg" alt="">白羊貓<b>+1</b></span>
+          <span><img src="https://niyan-game.pages.dev/assets/newyear/sheepcat-grey.svg" alt="">灰羊貓<b>+2</b></span>
+          <span><img src="https://niyan-game.pages.dev/assets/newyear/sheepcat-gold.svg" alt="">金羊貓<b>+5</b></span>
+        </div>
+        <a class="nyx-btn big" href="https://niyan-game.pages.dev/newyear/sheep/?src=shopline" target="_blank" rel="noopener">去數羊</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3d. 新年福袋抽金羊：一整條米黃色塊（圖在左） -->
+  <div class="nyx-sec sand nyx-bagsec" id="nyx-bag">
+    <div class="nyx-w nyx-post">
+      <div class="pics bag"><img class="b" src="https://niyan-game.pages.dev/assets/newyear/fubag.webp" alt="新年福袋"><img class="g" src="https://niyan-game.pages.dev/assets/newyear/gold-sheep.webp" alt="金羊貓公仔"></div>
+      <div class="tx">
+        <span class="tg">新年福袋・抽金羊</span>
+        <h3>買新年福袋<br>抽金羊貓公仔</h3>
+        <div class="fit">每一袋都有一次抽獎機會</div>
+        <ol class="nyx-steps">
+          <li><i>1</i>活動期間在官網<b>購買新年福袋</b></li>
+          <li><i>2</i>買幾袋就有幾次機會，<b>活動結束後抽出 1 位</b></li>
+          <li><i>3</i>得獎名單在官網及粉絲專頁公布，並以 Email 通知</li>
+        </ol>
+        <a class="nyx-btn big" href="https://www.niyan-cement.com/products?query=%E6%96%B0%E5%B9%B4%E7%A6%8F%E8%A2%8B" target="_top">看福袋</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 羊年胖胖貓 -->
+  <div class="nyx-sec red nyx-boxsec" id="nyx-box">
+    <div class="nyx-w">
+      <div class="nyx-h">
+        <div class="en">2027 YEAR OF THE GOAT</div>
+        <h2>羊年限定胖胖貓</h2>
+        <p>新春送禮、開工大吉、犒賞自己都剛好</p>
+      </div>
+      <div class="nyx-pd">
+        <div class="main">
+        <div class="nyx-gal" id="nyx-gal">
+          <div class="trk">
+            <img src="https://niyan-game.pages.dev/assets/newyear/y-box-pink.webp" alt="財福滿盈禮盒">
+            <img src="https://niyan-game.pages.dev/assets/newyear/y-meaning.webp" alt="三羊開泰 好運咩咩來" loading="lazy">
+            <img src="https://niyan-game.pages.dev/assets/newyear/y-detail.webp" alt="喜氣洋洋小細節" loading="lazy">
+            <img src="https://niyan-game.pages.dev/assets/newyear/y-gift.webp" alt="新春送禮推薦" loading="lazy">
+          </div>
+          <button type="button" class="ar l" aria-label="上一張">‹</button><button type="button" class="ar r" aria-label="下一張">›</button>
+          <div class="dots"></div>
+        </div>
+        </div>
+        <div>
+          <h3>三羊開泰 羊年喜氣洋洋胖胖貓</h3>
+          <div class="k">水泥手作擴香石・滴上精油，香氣滿屋</div>
+          <p>招財貓穿上綿羊小衣、戴上閃耀金角，招財手勢早已就位，胸前的「開泰」把滿滿財富抱進懷裡。</p>
+          <div class="nyx-spec">
+            <div><b>單入</b>羊年胖胖貓一隻<br>約 6×7×8 公分</div>
+            <div><b>財福滿盈禮盒</b>胖胖貓＋精油 10ml<br>檸檬／甜橙／茶樹 三選一</div>
+          </div>
+          <div class="hint">到新年村喵神籤求籤，就送 <b>95 折</b>碼。</div>
+          <a class="nyx-btn big" href="https://www.niyan-cement.com/products/%E3%80%90%E4%B8%89%E7%BE%8A%E9%96%8B%E6%B3%B0%E3%80%91%E7%BE%8A%E5%B9%B4%E5%96%9C%E6%B0%A3%E6%B4%8B%E6%B4%8B%E8%83%96%E8%83%96%E8%B2%93" target="_top">帶羊年胖胖貓回家</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 活動辦法 -->
+  <div class="nyx-sec sand nyx-rulesec">
+    <div class="nyx-w">
+      <div class="nyx-rule">
+        <h3>活動辦法</h3>
+        <ul>
+          <li>活動時間：<b>即日起 ～ 2027/2/20（六）23:59</b>（元宵節）</li>
+          <li>數羊：活動結束時，依個人最高分<b>總排行前 3 名</b>得獎（第 1 名金羊貓、第 2 名灰羊貓、第 3 名白羊貓公仔）；同分時先達到的排前面。留下 Email 才會列入排行</li>
+          <li>分享貼文抽、買福袋抽：活動結束後各抽出 1 位得金羊貓</li>
+          <li>得獎名單活動結束後在官網及粉絲專頁公布，並以 Email 通知</li>
+          <li>95 折優惠碼每位會員限用一次</li>
+          <li>用 95 折碼下單隨貨送喵神籤明信片：<b>喵神籤留下的信箱需與訂單信箱相符</b>，才印得到你抽到的籤</li>
+          <li>泥研製所保有活動修改及解釋之權利</li>
+        </ul>
+      </div>
+      <div class="nyx-end">三羊開泰・新年快樂<small>泥研製所 NIYAN CEMENT</small></div>
+    </div>
+  </div>
+
+  <!-- 浮動快速按鈕 -->
+  <div class="nyx-dock" id="nyx-dock">
+    <a href="https://niyan-game.pages.dev/newyear/temple/?src=shopline" target="_blank" rel="noopener"><img src="https://niyan-game.pages.dev/assets/newyear/shrine-icon.webp" alt="">求籤</a>
+    <a class="gd" href="https://niyan-game.pages.dev/newyear/sheep/?src=shopline" target="_blank" rel="noopener"><img src="https://niyan-game.pages.dev/assets/newyear/sheepcat-gold.svg" alt="">數羊</a>
+  </div>
+</div>
+
+</div>
+
+<script>
+(function(){
+  /* 換季：時間到就藏聖誕、顯示新年（沒跑 JS 時維持聖誕版） */
+  var AT=Date.parse('2027-01-01T00:00:00+08:00');
+  var q=(location.search.match(/[?&]nyw=(\w+)/)||[])[1];
+  var xm=document.querySelector('.nyw-xmas'), ny=document.querySelector('.nyw-ny');
+  function show(isNY){ if(xm) xm.style.display=isNY?'none':''; if(ny) ny.style.display=isNY?'block':'none'; }
+  var isNY = q ? q==='ny' : Date.now()>=AT;
+  show(isNY);
+  if(!q && !isNY && AT-Date.now()<864e5) setTimeout(function(){ show(true); window.dispatchEvent(new Event('resize')); }, AT-Date.now()+500);
+})();
+</script>
+
+<script>
+(function(){
+  /* 羊貓輪播：4.5 秒自動換、滑過去或點了就暫停一輪 */
+  var g=document.getElementById('nyx-gal'); if(!g) return;
+  var trk=g.querySelector('.trk'), imgs=trk.querySelectorAll('img'), dots=g.querySelector('.dots'), cur=0, timer;
+  for(var i=0;i<imgs.length;i++){ var d=document.createElement('button'); d.type='button'; d.setAttribute('aria-label','第 '+(i+1)+' 張'); (function(k){ d.onclick=function(){ go(k); }; })(i); dots.appendChild(d); }
+  function mark(){ for(var i=0;i<dots.children.length;i++) dots.children[i].classList.toggle('on', i===cur); }
+  function go(k, auto){ cur=(k+imgs.length)%imgs.length; trk.scrollTo({left:cur*trk.clientWidth}); mark(); if(!auto) restart(); }
+  function restart(){ clearInterval(timer); timer=setInterval(function(){ go(cur+1, true); }, 4500); }
+  g.querySelector('.ar.l').onclick=function(){ go(cur-1); }; g.querySelector('.ar.r').onclick=function(){ go(cur+1); };
+  trk.addEventListener('scroll', function(){ var k=Math.round(trk.scrollLeft/trk.clientWidth); if(k!==cur){ cur=k; mark(); } }, {passive:true});
+  trk.addEventListener('touchstart', restart, {passive:true});
+  mark(); restart();
+})();
+(function(){
+  /* 捲過主視覺才出現浮動按鈕；離開活動區就收起來 */
+  var dock=document.getElementById('nyx-dock'), box=document.querySelector('.nyx'), hero=box && box.querySelector('.nyx-hero');
+  if(!dock || !hero) return;
+  function upd(){
+    var h=hero.getBoundingClientRect(), b=box.getBoundingClientRect();
+    dock.classList.toggle('on', h.bottom < 80 && b.bottom > window.innerHeight * .6);
+  }
+  window.addEventListener('scroll', upd, {passive:true}); window.addEventListener('resize', upd); upd();
+})();
+</script>
