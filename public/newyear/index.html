@@ -354,13 +354,6 @@
 
   // 帶著來源參數進各遊戲（common.js 也會用 sessionStorage 記住）
   if (NY.src) ['#temple', '#sheep'].forEach(function(id){ var a = $(id); a.setAttribute('href', a.getAttribute('href') + '?src=' + encodeURIComponent(NY.src)); });
-  // 嵌在官網時，點遊戲（含公告欄的「去數羊」）開新視窗玩：框裡玩會延遲
-  if (window.parent !== window) document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href*="temple/"], a[href*="sheep/"]');
-    if (!a) return;
-    a.target = '_blank'; a.rel = 'noopener';
-    if (NY.src && a.search.indexOf('src=') < 0) a.search = '?src=' + encodeURIComponent(NY.src);
-  }, true);
 
   /* ---------- 招財貓：點了說吉祥話 ---------- */
   var LUCKY = ['恭喜發財！', '招財進寶～', '羊年行大運！', '金運滿滿！', '福氣到你家！', '財源滾滾來～', '新年快樂，萬事如意！'];

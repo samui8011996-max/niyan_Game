@@ -433,8 +433,8 @@
 
 <script src="../common.js"></script>
 <script>
-  // 從官網活動頁來的（?src=shopline）：返回連結改回官網活動頁；其他來源照舊回地圖
-  if (NY.src === 'shopline') document.querySelectorAll('a.home').forEach(function(el){
+  // 從官網活動頁來的（?src=shopline）：返回連結改回官網活動頁；嵌在框裡玩、其他來源照舊回地圖
+  if (NY.src === 'shopline' && window.parent === window) document.querySelectorAll('a.home').forEach(function(el){
     el.href = NY.SHOP + 'pages/game'; el.target = '_top'; el.textContent = '回活動頁';
   });
   document.querySelectorAll('.tlogo').forEach(function(im){ im.setAttribute('href', NY.assetURL('logo-mizunoni.svg')); });
