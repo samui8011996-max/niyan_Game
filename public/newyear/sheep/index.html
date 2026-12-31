@@ -273,9 +273,29 @@
   document.querySelectorAll('[data-sheep]').forEach(function(el){ el.src = NY.sheepURL(el.dataset.sheep); });
   document.querySelectorAll('[data-product]').forEach(function(el){ el.src = NY.productURL(el.dataset.product); });
   document.querySelectorAll('[data-asset]').forEach(function(el){ el.src = NY.assetURL(el.dataset.asset); });
-  // 先把圖載進快取
-  ['w','g','k'].forEach(function(k){ NY.urlImage(NY.sheepURL(k)); });
-  NY.PRODUCTS.forEach(function(p){ NY.urlImage(NY.productURL(p.id)); });
+  /* 圖先整張抓進記憶體，羊的圖沒好之前不能開始（網路慢時，羊會沒畫出來就被算跑掉） */
+  var MEM = {}, sheepReady = false, waiting = false, loading = false;
+  function grab(url, tries){
+    return fetch(url).then(function(r){ if (!r.ok) throw 0; return r.blob(); }).then(function(b){
+      var u = URL.createObjectURL(b), im = new Image();
+      return new Promise(function(ok, no){ im.onload = ok; im.onerror = no; im.src = u; }).then(function(){ MEM[url] = u; });
+    }).catch(function(){
+      if (tries <= 0) throw 0;
+      return new Promise(function(ok){ setTimeout(ok, 800); }).then(function(){ return grab(url, tries - 1); });
+    });
+  }
+  var pic = function(url){ return MEM[url] || url; };
+  function loadSheep(){
+    if (loading) return; loading = true;
+    Promise.all([NY.sheepURL('w'), NY.sheepURL('g'), NY.sheepURL('k'), NY.assetURL('yuanbao-gold.svg')].map(function(u){ return MEM[u] ? 0 : grab(u, 4); })).then(function(){
+      sheepReady = true;
+      document.querySelectorAll('.hole .yb').forEach(function(el){ el.src = pic(NY.assetURL('yuanbao-gold.svg')); });
+      NY.PRODUCTS.forEach(function(p){ grab(NY.productURL(p.id), 2).catch(function(){}); });   // 招財貓在背景慢慢載，載好的才會出場
+      if (waiting) { waiting = false; startLabel(); start(); }
+    }, function(){ loading = false; waiting = false; startLabel('網路不穩，點我再試一次'); });
+  }
+  function startLabel(t){ $('#startBtn').textContent = t || '開始數羊'; $('#startBtn').disabled = waiting; }
+  loadSheep();
 
   /* ---------- 音效 ---------- */
   var actx = null, muted = false;
@@ -406,9 +426,9 @@
 
   function pickType(s){
     if (Math.random() < pCat(s)) {
-      var pool = NY.PRODUCTS;                  // 胖胖招財貓（金運／招福）＋雙手貓，六色全上
+      var pool = NY.PRODUCTS.filter(function(p){ return MEM[NY.productURL(p.id)]; });   // 胖胖招財貓（金運／招福）＋雙手貓，六色；圖載好的才出場
       var p = pool[Math.floor(Math.random() * pool.length)];
-      return { type:'p', pid:p.id, name:p.name };
+      if (p) return { type:'p', pid:p.id, name:p.name };
     }
     var r = Math.random() * (RATE.w + RATE.g + RATE.k);
     var ty = r < RATE.w ? 'w' : r < RATE.w + RATE.g ? 'g' : 'k';
@@ -422,7 +442,7 @@
     var w = pickType(t); w.t0 = t; w.until = t + upT(t) * (w.type === 'k' ? 0.8 : 1);
     h.who = w;
     var img = h.el.querySelector('.who');
-    img.src = w.type === 'p' ? NY.productURL(w.pid) : NY.sheepURL(w.type);
+    img.src = pic(w.type === 'p' ? NY.productURL(w.pid) : NY.sheepURL(w.type));
     h.el.querySelector('.nm').textContent = w.type === 'p' ? w.name : '';
     h.el.classList.toggle('yb', !!w.yb);
     h.el.classList.remove('hit', 'bad'); h.el.classList.add('up');
@@ -454,6 +474,7 @@
   // 點擊判定：點在冒出來的羊／貓附近（含樹冠）就算，挑最近的那隻
   scene.addEventListener('pointerdown', function(e){
     if (st !== 'play') return;
+    if (bgm && bgm.paused) musicSync();   // 等圖載完才開始時，手機會擋自動播音樂，點羊時補播
     e.preventDefault();
     var best = null, bd = 1e9;
     holes.forEach(function(h){
@@ -473,7 +494,7 @@
     var tx = inBox.left + inBox.width * (0.08 + Math.random() * 0.84), ty = inBox.top + inBox.height * (0.64 + Math.random() * 0.24);
     var sw = $('#pen').getBoundingClientRect().width * 0.16;
     var f = document.createElement('div'); f.className = 'fly';
-    f.innerHTML = '<img alt="" src="' + NY.sheepURL(type) + '">' + (yb ? '<img class="yb" alt="" src="' + NY.assetURL('yuanbao-gold.svg') + '">' : '');
+    f.innerHTML = '<img alt="" src="' + pic(NY.sheepURL(type)) + '">' + (yb ? '<img class="yb" alt="" src="' + pic(NY.assetURL('yuanbao-gold.svg')) + '">' : '');
     f.style.left = r.left + 'px'; f.style.top = r.top + 'px'; f.style.width = r.width + 'px';
     document.body.appendChild(f);
     var dx = tx - sw / 2 - r.left, dy = ty - sw * 1.13 - r.top, s = sw / r.width;
@@ -534,6 +555,7 @@
   }
 
   function start(){
+    if (!sheepReady) { if (!waiting) { waiting = true; startLabel('羊貓準備中…'); loadSheep(); } return; }
     fitView(); music(true);
     lives = LIVES; cnt = { w:0, g:0, k:0, y:0 }; wrong = 0; oops = []; escaped = 0; penN = 0; t = 0; nextAt = 0.8;
     holes.forEach(function(h){ h.who = null; h.cool = 0; h.el.classList.remove('up', 'hit', 'bad'); });
@@ -561,7 +583,10 @@
       t += dt;
       if (t >= nextAt) { for (var b = burst(t); b > 0; b--) spawn(); nextAt = t + gapT(t); }
       holes.forEach(function(h){
-        if (!h.who || t < h.who.until) return;
+        if (!h.who) return;
+        var im = h.el.querySelector('.who');
+        if (!(im.complete && im.naturalWidth) && (h.who.wait = (h.who.wait || 0) + dt) < 5) { h.who.until += dt; return; }   // 圖還沒畫出來就不算時間
+        if (t < h.who.until) return;
         if (h.who.type !== 'p') {
           // 羊貓沒點到：跑掉了
           lives--; escaped++;
