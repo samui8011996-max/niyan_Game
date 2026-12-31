@@ -78,6 +78,12 @@
   .sp{flex:1;}
   .mute{pointer-events:auto; cursor:pointer; width:32px; height:32px; padding:0!important; justify-content:center; color:var(--brown);}
   .mute.off{color:#B5ADA2; text-decoration:line-through;}
+  /* 彈出新視窗玩（只有圖示）：嵌在官網框裡才顯示；開始／結束卡片右上角、遊戲中在音效鈕下面 */
+  .popout{display:none; align-items:center; justify-content:center; width:34px; height:34px; padding:0; border-radius:50%; background:rgba(255,253,248,.94); border:1.5px solid var(--tea); color:var(--brown); cursor:pointer;}
+  .popout svg{width:16px; height:16px; display:block;}
+  .framed .popout{display:flex;}
+  .card .popout{position:absolute; top:10px; right:10px;}
+  .popout.inplay{position:fixed; z-index:10; top:94px; right:9px;}
   .tip{position:fixed; z-index:10; left:0; right:0; top:96px; text-align:center; font-size:14px; font-weight:700; color:var(--brown); pointer-events:none; transition:opacity .4s; -webkit-text-stroke:3px rgba(255,253,248,.85); paint-order:stroke fill;}
   .tip.hide{opacity:0;}
   .preview{top:auto; bottom:calc(14px + env(safe-area-inset-bottom)); left:auto; right:10px; transform:none;}
@@ -186,12 +192,14 @@
   <button type="button" class="pill mute" id="music" aria-label="音樂" title="音樂">♫</button>
   <button type="button" class="pill mute" id="mute" aria-label="音效">♪</button>
 </div>
+<a class="popout inplay" href="./" target="_blank" rel="noopener" aria-label="開新視窗玩" title="開新視窗玩"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M11 4H4V20H20V13M14.5 4H20V9.5M20 4L11 13"/></svg></a>
 <div class="tip hide" id="tip">羊貓冒出來就點牠！招財貓不能點</div>
 <a class="home" href="../">回新年村地圖</a>
 
 <!-- 開始 -->
 <div class="ov on" id="ovStart">
   <div class="card">
+    <a class="popout" href="./" target="_blank" rel="noopener" aria-label="開新視窗玩" title="開新視窗玩"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M11 4H4V20H20V13M14.5 4H20V9.5M20 4L11 13"/></svg></a>
     <h1>羊圈牧場數羊</h1>
     <p class="sub">羊貓從樹林冒出來就<b>點牠</b>，牠會跳進羊圈。<br><b>點到招財貓</b>或<b>漏掉羊貓</b>就結束。</p>
     <div class="rules">
@@ -211,6 +219,7 @@
 <!-- 結束 -->
 <div class="ov" id="ovEnd">
   <div class="card">
+    <a class="popout" href="./" target="_blank" rel="noopener" aria-label="開新視窗玩" title="開新視窗玩"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M11 4H4V20H20V13M14.5 4H20V9.5M20 4L11 13"/></svg></a>
     <h2 id="endTitle">數到睡著了</h2>
     <div class="big"><span id="eScore">0</span><small>分</small></div>
     <div class="tally"><span><img data-sheep="w" alt="">×<i id="eW">0</i></span><span><img data-sheep="g" alt="">×<i id="eG">0</i></span><span><img data-sheep="k" alt="">×<i id="eK">0</i></span><span><img data-asset="yuanbao-gold.svg" alt="元寶">×<i id="eY">0</i></span></div>
@@ -606,6 +615,18 @@
     if (e.target.tagName === 'INPUT') return;
     if ((e.code === 'Space' || e.code === 'Enter') && st === 'idle' && $('#ovStart').classList.contains('on')) { e.preventDefault(); start(); }
   });
+  if (window.parent !== window) {
+    document.documentElement.classList.add('framed');
+    document.querySelectorAll('.popout').forEach(function(a){
+      a.href = location.pathname + (NY.src ? '?src=' + encodeURIComponent(NY.src) : '');
+      a.addEventListener('click', function(){   // 玩到一半彈出：框裡這局收掉，回開始畫面
+        if (st !== 'play') return;
+        st = 'idle'; music(false);
+        holes.forEach(function(h){ h.who = null; h.el.classList.remove('up', 'hit', 'bad'); });
+        $('#ovStart').classList.add('on');
+      });
+    });
+  }
   $('#startBtn').addEventListener('click', start);
   $('#againBtn').addEventListener('click', start);
 
