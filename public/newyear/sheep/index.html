@@ -663,7 +663,7 @@
     $('#endTitle').textContent = wrong ? '點到招財貓了！' : sc >= 100 ? '數羊大師！' : sc >= TICKET ? '數得好！' : '羊都跑掉了';
     var box = $('#oops');
     if (oops.length) {
-      box.innerHTML = '<div class="t">害你結束的招財貓（點了看看）</div>' + oops.map(function(id){
+      box.innerHTML = '<div class="t">遇見招財貓，好運跟著來！</div>' + oops.map(function(id){
         var p = NY.PRODUCTS.filter(function(x){ return x.id === id; })[0];
         return '<a href="' + esc(p.url) + '" target="_blank" rel="noopener"><img src="' + NY.productURL(id) + '" alt=""><span>' + esc(p.name) + '</span><em>去官網看 ›</em></a>';
       }).join('');

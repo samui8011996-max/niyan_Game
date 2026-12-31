@@ -105,13 +105,14 @@
   /* ===== 混進羊群的泥研製所商品（不能跳）。名單待會議確認，改這裡就好
      look: true = 外型像羊貓，後期才出現，增加難度；url 換成商品頁網址 ===== */
   /* 混進羊群的商品：六色招財貓（金運／招福）＋六色圓滾滾雙手貓。圖在 assets/newyear/luckycat-款式-顏色.svg
-     url 先放官網首頁，之後可換成各商品頁 */
+     url 是官網各顏色的商品頁 */
   var COLORS = [['pink', '戀愛粉'], ['yellow', '招財黃'], ['black', '炭錢黑'], ['white', '純淨白'], ['grey', '清水灰'], ['green', '健康綠']];
   var STYLES = [['jin', '胖胖招財貓・金運'], ['fu', '胖胖招財貓・招福'], ['round', '圓滾滾幸運貓']];
   NY.PRODUCTS = [];
   STYLES.forEach(function (st) {
     COLORS.forEach(function (c) {
-      NY.PRODUCTS.push({ id: st[0] + '-' + c[0], color: c[0], name: st[1] + '｜' + c[1], url: NY.SHOP });
+      NY.PRODUCTS.push({ id: st[0] + '-' + c[0], color: c[0], name: st[1] + '｜' + c[1],
+        url: NY.SHOP + 'products/' + encodeURIComponent('【開運送禮】' + (st[0] === 'round' ? '圓滾滾幸運貓' : '胖胖招財招福貓') + '－' + c[1]) });   // 官網各顏色商品頁（金運、招福同一頁選款式）
     });
   });
   var cat = function (body, line, extra) {   // 胖胖貓系列共用的貓身體（沒有羊毛、沒有角）
