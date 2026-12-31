@@ -178,6 +178,7 @@
   <span class="pill"><img data-sheep="w" alt=""><span id="hW">0</span><img data-sheep="g" alt=""><span id="hG">0</span><img data-sheep="k" alt=""><span id="hK">0</span><img data-asset="yuanbao-gold.svg" alt="元寶"><span id="hY">0</span></span>
   <span class="sp"></span>
   <span class="pill lives" id="hLives" hidden></span>
+  <button type="button" class="pill mute" id="music" aria-label="音樂" title="音樂">♫</button>
   <button type="button" class="pill mute" id="mute" aria-label="音效">♪</button>
 </div>
 <div class="tip hide" id="tip">羊貓冒出來就點牠！招財貓不能點</div>
@@ -272,6 +273,24 @@
     e.stopPropagation(); muted = !muted; this.classList.toggle('off', muted);
     try { localStorage.setItem('ny-mute', muted ? '1' : '0'); } catch(e){}
   });
+  /* 背景音樂：開始玩才播、結束就停；切到別的分頁會暫停（跟聖誕抓貓一樣） */
+  var bgm = null, musicOff = false, musicWant = false;
+  try { musicOff = localStorage.getItem('ny-music-off') === '1'; } catch(e){}
+  $('#music').classList.toggle('off', musicOff);
+  function musicSync(){
+    var on = musicWant && !musicOff && !document.hidden;
+    if (on){
+      if (!bgm){ bgm = new Audio('../../assets/bgm-newyear.mp3'); bgm.loop = true; bgm.volume = .35; }
+      var p = bgm.play(); if (p && p.catch) p.catch(function(){});
+    } else if (bgm) bgm.pause();
+  }
+  function music(play){ musicWant = play; if (play && bgm) bgm.currentTime = 0; musicSync(); }
+  $('#music').addEventListener('click', function(e){
+    e.stopPropagation(); musicOff = !musicOff; this.classList.toggle('off', musicOff);
+    try { localStorage.setItem('ny-music-off', musicOff ? '1' : '0'); } catch(e){}
+    musicSync();
+  });
+  document.addEventListener('visibilitychange', musicSync);
   function beep(f1, f2, dur, type, vol){
     if (muted) return;
     try {
@@ -487,6 +506,7 @@
   }
 
   function start(){
+    music(true);
     lives = LIVES; cnt = { w:0, g:0, k:0, y:0 }; wrong = 0; oops = []; escaped = 0; penN = 0; t = 0; nextAt = 0.8;
     holes.forEach(function(h){ h.who = null; h.cool = 0; h.el.classList.remove('up', 'hit', 'bad'); });
     $('#penIn').innerHTML = ''; penPts = 0; penLabel();
@@ -552,7 +572,7 @@
   /* ---------- 結束、送分數 ---------- */
   var final = null;
   function end(){
-    st = 'over';
+    st = 'over'; music(false);
     holes.forEach(function(h){ h.who = null; h.el.classList.remove('up', 'bad'); });
     final = { w:cnt.w, g:cnt.g, k:cnt.k, y:cnt.y, wrong:wrong, secs:Math.round(t) };
     var sc = score();

@@ -473,8 +473,14 @@
     }
   })();
   // 抽籤：天色變傍晚→夜晚＋櫻吹雪；NY.nightOn() / NY.nightOff()
+  // 櫻吹雪音效（和風琴聲）：數羊那邊關掉音效（ny-mute）這裡也不播
+  NY.fubukiSfx = function(){
+    try { if (localStorage.getItem('ny-mute') === '1') return; } catch(e){}
+    try { var au = new Audio('../../assets/sfx-fubuki.mp3'); au.volume = .6; var p = au.play(); if (p && p.catch) p.catch(function(){}); } catch(e){}
+  };
   NY.nightOn = function(){
     var b = document.body; b.classList.add('dusk');
+    NY.fubukiSfx();
     clearTimeout(NY._nt); NY._nt = setTimeout(function(){ b.classList.add('night'); }, 650);
     var box = document.createElement('div'), n = innerWidth > 800 ? 150 : 90;   // 櫻吹雪大約吹 6 秒
     for (var i = 0; i < n; i++) {
