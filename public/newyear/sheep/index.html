@@ -24,6 +24,9 @@
     }
   .stick{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 3px 2px rgba(140,60,30,.18));}
 
+  /* 嵌在官網時外框可能比螢幕高：場景和彈窗只排在看得到的高度內（--vh 由下面的程式量） */
+  .scene,.ov{bottom:auto; height:var(--vh,100%);}
+
   /* 樹洞：羊貓／招財貓從樹後面冒出來 */
   .hole{position:absolute; z-index:2; width:var(--T); transform:translate(-50%,-100%); cursor:pointer; -webkit-tap-highlight-color:transparent;}
   .deco{position:absolute; z-index:1; transform:translate(-50%,-100%); pointer-events:none; filter:saturate(.8) brightness(.9);}
@@ -314,8 +317,11 @@
 
   var TREES = ['mtree-round', 'mtree-bush', 'mtree-sakura', 'mtree-bush', 'mtree-round', 'mtree-sakura', 'mtree-bush', 'mtree-round', 'mtree-sakura', 'mtree-round', 'mtree-bush', 'mtree-sakura'];   // 樹冠寬的樹才藏得住
   var holes = [], penBox = { x:0, y:0 };
+  // 嵌在 SHOPLINE 時，外框底部可能超出螢幕，羊會冒在看不到的地方 → 量出看得到的底邊，場景只排到那裡
+  var visBottom = 0;
+  function viewH(){ return visBottom ? Math.min(innerHeight, Math.max(420, visBottom)) : innerHeight; }
   function layout(){
-    var W = innerWidth, H = innerHeight, wide = W > H * 1.05;
+    var W = innerWidth, H = viewH(), wide = W > H * 1.05;
     var cols = wide ? 6 : 3, rows = wide ? 3 : 4, pts = [];
     // 樹林範圍（百分比）：羊圈在正中間上方、靠山腳；樹林鋪在下面
     var x0 = wide ? 8 : 14, x1 = wide ? 92 : 86, y0 = wide ? 63 : 57, y1 = wide ? 94 : 93;
@@ -329,7 +335,8 @@
     var P = Math.round(wide ? Math.min(W * 0.2, H * 0.34, 280) : Math.min(W * 0.5, H * 0.22, 240));
     var pen = $('#pen'); pen.style.setProperty('--P', P + 'px');
     pen.style.left = '50%'; pen.style.top = (wide ? 36 : 33) + '%';
-    if (!holes.length) pts.forEach(function(p, i){
+    pts.forEach(function(p, i){
+      if (holes[i]) return;   // 嵌入時一開始寬度是 0（只建 12 個），變寬後要補到 18 個
       var el = document.createElement('div'); el.className = 'hole';
       el.innerHTML = '<div class="pk"><img class="who" alt=""><img class="yb" alt=""></div><img class="tr" alt=""><span class="nm"></span>';
       el.querySelector('.tr').src = NY.assetURL(TREES[i % TREES.length] + '.webp');
@@ -375,6 +382,18 @@
     });
   }
   addEventListener('resize', layout); layout();
+  function fitView(){
+    if (st === 'play' || st === 'dying') return;   // 玩到一半不要動版面
+    document.documentElement.style.setProperty('--vh', viewH() + 'px'); layout();
+  }
+  if (window.parent !== window && 'IntersectionObserver' in window) {
+    var steps = []; for (var si = 0; si <= 100; si++) steps.push(si / 100);
+    new IntersectionObserver(function(es){
+      var e = es[es.length - 1]; if (!e.isIntersecting) return;
+      visBottom = Math.round(e.intersectionRect.bottom); fitView();
+    }, { threshold:steps }).observe(document.documentElement);
+    addEventListener('resize', fitView);
+  }
 
   /* ---------- 遊戲狀態 ---------- */
   var st = 'idle', t = 0, last = 0, nextAt = 0;
@@ -510,7 +529,7 @@
   }
 
   function start(){
-    music(true);
+    fitView(); music(true);
     lives = LIVES; cnt = { w:0, g:0, k:0, y:0 }; wrong = 0; oops = []; escaped = 0; penN = 0; t = 0; nextAt = 0.8;
     holes.forEach(function(h){ h.who = null; h.cool = 0; h.el.classList.remove('up', 'hit', 'bad'); });
     $('#penIn').innerHTML = ''; penPts = 0; penLabel();
