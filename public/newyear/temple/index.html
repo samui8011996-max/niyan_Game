@@ -24,8 +24,8 @@
   /* 抽籤時天色變傍晚→夜晚(藍紫天＋粉紅地平線)：兩層蓋在場景上，一層色彩相乘壓暗、一層一般疊色推色相；石燈、喵神浮在夜色上面 */
   .nt{position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity 1s ease;}
   .nt-m{mix-blend-mode:multiply;}
-  .stage .nt{z-index:2;} .stage .nt-m,.stage .nt-c{left:-3000px; right:-3000px; bottom:-3000px;} #ntSideM,#ntSideC{display:none;}   /* 舞台夜色往外延伸蓋全螢幕，側邊那層不用(疊兩層會有接縫) */   /* 舞台外面還有樹(超出 1800 寬)，夜色要蓋到 */
-  .stage .nt-m,.stage .nt-c{background:linear-gradient(180deg,#3D63B8 0px,#5F78CC 180px,#9C7CC8 360px,#E77A9E 500px,#FF6E84 560px,#A15FAE 600px,#6C4BA2 1000px,#3E2F7C 2600px);}
+  .stage .nt{z-index:2;} .stage .nt-m,.stage .nt-c{top:-600px; left:-3000px; right:-3000px; bottom:-3000px;} #ntSideM,#ntSideC{display:none;}   /* 舞台夜色往外延伸蓋全螢幕，側邊那層不用(疊兩層會有接縫) */   /* 舞台外面還有樹(超出 1800 寬)，夜色要蓋到 */
+  .stage .nt-m,.stage .nt-c{background:linear-gradient(180deg,#3D63B8 0px,#3D63B8 600px,#5F78CC 780px,#9C7CC8 960px,#E77A9E 1100px,#FF6E84 1160px,#A15FAE 1200px,#6C4BA2 1600px,#3E2F7C 3200px);}
   .stars{z-index:2;} .stars i{position:absolute; width:5px; height:5px; border-radius:50%; background:#FFF6D8; box-shadow:0 0 8px #FFF6D8; animation:twinkle 1.8s ease-in-out infinite alternate;}
   @keyframes twinkle{from{opacity:.35;} to{opacity:1;}}
   body.dusk .nt-m{opacity:.55;} body.dusk .nt-c{opacity:.15;}
@@ -57,18 +57,18 @@
   .scene{position:relative; z-index:2; box-sizing:border-box; height:100vh; height:100dvh; display:flex; flex-direction:column; align-items:center; padding:48px 10px calc(58px + env(safe-area-inset-bottom));}
   /* 文字冒險遊戲風：上半是大大的神社，下半是喵神的對話框 */
   /* 場景（明信片構圖）：寬 1800、高 2600 的舞台，水平置中、從頂端縮放 */
-  .stage{position:absolute; left:50%; top:0; width:1800px; height:2600px; transform:translateX(-50%) scale(var(--k,.45)); transform-origin:50% 0;
+  .stage{position:absolute; left:50%; top:var(--dy,0px); width:1800px; height:2600px; transform:translateX(-50%) scale(var(--k,.45)); transform-origin:50% 0;
     background:linear-gradient(180deg,#3FB6C8 0px,#6FCAD3 140px,#B3E0DA 250px,#E4D6CA 330px,#EFD8C2 560px,#DDD268 560px,#C8C058 1100px,#B0AE4C 2600px);}
   /* 舞台底色往左右下延伸：舞台是獨立圖層，夜色(相乘)在舞台外面要有底色可以乘，不然寬螢幕兩側會有接縫 */
-  .stage-ext{position:absolute; z-index:-1; top:0; left:-3000px; right:-3000px; bottom:-3000px; background:linear-gradient(180deg,#3FB6C8 0px,#6FCAD3 140px,#B3E0DA 250px,#E4D6CA 330px,#EFD8C2 560px,#DDD268 560px,#C8C058 1100px,#B0AE4C 2600px);}
+  .stage-ext{position:absolute; z-index:-1; top:-600px; left:-3000px; right:-3000px; bottom:-3000px; background:linear-gradient(180deg,#3FB6C8 0px,#3FB6C8 600px,#6FCAD3 740px,#B3E0DA 850px,#E4D6CA 930px,#EFD8C2 1160px,#DDD268 1160px,#C8C058 1700px,#B0AE4C 3200px);}
   .stage img{position:absolute;} .stage img.o{transform:translate(-50%,-100%);} .stage img.sk{transform:translate(-50%,-100%);}   /* 櫻花不加白邊 */
   .stage > svg{position:absolute; left:0; top:0;} .stage > div > svg{display:block; width:100%; height:auto;}
   .stage .o,.stage-top .o{filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff);}
   /* 整體色調：同明信片 AI 最上層的「覆蓋」漸層（上方咖啡橘 → 下方藍綠），座標照 1800×1260 明信片換算 */
-  .stage .tone{position:absolute; z-index:3; top:0; left:-3000px; right:-3000px; bottom:-3000px; pointer-events:none; mix-blend-mode:overlay;
-    background:linear-gradient(180deg,#BC824A 0px,#BC824A 432px,#5F9794 977px,#22A5C4 1310px);}
+  .stage .tone{position:absolute; z-index:3; top:-600px; left:-3000px; right:-3000px; bottom:-3000px; pointer-events:none; mix-blend-mode:overlay;
+    background:linear-gradient(180deg,#BC824A 0px,#BC824A 1032px,#5F9794 1577px,#22A5C4 1910px);}
   .bg-top{position:fixed; inset:0; z-index:1; overflow:hidden; pointer-events:none;}   /* 跟紙紋同層、排在紙紋後面 → 蓋在紙紋上；對話框(z 2)還是在最上面 */
-  .stage-top{position:absolute; left:50%; top:0; width:1800px; height:2600px; transform:translateX(-50%) scale(var(--k,.45)); transform-origin:50% 0;}
+  .stage-top{position:absolute; left:50%; top:var(--dy,0px); width:1800px; height:2600px; transform:translateX(-50%) scale(var(--k,.45)); transform-origin:50% 0;}
   .stage-top img{position:absolute;} .stage-top img.o{transform:translate(-50%,-100%);}
   .temple{flex:0 0 auto; height:40dvh;}
   .temple > svg{display:block; width:100%; height:100%; overflow:visible; filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff);}
@@ -444,7 +444,9 @@
   function layoutStage(){
     var k = Math.max(.3, Math.min(innerWidth / 860, (innerHeight - 260) / 757));
     document.getElementById('stage').style.setProperty('--k', k); document.getElementById('stageTop').style.setProperty('--k', k);
-    document.querySelector('.temple').style.height = Math.max(0, 757 * k - 48 - 34) + 'px';   // 籤筒站在鳥居前的參道上
+    var dy = Math.round(Math.max(0, Math.min(40, innerHeight - 260 - 757 * k)));   // 手機直式下面空間多：神社整組往下一點，路才不會太長
+    document.documentElement.style.setProperty('--dy', dy + 'px');
+    document.querySelector('.temple').style.height = Math.max(0, 757 * k - 48 - 34 + dy) + 'px';   // 籤筒站在鳥居前的參道上
     // 寬螢幕時舞台兩側露出的背景：用跟舞台同一條漸層、同一個縮放比例，天空和草地的交界才接得起來
     var top = document.getElementById('stage').getBoundingClientRect().top;
     var st = [['#3FB6C8',0],['#6FCAD3',140],['#B3E0DA',250],['#E4D6CA',330],['#EFD8C2',560],['#DDD268',560],['#C8C058',1100],['#B0AE4C',2600]];
