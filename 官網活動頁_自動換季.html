@@ -678,6 +678,12 @@
   .nyx-sec{position:relative; padding:70px 20px;}
   .nyx-sec.red{background:var(--red) url(https://niyan-game.pages.dev/assets/newyear/cloud-line.svg) 0 0/240px 240px; color:#fff;}
   .nyx-sec.sand{background:var(--sand) url(https://niyan-game.pages.dev/assets/newyear/coin-line.svg) 0 0/260px 260px;}   /* 米色底放線框銅錢 */
+  .nyx-top{position:relative; display:block; background:#B4C35E;}
+  .nyx .nyx-top img{display:block!important; width:100%!important; max-width:none!important; height:auto!important; margin:0!important;}
+  .nyx-top .go{position:absolute; left:0; right:0; margin:0 auto; width:max-content; bottom:5%; padding:12px 34px; border-radius:999px; background:var(--red); border:3px solid var(--gold); color:#fff; font-size:20px; font-weight:900; letter-spacing:3px; white-space:nowrap; box-shadow:0 5px 0 var(--red2), 0 10px 20px rgba(0,0,0,.25); animation:nyx-pop 1.6s ease-in-out infinite;}
+  .nyx-top .go:after{content:" ▶"; font-size:.7em;}
+  .nyx-top:hover .go{background:#C93B37;}
+  @media (max-width:760px){ .nyx-top .go{left:4%; right:auto; margin:0; bottom:2.5%; padding:9px 20px; font-size:15px;} }
   .nyx-live{margin:30px auto 0; max-width:1100px; border-radius:24px; overflow:hidden; border:5px solid var(--gold); box-shadow:0 16px 34px rgba(60,10,5,.35); background:#B4C35E;}
   .nyx-live iframe{display:block; width:100%; aspect-ratio:16/10; border:0;}
   @media (max-width:760px){ .nyx-live{border-width:4px; border-radius:18px;} .nyx-live iframe{aspect-ratio:auto; height:min(150vw,820px);} }
@@ -997,6 +1003,12 @@
   <!-- 貼紙白邊濾鏡（照聖誕樹貓、聖誕帽的做法：先擴邊再柔化） -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="nyx-outline" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/><feGaussianBlur in="d" stdDeviation="2.2" result="b"/><feComponentTransfer in="b" result="m"><feFuncA type="linear" slope="8" intercept="-2.5"/></feComponentTransfer><feFlood flood-color="#fff"/><feComposite in2="m" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
 
+  <!-- 0. 最上方滿版橫幅：新年村地圖圖片（電腦橫式／手機直式），點了另開新年村 -->
+  <a class="nyx-top" id="nyx-games" href="https://niyan-game.pages.dev/newyear/?src=shopline" target="_blank" rel="noopener">
+    <picture><source media="(max-width:760px)" srcset="https://niyan-game.pages.dev/assets/newyear/map-banner-m.webp"><img src="https://niyan-game.pages.dev/assets/newyear/map-banner-pc.webp" alt="泥研新年村地圖：喵神籤、羊圈牧場、福袋、泥研雜貨店"></picture>
+    <span class="go">點我進入新年村</span>
+  </a>
+
   <!-- 1. 主視覺 -->
   <div class="nyx-sec red nyx-hero">
     <img class="nyx-lt l1" src="https://niyan-game.pages.dev/assets/newyear/lantern.svg" alt="">
@@ -1004,8 +1016,6 @@
     <img class="nyx-lt l3" src="https://niyan-game.pages.dev/assets/newyear/lantern.svg" alt="">
     <img class="nyx-lt l4" src="https://niyan-game.pages.dev/assets/newyear/lantern.svg" alt="">
     <div class="nyx-w nyx-hc">
-      <div class="nyx-brand">NIYAN CEMENT 泥研製所</div>
-      <div class="nyx-year">2027 羊年行大運</div>
       <img class="nyx-sy" src="https://niyan-game.pages.dev/assets/newyear/sanyang.svg" alt="三羊開泰">
 
       <!-- 金羊貓置中＋光芒 -->
@@ -1076,19 +1086,6 @@
         <small>喵神籤留下的信箱需與訂單信箱相符</small>
         <a class="nyx-btn big stk" href="https://niyan-game.pages.dev/newyear/temple/?src=shopline" target="_blank" rel="noopener">去求籤<img class="stk-i" src="https://niyan-game.pages.dev/assets/newyear/shrine-icon.webp" alt=""></a>
       </div>
-    </div>
-  </div>
-
-  <!-- 3. 泥研新年村地圖 -->
-  <div class="nyx-sec red" id="nyx-games">
-    <div class="nyx-w">
-      <div class="nyx-h">
-        <div class="en">NIYAN NEW YEAR VILLAGE</div>
-        <h2>泥研新年村</h2>
-        <p>點地圖上的地方進去玩，玩完留下 Email 就送官網 <b style="color:var(--gold2)">95 折</b>優惠碼</p>
-      </div>
-      <!-- 直接嵌入線上的新年村地圖：遊戲改版這裡自動跟著變 -->
-      <div class="nyx-live"><iframe src="https://niyan-game.pages.dev/newyear/?src=shopline" title="泥研新年村地圖" loading="lazy" allow="clipboard-write; web-share"></iframe></div>
     </div>
   </div>
 
