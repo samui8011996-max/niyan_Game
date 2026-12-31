@@ -58,9 +58,9 @@
   .pen > svg.front{position:absolute; left:0; top:0; pointer-events:none;}
   .pen .in{position:absolute; left:55%; right:2%; top:44%; bottom:14%;}
   .pen .in img{position:absolute; width:calc(var(--P) * .16); transform:translate(-50%,-100%);}
-  .pen .cnt{position:absolute; left:50%; top:100%; transform:translate(-50%,4px); white-space:nowrap; padding:4px 16px 5px; border-radius:14px; background:var(--red); color:#fff; font-size:15px; font-weight:700; text-align:center; line-height:1.35; box-shadow:0 0 0 2.5px #fff;}
-  .pen .cnt b{font-size:19px; color:#FBE7B7; margin:0 2px;}
-  .pen .cnt small{display:block; font-size:12px; color:#FBE7B7;}
+  .pen .cnt{position:absolute; left:50%; bottom:100%; transform:translate(-50%,-6px); white-space:nowrap; padding:4px 16px 5px; border-radius:14px; background:var(--red); color:#fff; font-size:15px; font-weight:700; text-align:center; line-height:1.35; box-shadow:0 0 0 2.5px #fff;}
+  .pen .cnt b{font-size:19px; color:#FBE7B7; margin:0 0 0 5px;}
+  .pen .cnt i{display:inline-block; width:1.5px; height:14px; margin:0 9px 0 7px; background:rgba(251,231,183,.55); vertical-align:-1px;}
   .fly{position:fixed; z-index:6; pointer-events:none; transform-origin:50% 100%;}
   .pop{position:fixed; z-index:7; pointer-events:none; font-weight:900; font-size:30px; transform:translate(-50%,-50%); -webkit-text-stroke:7px #fff; paint-order:stroke fill; white-space:nowrap; text-shadow:0 3px 3px rgba(140,60,30,.25); animation:pop .8s ease-out forwards;}
   @keyframes pop{to{transform:translate(-50%,-150%); opacity:0;}}
@@ -68,14 +68,15 @@
   .flash.on{animation:flash .5s ease-out;}
   @keyframes flash{from{opacity:1;}to{opacity:0;}}
 
-  .hud{position:fixed; z-index:10; top:56px; left:0; right:0; display:flex; align-items:center; gap:6px; padding:0 10px; pointer-events:none; font-weight:700;}
+  .hud{position:fixed; z-index:10; top:10px; left:0; right:0; display:flex; align-items:center; gap:6px; padding:0 10px; pointer-events:none; font-weight:700;}
   .pill{display:inline-flex; align-items:center; gap:4px; background:rgba(255,253,248,.94); border:1.5px solid var(--tea); border-radius:999px; padding:3px 11px; font-size:14px; white-space:nowrap;}
   .pill b{color:var(--red); font-size:18px;}
   .pill img{width:22px; height:20px; object-fit:contain;}
   .lives{color:var(--red); letter-spacing:2px; font-size:16px;}
   .lives .off{color:#D9D3CA;}
   .lives[hidden]{display:none;}
-  .sp{flex:1;}
+  .sp{flex:1;} .hud .mute,.hud .popout{flex:none;}
+  .hud .popout{pointer-events:auto; width:32px; height:32px;}
   .mute{pointer-events:auto; cursor:pointer; width:32px; height:32px; padding:0!important; justify-content:center; color:var(--brown);}
   .mute.off{color:#B5ADA2; text-decoration:line-through;}
   /* 彈出新視窗玩（只有圖示）：嵌在官網框裡才顯示；開始／結束卡片右上角、遊戲中在音效鈕下面 */
@@ -83,10 +84,12 @@
   .popout svg{width:16px; height:16px; display:block;}
   .framed .popout{display:flex;}
   .card .popout{position:absolute; top:10px; right:10px;}
-  .popout.inplay{position:fixed; z-index:10; top:94px; right:9px;}
-  .tip{position:fixed; z-index:10; left:0; right:0; top:96px; text-align:center; font-size:14px; font-weight:700; color:var(--brown); pointer-events:none; transition:opacity .4s; -webkit-text-stroke:3px rgba(255,253,248,.85); paint-order:stroke fill;}
+  .tip{position:fixed; z-index:10; left:0; right:0; bottom:calc(10px + 100vh - var(--vh,100vh)); text-align:center; font-size:14px; font-weight:700; color:var(--brown); pointer-events:none; transition:opacity .4s; -webkit-text-stroke:3px rgba(255,253,248,.85); paint-order:stroke fill;}
   .tip.hide{opacity:0;}
   .preview{top:auto; bottom:calc(14px + env(safe-area-inset-bottom)); left:auto; right:10px; transform:none;}
+
+  .home,.preview{margin-bottom:calc(100vh - var(--vh,100vh));}
+  .playing .home,.playing .preview{display:none;}
 
   .rules{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:0 0 12px;}
   .rules div{background:#fff; border:1px solid #E7E1D7; border-radius:14px; padding:6px 2px; font-size:11px; line-height:1.45; color:var(--grey);}
@@ -147,6 +150,7 @@
   </filter></svg>
   <div class="cloud" id="cl1" aria-hidden="true"><svg viewBox="0 0 565 177"><path fill="#fff" d="M557.0 172.8 C562.9 166.5 564.5 161.6 564.5 150.4 C564.5 140.7 564.4 140.0 560.6 132.7 C557.2 125.9 544.9 111.3 541.5 109.9 C541.0 109.7 537.4 107.4 533.5 104.9 C518.3 95.1 502.3 90.1 482.0 89.2 C468.6 88.5 468.6 88.5 467.9 85.5 C465.6 75.0 450.3 54.0 440.0 47.0 C438.8 46.2 437.2 45.0 436.6 44.5 C433.6 41.7 421.8 34.4 414.6 30.8 C395.2 21.0 358.3 17.2 338.7 22.8 C329.1 25.5 318.7 30.8 310.3 37.2 C304.0 41.9 304.0 41.9 302.3 39.4 C299.5 35.4 292.9 28.8 288.0 24.9 C283.4 21.2 266.5 11.0 265.2 11.0 C264.8 11.0 262.7 10.1 260.5 9.0 C258.3 7.9 255.9 7.0 255.0 7.0 C254.1 7.0 253.0 6.6 252.4 6.1 C251.1 4.8 240.1 2.2 228.8 0.5 C207.2 -2.8 184.2 -0.6 163.8 6.5 C158.2 8.5 135.1 20.1 130.6 23.2 C121.5 29.5 100.2 54.6 95.8 64.3 C94.2 67.8 92.9 69.2 91.1 69.6 C83.7 71.1 63.7 76.5 58.5 78.3 C42.1 84.0 23.8 99.3 12.9 116.5 C8.0 124.2 7.3 125.6 3.6 134.7 C0.1 143.6 0.0 144.5 0.0 156.5 C0.0 166.1 0.4 169.7 1.7 172.5 C3.4 176.0 3.4 176.0 278.6 176.0 C553.9 176.0 553.9 176.0 557.0 172.8Z"/></svg></div><div class="cloud" id="cl2" aria-hidden="true"><svg viewBox="0 0 565 177"><path fill="#fff" d="M557.0 172.8 C562.9 166.5 564.5 161.6 564.5 150.4 C564.5 140.7 564.4 140.0 560.6 132.7 C557.2 125.9 544.9 111.3 541.5 109.9 C541.0 109.7 537.4 107.4 533.5 104.9 C518.3 95.1 502.3 90.1 482.0 89.2 C468.6 88.5 468.6 88.5 467.9 85.5 C465.6 75.0 450.3 54.0 440.0 47.0 C438.8 46.2 437.2 45.0 436.6 44.5 C433.6 41.7 421.8 34.4 414.6 30.8 C395.2 21.0 358.3 17.2 338.7 22.8 C329.1 25.5 318.7 30.8 310.3 37.2 C304.0 41.9 304.0 41.9 302.3 39.4 C299.5 35.4 292.9 28.8 288.0 24.9 C283.4 21.2 266.5 11.0 265.2 11.0 C264.8 11.0 262.7 10.1 260.5 9.0 C258.3 7.9 255.9 7.0 255.0 7.0 C254.1 7.0 253.0 6.6 252.4 6.1 C251.1 4.8 240.1 2.2 228.8 0.5 C207.2 -2.8 184.2 -0.6 163.8 6.5 C158.2 8.5 135.1 20.1 130.6 23.2 C121.5 29.5 100.2 54.6 95.8 64.3 C94.2 67.8 92.9 69.2 91.1 69.6 C83.7 71.1 63.7 76.5 58.5 78.3 C42.1 84.0 23.8 99.3 12.9 116.5 C8.0 124.2 7.3 125.6 3.6 134.7 C0.1 143.6 0.0 144.5 0.0 156.5 C0.0 166.1 0.4 169.7 1.7 172.5 C3.4 176.0 3.4 176.0 278.6 176.0 C553.9 176.0 553.9 176.0 557.0 172.8Z"/></svg></div><div class="cloud" id="cl3" aria-hidden="true"><svg viewBox="0 0 565 177"><path fill="#fff" d="M557.0 172.8 C562.9 166.5 564.5 161.6 564.5 150.4 C564.5 140.7 564.4 140.0 560.6 132.7 C557.2 125.9 544.9 111.3 541.5 109.9 C541.0 109.7 537.4 107.4 533.5 104.9 C518.3 95.1 502.3 90.1 482.0 89.2 C468.6 88.5 468.6 88.5 467.9 85.5 C465.6 75.0 450.3 54.0 440.0 47.0 C438.8 46.2 437.2 45.0 436.6 44.5 C433.6 41.7 421.8 34.4 414.6 30.8 C395.2 21.0 358.3 17.2 338.7 22.8 C329.1 25.5 318.7 30.8 310.3 37.2 C304.0 41.9 304.0 41.9 302.3 39.4 C299.5 35.4 292.9 28.8 288.0 24.9 C283.4 21.2 266.5 11.0 265.2 11.0 C264.8 11.0 262.7 10.1 260.5 9.0 C258.3 7.9 255.9 7.0 255.0 7.0 C254.1 7.0 253.0 6.6 252.4 6.1 C251.1 4.8 240.1 2.2 228.8 0.5 C207.2 -2.8 184.2 -0.6 163.8 6.5 C158.2 8.5 135.1 20.1 130.6 23.2 C121.5 29.5 100.2 54.6 95.8 64.3 C94.2 67.8 92.9 69.2 91.1 69.6 C83.7 71.1 63.7 76.5 58.5 78.3 C42.1 84.0 23.8 99.3 12.9 116.5 C8.0 124.2 7.3 125.6 3.6 134.7 C0.1 143.6 0.0 144.5 0.0 156.5 C0.0 166.1 0.4 169.7 1.7 172.5 C3.4 176.0 3.4 176.0 278.6 176.0 C553.9 176.0 553.9 176.0 557.0 172.8Z"/></svg></div>
   <div class="hills" aria-hidden="true"></div>
+  <div class="lanterns" style="z-index:1" aria-hidden="true"></div>
   <div id="sakuraRow" aria-hidden="true"></div>
   <div class="paper"></div>
   <div id="forest" aria-hidden="true"></div>
@@ -183,16 +187,14 @@
   </div>
 </div>
 <div class="flash" id="flash"></div>
-<div class="lanterns"></div>
 <div class="hud">
-  <span class="pill">分數 <b id="hScore">0</b></span>
-  <span class="pill"><img data-sheep="w" alt=""><span id="hW">0</span><img data-sheep="g" alt=""><span id="hG">0</span><img data-sheep="k" alt=""><span id="hK">0</span><img data-asset="yuanbao-gold.svg" alt="元寶"><span id="hY">0</span></span>
+  <span class="pill tal"><img data-sheep="w" alt=""><span id="hW">0</span><img data-sheep="g" alt=""><span id="hG">0</span><img data-sheep="k" alt=""><span id="hK">0</span><img data-asset="yuanbao-gold.svg" alt="元寶"><span id="hY">0</span></span>
   <span class="sp"></span>
   <span class="pill lives" id="hLives" hidden></span>
   <button type="button" class="pill mute" id="music" aria-label="音樂" title="音樂">♫</button>
   <button type="button" class="pill mute" id="mute" aria-label="音效">♪</button>
+  <a class="popout inplay" href="./" target="_blank" rel="noopener" aria-label="開新視窗玩" title="開新視窗玩"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M11 4H4V20H20V13M14.5 4H20V9.5M20 4L11 13"/></svg></a>
 </div>
-<a class="popout inplay" href="./" target="_blank" rel="noopener" aria-label="開新視窗玩" title="開新視窗玩"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M11 4H4V20H20V13M14.5 4H20V9.5M20 4L11 13"/></svg></a>
 <div class="tip hide" id="tip">羊貓冒出來就點牠！招財貓不能點</div>
 <a class="home" href="../">回新年村地圖</a>
 
@@ -366,9 +368,9 @@
     }
     var T = Math.round(Math.max(60, Math.min(112, wide ? Math.min(W / 11.5, H / 6.4) : Math.min(W / 4.4, H / 9.5))));
     scene.style.setProperty('--T', T + 'px');
-    var P = Math.round(wide ? Math.min(W * 0.2, H * 0.34, 280) : Math.min(W * 0.5, H * 0.22, 240));
+    var P = Math.round(wide ? Math.min(W * 0.2, H * 0.28, 240) : Math.min(W * 0.5, H * 0.21, 240));
     var pen = $('#pen'); pen.style.setProperty('--P', P + 'px');
-    pen.style.left = '50%'; pen.style.top = (wide ? 36 : 33) + '%';
+    pen.style.left = '50%'; pen.style.top = Math.round(Math.max(H * (wide ? 0.36 : 0.35), P * 130 / 170 + (wide ? 56 : 92))) + 'px';   // 上面要留位置給分數牌
     pts.forEach(function(p, i){
       if (holes[i]) return;   // 嵌入時一開始寬度是 0（只建 12 個），變寬後要補到 18 個
       var el = document.createElement('div'); el.className = 'hole';
@@ -431,7 +433,7 @@
 
   /* ---------- 遊戲狀態 ---------- */
   var st = 'idle', t = 0, last = 0, nextAt = 0;
-  var lives = LIVES, cnt = { w:0, g:0, k:0, y:0 }, wrong = 0, oops = [], escaped = 0, penN = 0;
+  var lives = LIVES, cnt = { w:0, g:0, k:0, y:0 }, wrong = 0, oops = [], escaped = 0;
 
   function pickType(s){
     if (Math.random() < pCat(s)) {
@@ -523,7 +525,6 @@
       f.remove();   // 跳進羊圈就不見，改在羊圈上方跳出分數
       var pb = $('#pen').getBoundingClientRect();
       pop(tx, pb.top + pb.height * 0.3, (type === 'k' ? '金羊 +5' : type === 'g' ? '+2' : '+1') + (yb ? ' 元寶 +' + YB.pts : ''), type === 'k' || yb ? '#B48A2C' : '#8B603A');
-      penN++; penPts += (type === 'k' ? PTS.k : type === 'g' ? PTS.g : PTS.w) + (yb ? YB.pts : 0); penLabel();
     };
   }
   // 噴金幣：銅錢、小元寶往四周彈出再掉下來，加幾點金色亮點
@@ -566,25 +567,22 @@
   function start(){
     if (!sheepReady) { if (!waiting) { waiting = true; startLabel('羊貓準備中…'); loadSheep(); } return; }
     fitView(); music(true);
-    lives = LIVES; cnt = { w:0, g:0, k:0, y:0 }; wrong = 0; oops = []; escaped = 0; penN = 0; t = 0; nextAt = 0.8;
+    lives = LIVES; cnt = { w:0, g:0, k:0, y:0 }; wrong = 0; oops = []; escaped = 0; t = 0; nextAt = 0.8;
     holes.forEach(function(h){ h.who = null; h.cool = 0; h.el.classList.remove('up', 'hit', 'bad'); });
-    $('#penIn').innerHTML = ''; penPts = 0; penLabel();
-    st = 'play'; last = performance.now();
+    $('#penIn').innerHTML = '';
+    st = 'play'; document.body.classList.add('playing'); last = performance.now();
     $('#ovStart').classList.remove('on'); $('#ovEnd').classList.remove('on');
     $('#tip').classList.remove('hide');
     hud();
   }
   function hud(){
-    $('#hScore').textContent = score();
+    $('#penCnt').innerHTML = '總羊數<b>' + (cnt.w + cnt.g + cnt.k) + '</b><i></i>分數<b>' + score() + '</b>';
     $('#hW').textContent = cnt.w; $('#hG').textContent = cnt.g; $('#hK').textContent = cnt.k; $('#hY').textContent = cnt.y;
     var h = ''; for (var i = 0; i < LIVES; i++) h += i < lives ? '♥' : '<span class="off">♥</span>';
     $('#hLives').innerHTML = h;
   }
-  // 羊圈牌子：累積分數（排行榜看這個）＋數到幾隻羊（跳進羊圈才算進來）
-  var penPts = 0;
-  function penLabel(){ $('#penCnt').innerHTML = '分數<b>' + penPts + '</b>分<small>羊數 ' + penN + ' 隻羊</small>';   /* 排行榜比分數，分數放大 */ }
   var score = function(){ return cnt.w * PTS.w + cnt.g * PTS.g + cnt.k * PTS.k + cnt.y * YB.pts; };
-  hud(); penLabel();
+  hud();
 
   function loop(){
     var now = performance.now(), dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
@@ -621,7 +619,7 @@
       a.href = location.pathname + (NY.src ? '?src=' + encodeURIComponent(NY.src) : '');
       a.addEventListener('click', function(){   // 玩到一半彈出：框裡這局收掉，回開始畫面
         if (st !== 'play') return;
-        st = 'idle'; music(false);
+        st = 'idle'; document.body.classList.remove('playing'); music(false);
         holes.forEach(function(h){ h.who = null; h.el.classList.remove('up', 'hit', 'bad'); });
         $('#ovStart').classList.add('on');
       });
@@ -646,7 +644,7 @@
   /* ---------- 結束、送分數 ---------- */
   var final = null;
   function end(){
-    st = 'over'; music(false);
+    st = 'over'; document.body.classList.remove('playing'); music(false);
     holes.forEach(function(h){ h.who = null; h.el.classList.remove('up', 'bad'); });
     final = { w:cnt.w, g:cnt.g, k:cnt.k, y:cnt.y, wrong:wrong, secs:Math.round(t) };
     var sc = score();
