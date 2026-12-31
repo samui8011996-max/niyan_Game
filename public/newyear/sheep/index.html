@@ -354,6 +354,28 @@
     } catch(e){}
   }
 
+  // 打到羊：真羊咩聲（公有領域），每次音高稍微不同
+  var baaBuf = null, baaRaw = fetch('../../assets/sheep-baa.wav').then(function(r){ return r.arrayBuffer(); }).catch(function(){}), baaDec = false;
+  function baaPrep(){   // 第一次點畫面（按開始）就先解碼，第一隻羊就有咩聲
+    if (baaDec || muted) return; baaDec = true;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      baaRaw.then(function(a){ if (a) actx.decodeAudioData(a, function(b){ baaBuf = b; }); });
+    } catch(e){}
+  }
+  document.addEventListener('pointerdown', baaPrep, true);
+  function baa(){
+    if (muted) return;
+    baaPrep();
+    if (!baaBuf) { beep(520, 880, .14, 'sine', .1); return; }   // 還沒載好先用舊的嗶聲
+    try {
+      if (actx.state === 'suspended') actx.resume();
+      var s = actx.createBufferSource(), g = actx.createGain();
+      s.buffer = baaBuf; s.playbackRate.value = 0.92 + Math.random() * 0.2; g.gain.value = .5;
+      s.connect(g); g.connect(actx.destination); s.start();
+    } catch(e){}
+  }
+
   /* ---------- 場景：山腳櫻花、樹林、羊圈 ---------- */
   var scene = $('#scene');
   [[2,21.5,1],[6,22.3,1.2],[9.5,21.2,.85],[22,21.8,.95],[31,21.4,1.1],[34.5,22.4,1.3],[38,21.3,.9],[52,21.6,.85],[63,21.5,1.05],[66.5,22.4,1.25],[78,21.8,.95],[81.5,21.3,1.15],[85,22.3,1.35],[95,21.6,1]]
@@ -483,7 +505,8 @@
       return;
     }
     cnt[w.type]++; if (w.yb) { cnt.y++; coins(h.el.querySelector('.yb').getBoundingClientRect()); }
-    beep(w.type === 'k' || w.yb ? 660 : 520, w.type === 'k' || w.yb ? 1320 : 880, .14, 'sine', .1);
+    baa();
+    if (w.type === 'k' || w.yb) beep(660, 1320, .14, 'sine', .06);   // 稀有羊／元寶：咩之外再加一聲叮
     jumpToPen(r, w.type, w.yb);
     h.el.classList.add('hit'); h.who = null; h.cool = t + 0.35;
     setTimeout(function(){ h.el.classList.remove('up', 'hit'); }, 120);
